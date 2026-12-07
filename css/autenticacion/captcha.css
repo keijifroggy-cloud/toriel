@@ -1,0 +1,436 @@
+/* =========================================================
+   TORIEL – CAPTCHA  |  captcha.css
+   ========================================================= */
+
+/* ── Overlay de fondo ── */
+.captcha-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 8, 5, 0.72);
+    backdrop-filter: blur(0.375rem);
+    -webkit-backdrop-filter: blur(0.375rem);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.28s ease;
+}
+
+.captcha-overlay.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ── Modal principal ── */
+.captcha-modal {
+    background: #faf8f4;
+    border: 1px solid #d9cfc0;
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.6) inset;
+    width: min(26.25rem, 94vw);
+    border-radius: 0.25rem;
+    overflow: hidden;
+    transform: translateY(1.125rem) scale(0.97);
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    font-family: 'Jost', sans-serif;
+}
+
+.captcha-overlay.active .captcha-modal {
+    transform: translateY(0) scale(1);
+}
+
+/* ── Cabecera ── */
+.captcha-header {
+    background: #1a1510;
+    padding: 1.125rem 1.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.captcha-header-icon {
+    width: 2.25rem;
+    height: 2.25rem;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #c9a96e;
+    font-size: 0.9375rem;
+    flex-shrink: 0;
+}
+
+.captcha-header-text {
+    flex: 1;
+}
+
+.captcha-header-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    color: #f0ebe0;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    margin: 0 0 0.1875rem;
+}
+
+.captcha-header-sub {
+    font-size: 0.6875rem;
+    color: #8a7f6a;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* ── Cuerpo ── */
+.captcha-body {
+    padding: 1.375rem 1.5rem 1.25rem;
+}
+
+/* Instrucción */
+.captcha-instruccion {
+    font-size: 0.8125rem;
+    color: #3a3028;
+    letter-spacing: 0.01em;
+    line-height: 1.5;
+    margin: 0 0 0.3125rem;
+}
+
+.captcha-instruccion strong {
+    font-weight: 600;
+    color: #1a1510;
+}
+
+.captcha-tema-label {
+    display: inline-block;
+    background: #1a1510;
+    color: #c9a96e;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 2px;
+    margin-bottom: 0.875rem;
+}
+
+/* Grid 3×3 */
+.captcha-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.375rem;
+    margin-bottom: 1rem;
+}
+
+.captcha-cell {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 0.1875rem;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    background: #e8e0d0;
+}
+
+.captcha-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    pointer-events: none;
+    transition: transform 0.22s ease;
+    /* Placeholder mientras no hay imágenes */
+    min-height: 5rem;
+}
+
+.captcha-cell:hover img {
+    transform: scale(1.04);
+}
+
+/* Overlay check */
+.captcha-cell::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(201, 169, 110, 0.18);
+    opacity: 0;
+    transition: opacity 0.18s ease;
+}
+
+.captcha-cell.selected {
+    border-color: #c9a96e;
+    box-shadow: 0 0 0 1px #c9a96e;
+}
+
+.captcha-cell.selected::after {
+    opacity: 1;
+}
+
+/* Tick de selección */
+.captcha-cell-check {
+    position: absolute;
+    top: 0.375rem;
+    right: 0.375rem;
+    width: 1.375rem;
+    height: 1.375rem;
+    background: #c9a96e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.6875rem;
+    color: #fff;
+    opacity: 0;
+    transform: scale(0.6);
+    transition: opacity 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 2;
+}
+
+.captcha-cell.selected .captcha-cell-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Placeholder SVG cuando no hay imagen */
+.captcha-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    background: linear-gradient(135deg, #e8e0d0 0%, #ddd4c0 100%);
+    color: #9a8f7a;
+    font-size: 0.625rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 0.5rem;
+    line-height: 1.3;
+}
+
+.captcha-placeholder i {
+    font-size: 1.375rem;
+    opacity: 0.5;
+}
+
+/* Indicador de error */
+.captcha-grid.shake {
+    animation: captchaShake 0.42s ease;
+}
+
+@keyframes captchaShake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20% {
+        transform: translateX(-0.375rem);
+    }
+
+    40% {
+        transform: translateX(0.375rem);
+    }
+
+    60% {
+        transform: translateX(-0.25rem);
+    }
+
+    80% {
+        transform: translateX(0.25rem);
+    }
+}
+
+/* Mensaje de error/éxito */
+.captcha-feedback {
+    font-size: 0.75rem;
+    min-height: 1.125rem;
+    margin-bottom: 0.875rem;
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+    transition: color 0.2s;
+}
+
+.captcha-feedback.error {
+    color: #c0392b;
+}
+
+.captcha-feedback.success {
+    color: #27ae60;
+}
+
+/* Pie de modal */
+.captcha-footer {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0;
+}
+
+.captcha-btn-refresh {
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 1px solid #ccc4b0;
+    background: #fff;
+    border-radius: 0.1875rem;
+    color: #5a5040;
+    font-size: 0.9375rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s, color 0.18s;
+    flex-shrink: 0;
+}
+
+.captcha-btn-refresh:hover {
+    background: #1a1510;
+    color: #c9a96e;
+    border-color: #1a1510;
+}
+
+.captcha-btn-refresh.spin i {
+    animation: captchaSpin 0.5s ease;
+}
+
+@keyframes captchaSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.captcha-btn-verificar {
+    flex: 1;
+    height: 2.5rem;
+    background: #1a1510;
+    color: #f0ebe0;
+    border: none;
+    border-radius: 0.1875rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.captcha-btn-verificar:hover {
+    background: #c9a96e;
+    color: #1a1510;
+}
+
+.captcha-btn-cancelar {
+    height: 2.5rem;
+    padding: 0 1rem;
+    background: transparent;
+    color: #8a7f6a;
+    border: 1px solid #ccc4b0;
+    border-radius: 0.1875rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6875rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.18s, color 0.18s;
+    flex-shrink: 0;
+}
+
+.captcha-btn-cancelar:hover {
+    background: #f0ebe0;
+    color: #3a3028;
+}
+
+/* Branding TORIEL en pie */
+.captcha-brand {
+    margin-top: 0.875rem;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.375rem;
+    opacity: 0.45;
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #5a5040;
+}
+
+.captcha-brand i {
+    font-size: 0.6875rem;
+}
+
+/* ── Checkbox estilo TORIEL (pre-check en formulario) ── */
+.captcha-trigger-row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6875rem 0.875rem;
+    border: 1px solid #ccc4b0;
+    border-radius: 0.1875rem;
+    background: #faf8f4;
+    cursor: pointer;
+    margin-top: 0.25rem;
+    transition: border-color 0.18s, box-shadow 0.18s;
+    user-select: none;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.captcha-trigger-row:hover {
+    border-color: #b09870;
+    box-shadow: 0 0 0 2px rgba(201, 169, 110, 0.15);
+}
+
+.captcha-trigger-row.verified {
+    border-color: #27ae60;
+    background: #f0faf4;
+}
+
+.captcha-trigger-checkbox {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0.0938rem solid #b09870;
+    border-radius: 2px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: #27ae60;
+    transition: background 0.18s, border-color 0.18s;
+}
+
+.captcha-trigger-row.verified .captcha-trigger-checkbox {
+    background: #27ae60;
+    border-color: #27ae60;
+    color: #fff;
+}
+
+.captcha-trigger-text {
+    font-size: 0.8125rem;
+    color: #3a3028;
+    letter-spacing: 0.01em;
+}
+
+.captcha-trigger-logo {
+    margin-left: auto;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: #8a7f6a;
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+}

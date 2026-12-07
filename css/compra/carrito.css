@@ -1,0 +1,842 @@
+/* ============================================================
+   TORIEL — carrito.css
+   ============================================================ */
+/* ============================================================
+   1. PÁGINA PRINCIPAL DEL CARRITO
+   ============================================================ */
+.btn-comprar {
+  background: var(--cafe-oscuro);
+  color: var(--blanco);
+  border: none;
+  padding: 0.625rem 1rem;
+  border-radius: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  margin-top: 0.25rem;
+  transition: background var(--transition);
+}
+
+.btn-comprar:hover {
+  background: var(--cafe-medio);
+}
+
+.page-carrito {
+  min-height: 60vh;
+  padding: 3.75rem 5% 5rem;
+  background: var(--crema-suave);
+}
+
+.carrito-container {
+  max-width: 45rem;
+  margin: 0 auto;
+}
+
+.carrito-container h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--cafe-oscuro);
+  letter-spacing: 1px;
+  margin-bottom: 2.25rem;
+  padding-bottom: 1.125rem;
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+/* ── Items de la página de carrito ── */
+.carrito-items-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.carrito-items-page .carrito-item {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1.125rem;
+  box-shadow: var(--shadow-s);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.carrito-items-page .carrito-item:hover {
+  box-shadow: var(--shadow-m);
+  transform: translateY(-1px);
+}
+
+.carrito-items-page .carrito-item-img {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 0.625rem;
+  background: var(--crema);
+  border: 1px solid var(--gris-borde);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.carrito-items-page .carrito-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carrito-items-page .carrito-item-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3125rem;
+}
+
+.carrito-items-page .carrito-item-nombre {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--cafe-oscuro);
+}
+
+.carrito-items-page .carrito-item-precio {
+  font-size: 0.875rem;
+  color: var(--gris-texto);
+}
+
+/* ── Estado vacío ── */
+.carrito-vacio {
+  text-align: center;
+  color: var(--gris-texto);
+  font-size: 0.9375rem;
+  padding: 3.75rem 0;
+  background: var(--blanco);
+  border: 1px dashed var(--gris-borde);
+  border-radius: var(--radius);
+}
+
+.carrito-vacio a {
+  color: var(--cafe-medio);
+  font-weight: 600;
+  text-decoration: underline;
+  transition: color var(--transition);
+}
+
+.carrito-vacio a:hover {
+  color: var(--cafe-oscuro);
+}
+
+/* ── Footer del carrito (subtotal + botones) ── */
+.carrito-footer-page {
+  background: var(--blanco);
+  border: 1px solid var(--gris-borde);
+  border-radius: var(--radius);
+  padding: 1.75rem 2rem;
+  margin-top: 1.25rem;
+  box-shadow: var(--shadow-s);
+}
+
+.carrito-footer-page .carrito-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--cafe-oscuro);
+  margin-bottom: 0.5rem;
+}
+
+.carrito-footer-page .carrito-nota {
+  font-size: 0.8125rem;
+  color: var(--gris-texto);
+  margin-bottom: 1.25rem;
+  line-height: 1.5;
+}
+
+.btn-seguir-comprando {
+  display: block;
+  text-align: center;
+  margin-top: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--cafe-medio);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.btn-seguir-comprando:hover {
+  color: var(--cafe-oscuro);
+}
+
+/* ============================================================
+   2. MODALES DE CHECKOUT — ESTRUCTURA COMPARTIDA
+   ============================================================ */
+
+/* Panel ancho para checkout y pago */
+.modal-checkout-panel {
+  width: 55rem;
+  max-width: 96vw;
+  margin: auto;
+  padding: 2.75rem 2.75rem 2.5rem;
+}
+
+/* Layout de dos columnas */
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 22.5rem;
+  gap: 2.75rem;
+  align-items: start;
+}
+
+/* Columna izquierda (formularios) */
+.checkout-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.checkout-left h3 {
+  font-family: var(--font-display);
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--cafe-oscuro);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+/* Enlace "← Volver" */
+.link-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--cafe-medio);
+  margin-bottom: 1.125rem;
+  transition: color var(--transition);
+}
+
+.link-volver:hover {
+  color: var(--cafe-oscuro);
+}
+
+/* Filas de dos columnas dentro del formulario */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.875rem;
+}
+
+/* ============================================================
+   3. FORMULARIO DE ENVÍO
+   ============================================================ */
+
+/* Campos de formulario */
+.form-group {
+  margin-bottom: 1.125rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.0312rem;
+  text-transform: uppercase;
+  color: var(--cafe-oscuro);
+  margin-bottom: 0.4375rem;
+  font-family: var(--font-body);
+}
+
+/* Asterisco de campo obligatorio */
+.form-group label span[style*="color:#9b2335"] {
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+/* Hint / nota informativa bajo el campo */
+.nota-campo {
+  display: block;
+  font-size: 0.6875rem;
+  color: var(--gris-texto);
+  font-family: var(--font-body);
+  margin-top: 0.3125rem;
+  line-height: 1.4;
+}
+
+/* ── Mensajes de error de campo ── */
+.error-campo {
+  display: block;
+  font-size: 0.75rem;
+  color: #9b2335;
+  background: #fdf2f4;
+  border-left: 0.1875rem solid #c0392b;
+  border-radius: 0 0.25rem 0.25rem 0;
+  padding: 0.375rem 0.625rem;
+  margin-top: 0.3125rem;
+  line-height: 1.4;
+  font-family: var(--font-body);
+  min-height: 0;
+  transition: opacity var(--transition);
+}
+
+/* Ocultar cuando está vacío */
+.error-campo:empty {
+  display: none;
+}
+
+/* Estado visual del input con error */
+.modal-input.input-error {
+  border-color: #c0392b !important;
+  background: #fff8f8 !important;
+}
+
+/* Estado visual del input correcto */
+.modal-input.input-ok {
+  border-color: #27704a !important;
+}
+
+/* ============================================================
+   4. PANEL RESUMEN DEL PEDIDO (columna derecha)
+   ============================================================ */
+
+.resumen-pedido {
+  background: var(--crema);
+  color: var(--cafe-oscuro); /* Cambiado a oscuro */
+  border-radius: var(--radius);
+  padding: 1.75rem 1.625rem;
+  position: sticky;
+  top: 1.25rem;
+}
+
+.resumen-pedido h3 {
+  font-family: var(--font-display);
+  font-size: 1.1875rem;
+  font-weight: 700;
+  color: var(--cafe-oscuro); /* Cambiado a oscuro */
+  margin-bottom: 1.375rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12); /* Ajustado borde para fondo claro */
+}
+
+.resumen-linea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  padding: 0.5625rem 0;
+  border-bottom: 1px solid rgba(3, 3, 3, 0.07);
+  color: var(--gris-texto); /* Cambiado a oscuro */
+}
+
+.resumen-linea.total {
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--cafe-oscuro); /* Cambiado a oscuro */
+  border-bottom: none;
+  margin-top: 0.375rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
+}
+.resumen-item:last-of-type {
+  margin-bottom: 1.125rem;
+}
+
+.resumen-item-img {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.5rem;
+  background: rgba(255, 255, 255, 0.12);
+  flex-shrink: 0;
+}
+
+.resumen-item>div {
+  flex: 1;
+  color: var(--gris-texto); /* Cambiado a oscuro para corregir "Cant: 1" */
+}
+
+.resumen-item strong {
+  color: var(--cafe-oscuro); /* Cambiado de var(--blanco) a var(--cafe-oscuro) */
+  font-weight: 600;
+}
+
+.resumen-item span {
+  margin-left: auto;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--cafe-oscuro); /* Asegura que el precio del item sea oscuro si fuera necesario */
+}
+/* ============================================================
+   5. MÉTODOS DE PAGO
+   ============================================================ */
+
+/* Tarjeta seleccionable */
+.metodo-pago {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 0.9375rem 1.125rem;
+  border: 0.0938rem solid var(--gris-borde);
+  border-radius: 0.625rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  font-family: var(--font-body);
+  color: var(--cafe-oscuro);
+  margin-bottom: 0.5rem;
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+  user-select: none;
+}
+
+.metodo-pago i {
+  font-size: 1.125rem;
+  color: var(--cafe-claro);
+  width: 1.375rem;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.metodo-pago:hover {
+  border-color: var(--cafe-medio);
+  background: var(--crema);
+}
+
+.metodo-pago.activo {
+  border-color: var(--cafe-oscuro);
+  background: var(--crema);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px var(--cafe-oscuro);
+}
+
+.metodo-pago.activo i {
+  color: var(--cafe-oscuro);
+}
+
+/* Contenedor del formulario de cada método */
+.metodo-detalle {
+  padding: 0.625rem 0 0.375rem;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-0.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Indicador de red de tarjeta (Visa / MC / Amex…) ── */
+.red-tarjeta-badge {
+  display: inline-block;
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 0.5625rem;
+  border-radius: 1.25rem;
+  background: var(--crema);
+  color: var(--cafe-medio);
+  border: 1px solid var(--gris-borde);
+  margin-left: 0.5rem;
+  vertical-align: middle;
+  transition: all var(--transition);
+}
+
+/* ── Select de banco ── */
+.modal-select {
+  width: 100%;
+  padding: 0.6875rem 2.5rem 0.6875rem 0.875rem;
+  border: 0.0938rem solid var(--gris-borde);
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--cafe-oscuro);
+  background-color: var(--blanco);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%233D3028' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.875rem center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  transition: border-color var(--transition);
+  outline: none;
+}
+
+.modal-select:focus {
+  border-color: var(--cafe-medio);
+}
+
+/* ── Caja informativa (transferencia) ── */
+.metodo-info-box {
+  background: var(--crema-suave);
+  border: 1px solid var(--gris-borde);
+  border-radius: 0.5rem;
+  padding: 0.8125rem 0.9375rem;
+  margin-top: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--gris-texto);
+  line-height: 1.6;
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+}
+
+.metodo-info-box i {
+  color: var(--cafe-claro);
+  margin-top: 1px;
+  flex-shrink: 0;
+}
+
+/* ── Nota de seguridad ── */
+.seguro-nota {
+  font-size: 0.75rem;
+  color: var(--gris-texto);
+  font-family: var(--font-body);
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  margin: 1rem 0 1.125rem;
+  line-height: 1.5;
+}
+
+.seguro-nota i {
+  color: #27704a;
+  font-size: 0.8125rem;
+  flex-shrink: 0;
+}
+
+/* ============================================================
+   6. MODAL GRACIAS
+   ============================================================ */
+
+.modal-panel.modal-gracias-panel {
+  width: 31.25rem;
+  max-width: 96vw;
+  text-align: center;
+  margin: auto;
+  padding: 3.25rem 2.75rem 3rem;
+}
+
+/* Círculo de check */
+.gracias-icono {
+  width: 4.25rem;
+  height: 4.25rem;
+  border: 0.1875rem solid #27704a;
+  border-radius: 50%;
+  color: #27704a;
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.375rem;
+  animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.modal-gracias-panel h2 {
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 700;
+  color: var(--cafe-oscuro);
+  margin-bottom: 0.75rem;
+}
+
+.modal-gracias-panel>p {
+  font-size: 0.875rem;
+  color: var(--gris-texto);
+  line-height: 1.65;
+  margin-bottom: 1.375rem;
+  max-width: 23.75rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Meta del pedido (método + cliente) */
+.gracias-meta {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin: 0 0 1.25rem;
+  font-size: 0.8125rem;
+  color: var(--gris-texto);
+  flex-wrap: wrap;
+}
+
+.gracias-meta strong {
+  color: var(--cafe-oscuro);
+}
+
+/* Línea de total pagado */
+.modal-gracias-panel .resumen-linea.total {
+  background: var(--cafe-oscuro);
+  color: var(--blanco);
+  border-radius: 0.5rem;
+  padding: 0.875rem 1.125rem;
+  border: none;
+  margin-top: 1.125rem;
+  font-size: 1rem;
+}
+
+/* ============================================================
+   7. RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 860px) {
+
+  /* Checkout: pasar a una sola columna */
+  .checkout-layout {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  /* El resumen baja al final → quitar sticky */
+  .resumen-pedido {
+    position: static;
+    order: -1;
+    /* opcional: subirlo arriba en móvil */
+  }
+
+  .modal-checkout-panel {
+    padding: 1.75rem 1.375rem 1.75rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .page-carrito {
+    padding: 2.25rem 4% 3.75rem;
+  }
+
+  .carrito-container h1 {
+    font-size: 1.625rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .carrito-footer-page {
+    padding: 1.25rem 1.125rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .modal-gracias-panel {
+    padding: 2.25rem 1.5rem 2.25rem;
+  }
+
+  .modal-gracias-panel h2 {
+    font-size: 1.5rem;
+  }
+
+  .gracias-meta {
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .metodo-pago {
+    font-size: 0.8125rem;
+    padding: 0.8125rem 0.875rem;
+  }
+}
+
+/* ── Modal overlay (base compartida) ── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(20, 10, 4, 0.55);
+  backdrop-filter: blur(0.25rem);
+  z-index: 600;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+  overflow-y: auto;
+}
+
+/* Se activa con la clase .active (NO .visible) */
+.modal-overlay.visible {
+  display: flex;
+}
+
+/* Panel base de todos los modales */
+.modal-panel {
+  background: var(--blanco);
+  border-radius: var(--radius);
+  position: relative;
+  width: 100%;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.22);
+  animation: fadeUp 0.26s ease both;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Botón de cerrar modal */
+.modal-close {
+  position: absolute;
+  top: 0.875rem;
+  right: 1.125rem;
+  background: none;
+  border: none;
+  font-size: 1.625rem;
+  color: #bbb;
+  cursor: pointer;
+  line-height: 1;
+  z-index: 2;
+  transition: color 0.18s;
+}
+
+.modal-close:hover {
+  color: var(--cafe-oscuro);
+}
+
+/* ── Inputs del checkout ── */
+.modal-input {
+  width: 100%;
+  padding: 0.6875rem 0.875rem;
+  border: 0.0938rem solid var(--gris-borde);
+  border-radius: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--cafe-oscuro);
+  background: var(--blanco);
+  outline: none;
+  transition: border-color 0.18s, box-shadow 0.18s;
+}
+
+.modal-input:focus {
+  border-color: var(--cafe-medio);
+  box-shadow: 0 0 0 0.1875rem rgba(139, 94, 60, 0.1);
+}
+
+/* ── Botón principal de los modales ── */
+.btn-modal-primary {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  background: var(--cafe-oscuro);
+  color: var(--blanco);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  letter-spacing: 0.0187rem;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.btn-modal-primary:hover {
+  background: var(--cafe-medio);
+  transform: translateY(-1px);
+}
+
+/* ── Botón secundario de los modales (outline) ── */
+.btn-modal-secondary {
+  width: 100%;
+  padding: 0.875rem 1.25rem;
+  background: transparent;
+  color: var(--cafe-oscuro);
+  border: 0.0938rem solid var(--gris-borde);
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  letter-spacing: 0.0187rem;
+  cursor: pointer;
+  transition: background 0.18s, border-color 0.18s, transform 0.18s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.btn-modal-secondary:hover {
+  background: var(--crema);
+  border-color: var(--cafe-medio);
+  transform: translateY(-1px);
+}
+
+/* ── Grupo de botones del modal Gracias (Ver carrito / Ir al inicio) ── */
+.gracias-botones {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.gracias-botones .btn-modal-primary,
+.gracias-botones .btn-modal-secondary {
+  margin-top: 0;
+  flex: 1;
+}
+
+@media (max-width: 480px) {
+  .gracias-botones {
+    flex-direction: column;
+  }
+}
+
+/* ── Botón "Proceder al pago" en la página del carrito ── */
+.btn-pagar {
+  display: block;
+  width: 100%;
+  padding: 0.9375rem 1.25rem;
+  background: var(--cafe-oscuro);
+  color: var(--blanco);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  letter-spacing: 0.0312rem;
+  cursor: pointer;
+  transition: background 0.18s, transform 0.18s;
+  text-align: center;
+  margin-top: 0.25rem;
+}
+
+.btn-pagar:hover {
+  background: var(--cafe-medio);
+  transform: translateY(-1px);
+}
+
+/* ── Footer: letras claras (modo claro y oscuro) ── */
+.main-footer .logo-title,
+.main-footer .logo-sub,
+.main-footer h4,
+.main-footer p,
+.main-footer li,
+.main-footer li i,
+.main-footer .footer-copy {
+  color: #f7f4f0 !important;
+}

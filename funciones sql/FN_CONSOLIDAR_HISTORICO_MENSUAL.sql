@@ -1,0 +1,43 @@
+CREATE OR REPLACE FUNCTION FN_CONSOLIDAR_HISTORICO_MENSUAL(
+    W_ANIO TAB_HISTORICO_FAC.ANIO%TYPE, 
+    W_MES TAB_HISTORICO_FAC.MES%TYPE
+)
+RETURNS VOID AS 
+$$ 
+BEGIN
+    -- Validar que los parámetros sean lógicos
+    IF W_ANIO < 2000 OR W_MES NOT BETWEEN 1 AND 12 THEN
+        RAISE EXCEPTION 'Año o mes inválidos para la consolidación histórica.';
+    END IF;
+
+    -- Sin "::INT": EXTRACT(YEAR/MONTH FROM fecha) siempre da un entero exacto,
+    -- así que el cast de asignación a la columna INTEGER de destino lo hace
+    -- Postgres solo al insertar, sin necesidad de convertirlo a mano aquí.
+    INSERT INTO TAB_HISTORICO_FAC (ANIO, MES, NIT_PYME, TOTAL_VENTAS_MES, CANTIDAD_PEDIDOS, TOTAL_TELAS_VENDIDAS, ULTIMA_ACTUALIZACION)
+    SELECT 
+        EXTRACT(YEAR FROM h.FEC_COMPRA) AS ANIO, 
+        EXTRACT(MONTH FROM h.FEC_COMPRA) AS MES, 
+        h.NIT_PYME,
+        SUM(s.CANTIDAD_TELA * s.PRECIO_UNITARIO) AS TOTAL_VENTAS_MES, 
+        COUNT(DISTINCT h.ID_FACTURA_CODIGO) AS CANTIDAD_PEDIDOS, 
+        SUM(s.CANTIDAD_TELA) AS TOTAL_TELAS_VENDIDAS, 
+        CURRENT_TIMESTAMP
+    FROM TAB_ENCABEZADO_FACTURA h
+    INNER JOIN TAB_DETALLE_FACTURA s ON h.ID_FACTURA_CODIGO = s.ID_FACTURA_CODIGO
+    WHERE EXTRACT(YEAR FROM h.FEC_COMPRA) = W_ANIO 
+      AND EXTRACT(MONTH FROM h.FEC_COMPRA) = W_MES
+    GROUP BY EXTRACT(YEAR FROM h.FEC_COMPRA), EXTRACT(MONTH FROM h.FEC_COMPRA), h.NIT_PYME
+    ORDER BY h.NIT_PYME -- MEJORA CRÍTICA: Previene deadlocks ordenando las filas antes del upsert
+
+    -- Si ya existía el registro de esa PYME en ese mes, recalculamos con los datos vigentes
+    ON CONFLICT (ANIO, MES, NIT_PYME) 
+    DO UPDATE SET 
+        TOTAL_VENTAS_MES     = EXCLUDED.TOTAL_VENTAS_MES,
+        CANTIDAD_PEDIDOS     = EXCLUDED.CANTIDAD_PEDIDOS,
+        TOTAL_TELAS_VENDIDAS = EXCLUDED.TOTAL_TELAS_VENDIDAS,
+        ULTIMA_ACTUALIZACION = CURRENT_TIMESTAMP;
+
+    RAISE NOTICE 'Histórico del periodo %-% consolidado exitosamente.', W_ANIO, W_MES;
+END;
+$$ 
+LANGUAGE plpgsql;

@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TORIEL – Registro de Empresa (PYME)</title>
+    <link rel="stylesheet" href="../../css/autenticacion/registro.css" />
+    <link rel="stylesheet" href="../../css/autenticacion/registro_pyme.css" />
+    <link rel="stylesheet" href="../../css/autenticacion/captcha.css" />
+    <link rel="stylesheet" href="../../css/landing/darkmode.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- ======= HEADER ======= -->
+    <header class="main-header">
+      <div class="header-row header-top">
+        <div class="logo-box">
+          <a href="../../index.html" class="logo-icon">
+            <img src="../../img/LOGOTORIEL.png" alt="LOGO" />
+          </a>
+          <div class="logo-texto">
+            <span class="logo-title">TORIEL</span>
+            <span class="logo-sub">Textiles Originales y Elegantes</span>
+          </div>
+        </div>
+
+        <div class="buscador-wrapper">
+          <i class="fa-solid fa-magnifying-glass buscador-icon"></i>
+          <input
+            type="text"
+            class="buscador"
+            placeholder="Buscar productos..."
+            id="inputBuscador"
+          />
+        </div>
+
+        <div class="right-area">
+          <a
+            href="../compra/carrito.html"
+            class="btn-nav btn-carrito"
+            id="btnCarritoTexto"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>CARRITO
+            <span class="carrito-badge" id="carritoBadge">0</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="header-row header-nav">
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="../../index.html" class="nav-link active">INICIO</a></li>
+           <li><a href="../landing/catalogo.html" class="nav-link">CATÁLOGO</a></li>
+            <li>
+              <a href="../../index.html#Contacto" class="nav-link">CONTÁCTANOS</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ══════════ LAYOUT ══════════ -->
+    <main class="page-login">
+      <!-- Panel decorativo izquierdo -->
+      <div class="panel-deco" aria-hidden="true">
+        <div class="deco-content">
+          <p class="deco-title">TORIEL</p>
+          <div class="deco-ornament"></div>
+          <p class="deco-sub">Textiles Originales y Elegantes</p>
+          <p class="deco-cita" style="margin-top: 28px">
+            "Cada tela cuenta una historia.<br />La tuya empieza aquí."
+          </p>
+        </div>
+      </div>
+
+      <!-- Panel de formulario -->
+      <div class="panel-form">
+        <div class="form-container">
+          <!-- ── FORMULARIO SOLICITUD DE REGISTRO PYME ── -->
+          <div class="form-panel active" id="panelRegistroPyme">
+            <h2 class="form-titulo">Registro de empresa</h2>
+            <p class="form-subtitulo">
+              Solicita tu cuenta PYME para vender en TORIEL.
+            </p>
+            <p class="form-subtitulo" style="font-size:0.9em">
+              Un administrador revisará tu solicitud. Si es aceptada, te pediremos
+              el RUT y el certificado de Cámara de Comercio para verificar tu empresa.
+            </p>
+
+            <div class="form-group">
+              <label for="pymeRazonSocial"
+                >Nombre de la empresa / Razón social</label
+              >
+              <input
+                type="text"
+                id="pymeRazonSocial"
+                class="form-input"
+                placeholder="Textiles Ejemplo S.A.S."
+                maxlength="120"
+              />
+              <span class="error-msg" id="pymeRazonSocialError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pymeNit">NIT</label>
+              <input
+                type="text"
+                id="pymeNit"
+                class="form-input"
+                placeholder="900123456-7"
+                inputmode="numeric"
+                maxlength="15"
+              />
+              <span class="error-msg" id="pymeNitError"></span>
+            </div>
+
+            <div class="form-row" style="display: flex; gap: 12px">
+              <div class="form-group" style="flex: 1">
+                <label for="pymeContactoNombres">Nombres del contacto</label>
+                <input
+                  type="text"
+                  id="pymeContactoNombres"
+                  class="form-input"
+                  placeholder="Nombres"
+                  maxlength="80"
+                />
+              </div>
+              <div class="form-group" style="flex: 1">
+                <label for="pymeContactoApellidos"
+                  >Apellidos del contacto</label
+                >
+                <input
+                  type="text"
+                  id="pymeContactoApellidos"
+                  class="form-input"
+                  placeholder="Apellidos"
+                  maxlength="80"
+                />
+              </div>
+            </div>
+            <span class="error-msg" id="pymeContactoError"></span>
+
+            <!-- AGREGADO: registro_pyme.php exige el documento del encargado
+                 (queda como ID_USUARIO en TAB_USUARIOS). Sin este campo el
+                 backend rechazaba siempre la solicitud. -->
+            <div class="form-group">
+              <label for="pymeDocumento">Documento del encargado</label>
+              <input
+                type="text"
+                id="pymeDocumento"
+                class="form-input"
+                placeholder="1010101010"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="12"
+              />
+              <span class="error-msg" id="pymeDocumentoError"></span>
+            </div>
+            <!-- Agregar después del campo pymeDocumento -->
+            <div class="form-group">
+              <label for="pymeContactoFechaNac">Fecha de nacimiento del contacto</label>
+            <input type="date" id="pymeContactoFechaNac" class="form-input" />
+            <span class="error-msg" id="pymeContactoFechaNacError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pymeTelefono">Celular de contacto</label>
+              <input
+                type="tel"
+                id="pymeTelefono"
+                class="form-input"
+                placeholder="3001234567"
+                inputmode="numeric"
+                maxlength="10"
+              />
+              <span class="error-msg" id="pymeTelefonoError"></span>
+            </div>
+
+<!--  Campo de departamento -->
+<div class="form-group">
+    <label for="pymeDepartamento">Departamento</label>
+    <select id="pymeDepartamento" class="form-input">
+        <option value="">Selecciona tu departamento…</option>
+    </select>
+</div>
+
+<!--  Campo de ciudad (se llena automáticamente) -->
+<div class="form-group">
+    <label for="pymeCiudad">Ciudad</label>
+    <select id="pymeCiudad" class="form-input" disabled>
+        <option value="">Primero selecciona un departamento…</option>
+    </select>
+    <span class="error-msg" id="pymeCiudadError"></span>
+</div>
+
+            <!-- AGREGADO: registro_pyme.php exige "direccion", no existía
+                 este campo en el formulario original. -->
+            <div class="form-group">
+              <label for="pymeDireccion">Dirección de la empresa</label>
+              <input
+                type="text"
+                id="pymeDireccion"
+                class="form-input"
+                placeholder="Calle 10 # 20-30"
+                autocomplete="street-address"
+                maxlength="150"
+              />
+              <span class="error-msg" id="pymeDireccionError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pymeCategoria"
+                >Categoría de productos que ofreces</label
+              >
+              <select id="pymeCategoria" class="form-input">
+                <option value="">Selecciona una categoría…</option>
+                <option value="1">Textiles de Ropa</option>
+                <option value="2">Decoración</option>
+                <option value="3">Hogar</option>
+              </select>
+              <span class="error-msg" id="pymeCategoriaError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pymeEmail">Correo electrónico</label>
+              <input
+                type="email"
+                id="pymeEmail"
+                class="form-input"
+                placeholder="empresa@email.com"
+                autocomplete="email"
+                maxlength="120"
+              />
+              <span class="error-msg" id="pymeEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pymePass1">Contraseña</label>
+              <div class="pass-wrapper">
+                <input
+                  type="password"
+                  id="pymePass1"
+                  class="form-input"
+                  placeholder="••••••••"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  onclick="togglePass('pymePass1', this)"
+                  aria-label="Mostrar contraseña"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <span class="error-msg" id="pymePass1Error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="pymePass2">Confirmar contraseña</label>
+              <div class="pass-wrapper">
+                <input
+                  type="password"
+                  id="pymePass2"
+                  class="form-input"
+                  placeholder="••••••••"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  onclick="togglePass('pymePass2', this)"
+                  aria-label="Mostrar contraseña"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <span class="error-msg" id="pymePass2Error"></span>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="chkTerminosPyme" />
+              <label for="chkTerminosPyme"
+                >Acepto los <a href="#">Términos y Condiciones</a> para
+                vendedores</label
+              >
+            </div>
+            <button class="btn-primary" id="btnRegistroPymeSubmit" onclick="registrarPymeConValidacion()">
+              ENVIAR SOLICITUD
+            </button>
+
+            <p class="link-cambio">
+              ¿Ya tienes cuenta?
+              <a href="login.html">Entra aquí</a>
+            </p>
+            <p class="link-cambio">
+              ¿Eres un comprador?
+              <a href="registro.html">Regístrate como cliente</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      © 2026 TORIEL – Todos los derechos reservados.
+    </footer>
+
+    <!-- TOAST -->
+    <div id="toast"></div>
+
+<script src="../../js/autenticacion/auth.js"></script>
+<script src="../../js/autenticacion/login.js"></script>
+<script src="../../js/autenticacion/captcha.js"></script>
+<script src="../../js/landing/darkmode.js"></script>
+<script src="../../js/autenticacion/registro_pyme.js"></script>
+<script src="../../js/autenticacion/ciudades_cascada.js"></script>
+  </body>
+</html>

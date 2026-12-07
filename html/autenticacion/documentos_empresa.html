@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TORIEL – Verificación de empresa</title>
+    <link rel="stylesheet" href="../../css/autenticacion/registro.css" />
+    <link rel="stylesheet" href="../../css/autenticacion/registro_pyme.css" />
+    <link rel="stylesheet" href="../../css/landing/darkmode.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <header class="main-header">
+      <div class="header-row header-top">
+        <div class="logo-box">
+          <a href="../../index.html" class="logo-icon"><img src="../../img/LOGOTORIEL.png" alt="LOGO" /></a>
+          <div class="logo-texto">
+            <span class="logo-title">TORIEL</span>
+            <span class="logo-sub">Textiles Originales y Elegantes</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="page-login">
+      <div class="panel-deco" aria-hidden="true">
+        <div class="deco-content">
+          <p class="deco-title">TORIEL</p>
+          <div class="deco-ornament"></div>
+          <p class="deco-sub">Textiles Originales y Elegantes</p>
+        </div>
+      </div>
+
+      <div class="panel-form">
+        <div class="form-container">
+          <div class="form-panel active" id="panelDocs">
+            <h2 class="form-titulo">Verificación de empresa</h2>
+            <p class="form-subtitulo" id="docsSubtitulo">Cargando estado de tu solicitud…</p>
+
+            <!-- Aviso de rechazo (lo muestra el JS si el admin devolvió los documentos) -->
+            <div id="docsAvisoRechazo" class="error-msg" style="display:none; margin-bottom:14px"></div>
+
+            <!-- Estado: EN_REVISION / otros (sin formulario) -->
+            <div id="docsMensajeEstado" style="display:none; margin: 12px 0 20px"></div>
+
+            <!-- Estado: DOCS_PENDIENTES (formulario) -->
+            <div id="docsFormulario" style="display:none">
+              <p style="margin-bottom:16px">
+                Tu solicitud fue aceptada. Para confirmar que la empresa existe, adjunta estos dos
+                documentos en <strong>PDF</strong> (máx. 5&nbsp;MB cada uno). Solo los usa el equipo de
+                TORIEL para verificar tu empresa.
+              </p>
+
+              <div class="form-group">
+                <label for="docRut">RUT (Registro Único Tributario)</label>
+                <input type="file" id="docRut" class="form-input" accept="application/pdf,.pdf" />
+                <span class="error-msg" id="docRutError"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="docCamara">Certificado de Cámara de Comercio</label>
+                <input type="file" id="docCamara" class="form-input" accept="application/pdf,.pdf" />
+                <span class="error-msg" id="docCamaraError"></span>
+              </div>
+
+              <button class="btn-primary" id="btnEnviarDocs" onclick="enviarDocumentosEmpresa()">
+                ENVIAR DOCUMENTOS
+              </button>
+            </div>
+
+            <p class="link-cambio"><a href="login.html" onclick="return cerrarSesionDocs()">Cerrar sesión</a></p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="main-footer">© 2026 TORIEL – Todos los derechos reservados.</footer>
+    <div id="toast"></div>
+
+    <script src="../../js/autenticacion/auth.js"></script>
+    <script src="../../js/autenticacion/login.js"></script>
+    <script src="../../js/landing/darkmode.js"></script>
+    <script src="../../js/autenticacion/documentos_empresa.js"></script>
+  </body>
+</html>

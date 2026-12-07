@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TORIEL - Textiles Originales y Elegantes</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%233D3028'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23fff'%3ET%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/landing/responsive.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/landing/index.css">
+    <link rel="stylesheet" href="css/landing/productos.css">
+    <link rel="stylesheet" href="css/autenticacion/cookies.css">
+    <link rel="stylesheet" href="css/landing/darkmode.css">
+    <link rel="stylesheet" href="css/perfiles/admin.css">
+    <link rel="stylesheet" href="css/autenticacion/captcha.css">
+    <link rel="stylesheet" href="css/compra/carrito.css">
+    <link rel="stylesheet" href="css/perfiles/usuario.css">
+    <link rel="stylesheet" href="css/landing/mobile-fixes.css">
+</head>
+
+<body>
+    <!-- ======= HEADER ======= -->
+    <header class="main-header">
+        <div class="header-row header-top">
+            <div class="logo-box">
+                <a href="index.html" class="logo-icon">
+                    <img src="img/LOGOTORIEL.png" alt="LOGO">
+                </a>
+                <div class="logo-texto">
+                    <span class="logo-title">TORIEL</span>
+                    <span class="logo-sub">Textiles Originales y Elegantes</span>
+                </div>
+            </div>
+
+            <div class="buscador-wrapper">
+                <i class="fa-solid fa-magnifying-glass buscador-icon"></i>
+                <input type="text" class="buscador" placeholder="Buscar productos..." id="inputBuscador" maxlength="60" autocomplete="off">
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <div class="right-area">
+                <a href="html/autenticacion/login.html" id="btnEntrarTexto" class="btn-nav">
+                    <i class="fa-regular fa-user" id="iconoUsuario"></i><span id="textoEntrar">ENTRAR</span>
+                </a>
+                <a href="html/compra/carrito.html" class="btn-nav btn-carrito" id="btnCarritoTexto">
+                    <i class="fa-solid fa-bag-shopping"></i>CARRITO
+                    <span class="carrito-badge" id="carritoBadge">0</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="header-row header-nav">
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="index.html" class="nav-link active">INICIO</a></li>
+                    <li><a href="html/landing/catalogo.html" class="nav-link">CATÁLOGO</a></li>
+                    <li><a href="index.html#contacto-col" class="nav-link">CONTÁCTANOS</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ======= Contenido principal ======= -->
+    <main>
+        <!-- BANNER HERO -->
+        <section class="banner-hero" id="Inicio">
+            <div class="banner-texto">
+                <h1>TORIEL</h1>
+            </div>
+            <div class="banner-imagen">
+                <img src="img/BANNER.png" alt="Muestras de telas elegantes dobladas">
+            </div>
+        </section>
+
+        <!-- CATEGORÍAS -->
+        <section class="categorias-venta">
+            <div class="categorias-grid">
+                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?unidad=MTR'">
+                    <div class="categoria-icono"><img src="img/TelaPorMetro.PNG" alt="Telas por metros"></div>
+                    <h3>Telas por metros</h3>
+                </article>
+                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?unidad=RLL'">
+                    <div class="categoria-icono"><img src="img/TelasPorRollos.jpg" alt="Telas por rollos"></div>
+                    <h3>Telas por rollos</h3>
+                </article>
+                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?unidad=BLS'">
+                    <div class="categoria-icono"><img src="img/TelaRetazos.jpg" alt="Telas por bolsas"></div>
+                    <h3>Telas por bolsas</h3>
+                </article>
+                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?unidad=TRA'">
+                    <div class="categoria-icono"><img src="img/TelaPorTiras.jpg" alt="Telas por tiras"></div>
+                    <h3>Telas por tiras</h3>
+                </article>
+            </div>
+        </section>
+
+        <!-- TENDENCIAS -->
+        <section class="seccion-tendencias">
+            <div class="tendencias-header">
+                <h2>Tendencias</h2>
+                <a href="html/landing/catalogo.html" class="btn-ver-todo">Ver todo</a>
+            </div>
+            <div class="tendencias-grid" id="tendenciasGrid">
+                <!-- Se llena desde js/landing/productos.js -->
+            </div>
+        </section>
+
+        <!-- USOS -->
+        <section class="seccion-usos">
+            <div class="seccion-header">
+                <h2>¿Para qué la vas a usar?</h2>
+                <p>Filtra nuestro catálogo de telas según tu proyecto.</p>
+            </div>
+            <div class="categorias-grid categorias-grid-3">
+                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?uso=camisetas,camisas,faldas,pantalones,sudaderas,chaquetas,uniformes,vestidos,blusas'">
+                    <div class="categoria-icono"><img src="img/camisa.jpg" alt="Telas para confección de ropa"></div>
+                    <h3>Confección &amp; moda</h3>
+                </article>
+                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?uso=cojines,cortinas,sabanas,manteles,decoracion'">
+                    <div class="categoria-icono"><img src="img/cortinarustico.jpg" alt="Telas para hogar y decoración"></div>
+                    <h3>Hogar &amp; decoración</h3>
+                </article>
+                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?uso=manualidades'">
+                    <div class="categoria-icono"><img src="img/TelaRetazos.jpg" alt="Telas para manualidades"></div>
+                    <h3>Manualidades</h3>
+                </article>
+            </div>
+        </section>
+
+        <!-- RESEÑAS -->
+        <section class="seccion-reseñas">
+            <div class="seccion-header">
+                <h2>Lo que dicen nuestros clientes</h2>
+                <p>Opiniones reales de profesionales que confían en TORIEL.</p>
+            </div>
+
+            <div class="reseñas-layout">
+
+                <!-- Columna izquierda: cards -->
+                <div class="reseñas-grid">
+                    <article class="reseña-card">
+                        <div class="estrellas">★★★★★</div>
+                        <blockquote>"La calidad de las telas es excepcional. Mi proyecto de tapicería quedó increíble."
+                        </blockquote>
+                        <footer>
+                            <strong>Ana Sofía R.</strong>
+                            <span>Diseñadora de Interiores</span>
+                        </footer>
+                    </article>
+                    <article class="reseña-card">
+                        <div class="estrellas">★★★★★</div>
+                        <blockquote>"Encontré exactamente el lino que buscaba para mi colección de verano. ¡Volveré!"
+                        </blockquote>
+                        <footer>
+                            <strong>Carlos Pérez</strong>
+                            <span>Diseñador de Modas</span>
+                        </footer>
+                    </article>
+                    
+                    
+                    <article class="reseña-card">
+                        <div class="estrellas">★★★★<span style="color:#ccc">★</span></div>
+                        <blockquote>"Gran variedad y excelente servicio al cliente. Me ayudaron a elegir la tela
+                            perfecta."</blockquote>
+                        <footer>
+                            <strong>Lucía Méndez</strong>
+                            <span>Artesana Textil</span>
+                        </footer>
+                    </article>
+                </div>
+
+                <!-- Columna derecha: formulario -->
+                <div class="form-opinion">
+                    <h3>Deja tu opinión</h3>
+
+                    <!-- Estado: usuario NO logueado -->
+                    <div id="resena-bloqueado"
+                        style="display:none; flex-direction:column; align-items:center; gap:14px; padding:28px 0; text-align:center;">
+                        <div
+                            style="width:52px;height:52px;border-radius:50%;background:var(--crema);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--cafe-medio);">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <p style="font-size:14px;color:var(--gris-texto);line-height:1.6;">
+                            Debes <strong style="color:var(--cafe-oscuro);">iniciar sesión</strong> para publicar una
+                            reseña.
+                        </p>
+                        <a href="html/autenticacion/login.html" class="btn-publicar"
+                            style="text-align:center;text-decoration:none;display:block;">
+                            Iniciar sesión
+                        </a>
+                    </div>
+                    
+                    <!-- Campos del formulario (visibles solo con sesión activa) -->
+                    <div id="resena-campos">
+                        <div class="form-group">
+                            <label for="autor">Nombre</label>
+                            <input type="text" id="autor" placeholder="Tu nombre completo" maxlength="60">
+                            <span class="error-msg" id="resena-error-autor" style="display:none"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="comentario">Tu experiencia</label>
+                            <textarea id="comentario" placeholder="Comparte tu experiencia con TORIEL..."
+                                maxlength="400"></textarea>
+                            <span id="resena-contador"
+                                style="font-size:11px;color:var(--gris-texto);text-align:right;display:block;margin-top:4px;">0/400</span>
+                            <span class="error-msg" id="resena-error-comentario" style="display:none"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Calificación</label>
+                            <div class="star-selector">
+                                <input type="radio" id="s5" name="puntos" value="5"><label for="s5"
+                                    title="5 estrellas">&#x2605;</label>
+                                <input type="radio" id="s4" name="puntos" value="4"><label for="s4"
+                                    title="4 estrellas">&#x2605;</label>
+                                <input type="radio" id="s3" name="puntos" value="3" checked><label for="s3"
+                                    title="3 estrellas">&#x2605;</label>
+                                <input type="radio" id="s2" name="puntos" value="2"><label for="s2"
+                                    title="2 estrellas">&#x2605;</label>
+                                <input type="radio" id="s1" name="puntos" value="1"><label for="s1"
+                                    title="1 estrella">&#x2605;</label>
+                            </div>
+                        </div>
+
+                        <button class="btn-publicar" type="button" id="btnPublicarResena">Publicar Reseña</button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="footer-inner">
+            <!-- CONTACTO -->
+            <div id="contacto-col">
+                <h4>Contáctanos</h4>
+                <ul class="contacto-lista">
+                    <li><i class="fa-regular fa-envelope"></i> contacto@toriel.com</li>
+                    <li><i class="fa-solid fa-phone"></i> +57 317 123 4567</li>
+                    <li><i class="fa-solid fa-location-dot"></i> Bucaramanga Santander, Colombia</li>
+                </ul>
+            </div>
+            <div class="about-col">
+                <h4>Acerca de Nosotros</h4>
+                <p>En TORIEL, nuestra pasión es descubrir y ofrecer textiles que cuentan una historia.</p>
+                <button class="btn-leer-mas">Leer más</button>
+            </div>
+            <p class="footer-copy">© 2026 Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ======= MODAL DETALLE DE PRODUCTO ======= -->
+    <div class="modal-overlay centrado" id="modalDetalle">
+        <div class="modal-panel modal-detalle-panel">
+            <button class="modal-close" onclick="cerrarModal('modalDetalle')" aria-label="Cerrar">&#x2715;</button>
+            <div class="detalle-layout">
+
+                <!-- Columna imagen -->
+                <div class="detalle-imagen-col">
+                    <button type="button" id="btnFavoritoDetalle" class="btn-favorito btn-favorito-modal" data-id="" data-nombre="" data-precio="" data-img="" aria-pressed="false" aria-label="Agregar a favoritos" title="Agregar a favoritos">
+                            <i class="fa-regular fa-heart"></i>
+                        </button>
+                    <div class="detalle-img-wrap">
+                        <img id="detalleImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+                    </div>
+                </div>
+
+                <!-- Columna información -->
+                <div class="detalle-info-col">
+
+                    <div class="detalle-header">
+                        <h2 id="detalleNombre"></h2>
+                        <p class="detalle-precio" id="detallePrecio"></p>
+                    </div>
+
+                    <p class="detalle-descripcion" id="detalleDescripcion"></p>
+
+                    <!-- Selector de colores -->
+                    <div class="detalle-colores-wrap">
+                        <p class="detalle-label">
+                            Color:&nbsp;<span class="color-activo-nombre" id="detalleColorActivo"></span>
+                        </p>
+                        <div class="colores-opciones" id="detalleColores"></div>
+                    </div>
+
+                    <!-- Especificaciones técnicas -->
+                    <div class="detalle-specs">
+                        <p class="detalle-specs-titulo">Especificaciones</p>
+                        <div id="detalleSpecs"></div>
+                    </div>
+
+                    <!-- Control de cantidad -->
+                    <div class="detalle-cantidad-wrap">
+                        <p class="detalle-label">Cantidad</p>
+                        <div class="detalle-cantidad">
+                            <button onclick="cambiarCantidadDetalle(-1)" aria-label="Reducir cantidad">&#x2212;</button>
+                            <span id="detalleCantidad">1</span>
+                            <button onclick="cambiarCantidadDetalle(1)" aria-label="Aumentar cantidad">&#x2B;</button>
+                        </div>
+                    </div>
+
+                    <!-- Nota de stock bajo -->
+                    <p class="detalle-stock-nota" id="detalleStockNota" style="display:none"></p>
+
+                    <!-- Botones de acción -->
+                    <div class="detalle-acciones">
+                        <button class="btn-anadir-carrito" id="btnAnadirDetalle">
+                            <i class="fa-solid fa-bag-shopping"></i> Agregar al carrito
+                        </button>
+                        <button class="btn-comprar-ahora" id="btnComprarDetalle">
+                            <i class="fa-solid fa-bolt"></i> Comprar ahora
+                        </button>
+                    </div>
+
+                    <!-- Reseñas del producto -->
+                    <div class="detalle-resenas">
+                        <div class="detalle-resenas-header">
+                            <p class="detalle-label">Reseñas</p>
+                            <div class="detalle-resenas-resumen">
+                                <span class="estrellas" id="detalleEstrellasResumen"></span>
+                                <span id="detalleResumenTexto"></span>
+                            </div>
+                        </div>
+
+                        <div class="detalle-resenas-lista" id="detalleResenasLista"></div>
+
+                        <button type="button" class="btn-escribir-resena" id="btnMostrarFormResena">
+                            <i class="fa-regular fa-star"></i> Escribir una reseña
+                        </button>
+
+                        <!-- Estado: usuario NO logueado -->
+                        <div id="detalleResenaBloqueado"
+                            style="display:none; flex-direction:column; align-items:center; gap:12px; padding:20px 0; text-align:center;">
+                            <div
+                                style="width:44px;height:44px;border-radius:50%;background:var(--crema);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--cafe-medio);">
+                                <i class="fa-solid fa-lock"></i>
+                            </div>
+                            <p style="font-size:13px;color:var(--gris-texto);line-height:1.6;margin:0;">
+                                Debes <strong style="color:var(--cafe-oscuro);">iniciar sesión</strong> para publicar una reseña.
+                            </p>
+                            <a href="html/autenticacion/login.html" class="btn-publicar" style="text-align:center;text-decoration:none;display:inline-block;">
+                                Iniciar sesión
+                            </a>
+                        </div>
+
+                        <form class="form-resena-modal" id="formResenaModal" style="display:none">
+                            <div class="form-group">
+                                <label>Tu calificación</label>
+                                <div class="star-selector" id="starSelectorModal">
+                                    <input type="radio" name="calificacionModal" id="starModal5" value="5">
+                                    <label for="starModal5">★</label>
+                                    <input type="radio" name="calificacionModal" id="starModal4" value="4">
+                                    <label for="starModal4">★</label>
+                                    <input type="radio" name="calificacionModal" id="starModal3" value="3">
+                                    <label for="starModal3">★</label>
+                                    <input type="radio" name="calificacionModal" id="starModal2" value="2">
+                                    <label for="starModal2">★</label>
+                                    <input type="radio" name="calificacionModal" id="starModal1" value="1">
+                                    <label for="starModal1">★</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Tu nombre</label>
+                                <input type="text" id="resenaNombreModal" placeholder="Nombre" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Comentario</label>
+                                <textarea id="resenaComentarioModal" placeholder="Cuéntanos qué te pareció..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn-publicar">Publicar reseña</button>
+                        </form>
+                    </div>
+                </div><!-- /detalle-info-col -->
+            </div><!-- /detalle-layout -->
+        </div><!-- /modal-detalle-panel -->
+    </div><!-- /modalDetalle -->
+
+    <script src="js/landing/img-fallback.js"></script>
+    <script src="js/autenticacion/auth.js"></script>
+    <script src="js/landing/modal.js"></script>
+    <script src="js/compra/carrito_comun.js"></script>
+    <script src="js/landing/productos.js"></script>
+    <script src="js/landing/favoritos.js"></script>
+    <script src="js/landing/resena.js"></script>
+    <script src="js/landing/busqueda.js"></script>
+    <script src="js/landing/index.js"></script>
+    <script src="js/autenticacion/cookies.js"></script>
+    <script src="js/landing/darkmode.js"></script>
+</body>
+</html>

@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TORIEL – Registrarse (Cliente)</title>
+    <link rel="stylesheet" href="../../css/autenticacion/registro.css" />
+    <link rel="stylesheet" href="../../css/autenticacion/registro_cliente.css" />
+    <link rel="stylesheet" href="../../css/autenticacion/captcha.css" />
+    <link rel="stylesheet" href="../../css/landing/darkmode.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <!-- ======= HEADER ======= -->
+    <header class="main-header">
+      <div class="header-row header-top">
+        <div class="logo-box">
+          <a href="../../index.html" class="logo-icon">
+            <img src="../../img/LOGOTORIEL.png" alt="LOGO" />
+          </a>
+          <div class="logo-texto">
+            <span class="logo-title">TORIEL</span>
+            <span class="logo-sub">Textiles Originales y Elegantes</span>
+          </div>
+        </div>
+
+        <div class="buscador-wrapper">
+          <i class="fa-solid fa-magnifying-glass buscador-icon"></i>
+          <input
+            type="text"
+            class="buscador"
+            placeholder="Buscar productos..."
+            id="inputBuscador"
+          />
+        </div>
+
+        <div class="right-area">
+          <a
+            href="../compra/carrito.html"
+            class="btn-nav btn-carrito"
+            id="btnCarritoTexto"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>CARRITO
+            <span class="carrito-badge" id="carritoBadge">0</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="header-row header-nav">
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="../../index.html" class="nav-link active">INICIO</a></li>
+           <li><a href="../landing/catalogo.html" class="nav-link">CATÁLOGO</a></li>
+            <li>
+              <a href="../../index.html#Contacto" class="nav-link">CONTÁCTANOS</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ══════════ LAYOUT ══════════ -->
+    <main class="page-login">
+      <!-- Panel decorativo izquierdo -->
+      <div class="panel-deco" aria-hidden="true">
+        <div class="deco-content">
+          <p class="deco-title">TORIEL</p>
+          <div class="deco-ornament"></div>
+          <p class="deco-sub">Textiles Originales y Elegantes</p>
+          <p class="deco-cita" style="margin-top: 28px">
+            "Cada tela cuenta una historia.<br />La tuya empieza aquí."
+          </p>
+        </div>
+      </div>
+
+      <!-- Panel de formulario -->
+      <div class="panel-form">
+        <div class="form-container">
+          <!-- ── FORMULARIO REGISTRO CLIENTE ── -->
+          <div class="form-panel active" id="panelRegistro">
+            <h2 class="form-titulo">Enviar solicitud</h2>
+            <p class="form-subtitulo">Únete a TORIEL para empezar.</p>
+
+            <div class="form-group">
+              <label for="regNombres">Nombres</label>
+              <input
+                type="text"
+                id="regNombres"
+                class="form-input"
+                placeholder="Tus nombres"
+                autocomplete="given-name"
+                maxlength="80"
+              />
+              <span class="error-msg" id="regNombresError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regApellidos">Apellidos</label>
+              <input
+                type="text"
+                id="regApellidos"
+                class="form-input"
+                placeholder="Tus apellidos"
+                autocomplete="family-name"
+                maxlength="80"
+              />
+              <span class="error-msg" id="regApellidosError"></span>
+            </div>
+
+            <div class="form-row" style="display: flex; gap: 12px">
+              <div class="form-group" style="flex: 1">
+                <label for="regTipoDoc">Tipo de documento</label>
+                <select id="regTipoDoc" class="form-input">
+                  <option value="1">Cédula de ciudadanía</option>
+                  <option value="2">Cédula de extranjería</option>
+                </select>
+              </div>
+              <div class="form-group" style="flex: 1">
+                <label for="regDocumento">Número de documento</label>
+                <input
+                  type="text"
+                  id="regDocumento"
+                  class="form-input"
+                  placeholder="1010101010"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="12"
+                />
+              </div>
+            </div>
+            <span class="error-msg" id="regDocumentoError"></span>
+
+            <div class="form-group">
+              <label for="regFechaNac">Fecha de nacimiento</label>
+              <input
+                type="date"
+                id="regFechaNac"
+                class="form-input"
+                autocomplete="bday"
+              />
+              <span class="error-msg" id="regFechaNacError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regTelefono">Celular</label>
+              <input
+                type="tel"
+                id="regTelefono"
+                class="form-input"
+                placeholder="3001234567"
+                autocomplete="tel"
+                maxlength="10"
+                inputmode="numeric"
+              />
+              <span class="error-msg" id="regTelefonoError"></span>
+            </div>
+
+<!-- Campo de departamento -->
+<div class="form-group">
+    <label for="regDepartamento">Departamento</label>
+    <select id="regDepartamento" class="form-input">
+        <option value="">Selecciona tu departamento…</option>
+    </select>
+</div>
+
+<!-- Campo de ciudad (se llena automáticamente) -->
+<div class="form-group">
+    <label for="regCiudad">Ciudad</label>
+    <select id="regCiudad" class="form-input" disabled>
+        <option value="">Primero selecciona un departamento…</option>
+    </select>
+    <span class="error-msg" id="regCiudadError"></span>
+</div>
+
+
+            <div class="form-group">
+              <label for="regDireccion">Dirección</label>
+              <input
+                type="text"
+                id="regDireccion"
+                class="form-input"
+                placeholder="Calle 10 # 20-30"
+                autocomplete="street-address"
+                maxlength="150"
+              />
+              <span class="error-msg" id="regDireccionError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regEmail">Email</label>
+              <input
+                type="email"
+                id="regEmail"
+                class="form-input"
+                placeholder="tu@email.com"
+                autocomplete="email"
+                maxlength="120"
+              />
+              <span class="error-msg" id="regEmailError"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPass1">Contraseña</label>
+              <div class="pass-wrapper">
+                <input
+                  type="password"
+                  id="regPass1"
+                  class="form-input"
+                  placeholder="••••••••"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  onclick="togglePass('regPass1', this)"
+                  aria-label="Mostrar contraseña"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <span class="error-msg" id="regPass1Error"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="regPass2">Confirmar contraseña</label>
+              <div class="pass-wrapper">
+                <input
+                  type="password"
+                  id="regPass2"
+                  class="form-input"
+                  placeholder="••••••••"
+                  autocomplete="new-password"
+                />
+                <button
+                  type="button"
+                  class="pass-toggle"
+                  onclick="togglePass('regPass2', this)"
+                  aria-label="Mostrar contraseña"
+                >
+                  <i class="fa-regular fa-eye"></i>
+                </button>
+              </div>
+              <span class="error-msg" id="regPass2Error"></span>
+            </div>
+
+            <div class="form-check">
+              <input type="checkbox" id="chkTerminos" />
+              <label for="chkTerminos"
+                >Acepto los <a href="#">Términos y Condiciones</a></label
+              >
+            </div>
+            <span class="error-msg" id="regTerminosError"></span>
+
+            <button class="btn-primary" id="btnRegistroClienteSubmit" onclick="registrarConValidacion()">
+              CREAR CUENTA
+            </button>
+
+            <p class="link-cambio">
+              ¿Ya tienes cuenta?
+              <a href="login.html">Entra aquí</a>
+            </p>
+            <p class="link-cambio">
+              ¿Tienes una empresa y quieres vender en TORIEL?
+              <a href="registro_pyme.html">Regístrate como PYME</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+      © 2026 TORIEL – Todos los derechos reservados.
+    </footer>
+
+    <!-- TOAST -->
+    <div id="toast"></div>
+
+<script src="../../js/autenticacion/auth.js"></script>
+<script src="../../js/autenticacion/login.js"></script>
+<script src="../../js/autenticacion/captcha.js"></script>
+<script src="../../js/landing/darkmode.js"></script>
+<script src="../../js/autenticacion/registro.js"></script>
+<script src="../../js/autenticacion/ciudades_cascada.js"></script>
+  </body>
+</html>

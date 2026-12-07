@@ -1,0 +1,627 @@
+/* ============================================================
+   TORIEL — productos.css
+   Modal de detalle de producto: galería, colores, specs,
+   botones "Agregar al carrito" y "Comprar ahora".
+   ============================================================ */
+/* ============================================================
+   0. BOTÓN DE FAVORITO (corazón) — tarjetas y modal de detalle
+   ============================================================ */
+
+/* Versión sobre tarjeta de producto (esquina superior derecha) */
+.btn-favorito {
+  padding: 0;
+  line-height: 1;
+  font-family: inherit;
+  position: absolute;
+  top: 0.625rem;
+  right: 0.625rem;
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(0.1875rem);
+  color: #3D3028;
+  font-size: 0.9375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 3;
+  box-shadow: 0 2px 0.5rem rgba(0, 0, 0, 0.12);
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+}
+
+.btn-favorito:hover {
+  transform: scale(1.08);
+  background: #fff;
+}
+
+.btn-favorito i {
+  pointer-events: none;
+}
+
+/* Estado activo: corazón lleno en rojo/marca */
+.btn-favorito.activo {
+  color: #c0392b;
+}
+
+.btn-favorito.activo:hover {
+  color: #a5281a;
+}
+
+/* Asegura que el contenedor de imagen de la tarjeta pueda
+   posicionar el botón de forma absoluta */
+.tendencia-img,
+.tela-card-img {
+  position: relative;
+}
+
+/* Versión dentro del modal de detalle de producto (sobre la imagen grande) */
+.btn-favorito-modal {
+  position: absolute;
+  top: 1.125rem;
+  right: 1.125rem;
+  width: 2.625rem;
+  height: 2.625rem;
+  font-size: 1.0625rem;
+  z-index: 4;
+}
+
+.detalle-imagen-col {
+  position: relative;
+}
+
+/* ============================================================
+   1. TARJETAS DE PRODUCTO — botones de acción rápida
+   ============================================================ */
+
+/* Contenedor relativo para mostrar overlay al hover */
+.tendencia-card,
+.producto-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Overlay de acciones rápidas que aparece al hover */
+.card-acciones {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(61, 48, 40, 0.95) 0%, rgba(61, 48, 40, 0.6) 70%, transparent 100%);
+  padding: 1.25rem 1rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.tendencia-card:hover .card-acciones,
+.producto-card:hover .card-acciones {
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+/* Botón "Ver detalles" */
+.btn-ver-detalle {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(0.25rem);
+  color: var(--blanco);
+  border: 0.0938rem solid rgba(255, 255, 255, 0.4);
+  padding: 0.5625rem 0.875rem;
+  border-radius: 0.4375rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: 0.025rem;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+}
+
+.btn-ver-detalle:hover {
+  background: rgba(255, 255, 255, 0.28);
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Botón "Agregar al carrito" rápido */
+.btn-agregar-rapido {
+  width: 100%;
+  background: var(--blanco);
+  color: var(--cafe-oscuro);
+  border: none;
+  padding: 0.5625rem 0.875rem;
+  border-radius: 0.4375rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-family: var(--font-body);
+  letter-spacing: 0.025rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+}
+
+.btn-agregar-rapido:hover {
+  background: var(--crema);
+}
+
+.btn-agregar-rapido:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Badge de precio en tarjeta (opcional, ya existe como .tendencia-precio) */
+.tendencia-card .tendencia-info {
+  padding: 0.75rem 0.875rem 0.875rem;
+}
+
+/* ============================================================
+   2. MODAL DE DETALLE DE PRODUCTO
+   ============================================================ */
+
+.modal-detalle-panel {
+  width: 82.5rem !important;
+  max-width: 96vw !important;
+  max-height: 90vh !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  margin: auto;
+  border-radius: var(--radius);
+  box-shadow: 0 1.75rem 5rem rgba(0, 0, 0, 0.25);
+  transform: scale(0.96) translateY(0.5rem);
+  transition: transform 0.28s cubic-bezier(0.34, 1.2, 0.64, 1), opacity 0.25s ease;
+  opacity: 0;
+}
+
+
+.modal-overlay.visible .modal-detalle-panel {
+  transform: scale(1) translateY(0);
+  opacity: 1;
+}
+
+/* Layout: imagen izquierda | info derecha */
+.detalle-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  min-height: 28.75rem;
+}
+
+/* ── Columna imagen ── */
+.detalle-imagen-col {
+  background: var(--crema);
+  display: flex;
+  flex-direction: column;
+  padding: 2rem;
+  position: relative;
+  transition: background 0.35s ease;
+}
+
+/* flex:1 en vez de un aspect-ratio fijo: así la imagen llena TODA la
+   altura disponible de la columna (que suele ser más alta que ancha,
+   por el contenido de la columna de info), en vez de quedar como un
+   cuadrado centrado con espacio vacío arriba y abajo. */
+.detalle-img-wrap {
+  width: 100% !important;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 0.625rem;
+}
+
+#detalleImg {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;
+  object-position: center !important;
+  border-radius: 0.625rem;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  will-change: opacity, transform;
+}
+
+/* Clase que se añade al cambiar color para animar la transición */
+#detalleImg.cambiando {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+/* ── Columna información ── */
+.detalle-info-col {
+  padding: 2.25rem 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow-y: auto;
+  max-height: 90vh;
+  
+  min-height: 0;
+}
+
+/* Encabezado: nombre + precio */
+.detalle-header {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+.detalle-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.625rem;
+  font-weight: 700;
+  color: var(--cafe-oscuro);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.detalle-precio {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--cafe-oscuro);
+  font-family: var(--font-body);
+}
+
+/* Descripción */
+.detalle-descripcion {
+  font-size: 0.875rem;
+  color: var(--gris-texto);
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+/* ── Selector de colores ── */
+.detalle-colores-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.detalle-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.0312rem;
+  text-transform: uppercase;
+  color: var(--cafe-oscuro);
+  margin-bottom: 0.625rem;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.detalle-label .color-activo-nombre {
+  font-weight: 400;
+  color: var(--gris-texto);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.colores-opciones {
+  display: flex;
+  gap: 0.625rem;
+  flex-wrap: wrap;
+}
+
+.color-btn {
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 50%;
+  border: 0.1562rem solid transparent;
+  cursor: pointer;
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  outline: none;
+  flex-shrink: 0;
+}
+
+.color-btn:hover {
+  transform: scale(1.15);
+}
+
+.color-btn.activo {
+  border-color: var(--cafe-oscuro);
+  box-shadow: 0 0 0 0.1875rem rgba(61, 48, 40, 0.18), inset 0 0 0 2px rgba(255, 255, 255, 0.55);
+  transform: scale(1.1);
+}
+
+/* ── Especificaciones técnicas ── */
+.detalle-specs {
+  border: 1px solid var(--gris-borde);
+  border-radius: 0.625rem;
+  overflow: hidden;
+  margin-bottom: 1.375rem;
+}
+
+.detalle-specs-titulo {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.0437rem;
+  text-transform: uppercase;
+  color: var(--cafe-oscuro);
+  padding: 0.6875rem 1rem;
+  background: var(--crema);
+  border-bottom: 1px solid var(--gris-borde);
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.625rem 1rem;
+  border-bottom: 1px solid var(--gris-borde);
+  font-size: 0.8125rem;
+  gap: 0.75rem;
+}
+
+.spec-row:last-child {
+  border-bottom: none;
+}
+
+.spec-label {
+  font-weight: 600;
+  color: var(--cafe-oscuro);
+  flex-shrink: 0;
+}
+
+.spec-valor {
+  color: var(--gris-texto);
+  text-align: right;
+}
+
+/* ── Control de cantidad ── */
+.detalle-cantidad-wrap {
+  margin-bottom: 1.125rem;
+}
+
+.detalle-cantidad {
+  display: inline-flex;
+  align-items: center;
+  border: 0.0938rem solid var(--gris-borde);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.detalle-cantidad button {
+  width: 2.375rem;
+  height: 2.5rem;
+  background: var(--crema);
+  border: none;
+  font-size: 1.25rem;
+  font-weight: 300;
+  color: var(--cafe-oscuro);
+  cursor: pointer;
+  transition: background var(--transition);
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.detalle-cantidad button:hover {
+  background: var(--gris-borde);
+}
+
+.detalle-cantidad span {
+  min-width: 2.75rem;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--cafe-oscuro);
+  font-family: var(--font-body);
+}
+
+/* ── Botones de acción ── */
+.detalle-acciones {
+  display: flex;
+  flex-direction: column;
+  gap: 0.625rem;
+  margin-top: auto;
+  padding-top: 0.25rem;
+}
+
+/* Botón principal: Agregar al carrito */
+.btn-anadir-carrito {
+  width: 100%;
+  background: var(--cafe-oscuro);
+  color: var(--blanco);
+  border: none;
+  padding: 0.875rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: 0.0187rem;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5625rem;
+}
+
+.btn-anadir-carrito:hover {
+  background: var(--cafe-medio);
+  transform: translateY(-1px);
+}
+
+.btn-anadir-carrito:active {
+  transform: translateY(0);
+}
+
+.btn-anadir-carrito:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Botón secundario: Comprar ahora */
+.btn-comprar-ahora {
+  width: 100%;
+  background: transparent;
+  color: var(--cafe-oscuro);
+  border: 0.0938rem solid var(--cafe-oscuro);
+  padding: 0.8125rem 1.25rem;
+  border-radius: 0.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  letter-spacing: 0.0187rem;
+  cursor: pointer;
+  transition: background var(--transition), color var(--transition), transform var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5625rem;
+}
+
+.btn-comprar-ahora:hover {
+  background: var(--cafe-oscuro);
+  color: var(--blanco);
+  transform: translateY(-1px);
+}
+
+.btn-comprar-ahora:active {
+  transform: translateY(0);
+}
+
+.btn-comprar-ahora:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Nota de stock bajo */
+.detalle-stock-nota {
+  font-size: 0.75rem;
+  color: #b36a00;
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.25rem;
+}
+
+/* ============================================================
+   3. RESPONSIVE
+   ============================================================ */
+
+@media (max-width: 760px) {
+  /* En móvil el que hace scroll es TODO el panel (antes tenía
+     overflow:hidden !important y la columna de info max-height:unset,
+     así que nada podía desplazarse y no se llegaba a "Agregar al carrito"). */
+  .modal-overlay .modal-detalle-panel {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    max-height: 92vh !important;
+    max-height: 92dvh !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+
+  /* La X queda fija (sticky) arriba a la derecha mientras se hace scroll,
+     con fondo propio para verse sobre la foto. */
+  .modal-detalle-panel > .modal-close {
+    position: sticky;
+    top: 0.5rem;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    margin: 0.5rem 0.5rem -3rem auto;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #3D3028;
+    box-shadow: 0 2px 0.5rem rgba(0, 0, 0, 0.2);
+    font-size: 1.125rem;
+  }
+
+  /* El corazón pasa a la esquina IZQUIERDA para no tapar la X */
+  .btn-favorito-modal {
+    right: auto;
+    left: 1.5rem;
+    top: 1.5rem;
+  }
+
+  .detalle-layout {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  .detalle-info-col {
+    overflow-y: visible;
+  }
+
+  .detalle-imagen-col {
+    padding: 1.5rem 1.25rem 1rem;
+  }
+
+  .detalle-img-wrap {
+    max-height: 20rem;
+    aspect-ratio: 4 / 3;
+  }
+
+  .detalle-info-col {
+    padding: 1.25rem 1.25rem 1.75rem;
+    max-height: unset;
+  }
+
+  .detalle-header h2 {
+    font-size: 1.3125rem;
+  }
+
+  .detalle-precio {
+    font-size: 1.375rem;
+  }
+
+  /* Ocultar overlay hover en móvil — usar botón siempre visible */
+  .card-acciones {
+    transform: translateY(0);
+    pointer-events: all;
+    background: linear-gradient(to top, rgba(61, 48, 40, 0.9) 0%, rgba(61, 48, 40, 0.5) 80%, transparent 100%);
+  }
+}
+
+/* ── Favorito: modo oscuro y accesibilidad ── */
+html.dark .btn-favorito {
+  background: rgba(30, 30, 30, 0.85);
+  color: #f2ece6;
+}
+
+html.dark .btn-favorito.activo {
+  color: #ff6b5b;
+}
+
+.btn-favorito:focus-visible {
+  outline: 2px solid var(--cafe-oscuro, #3d3028);
+  outline-offset: 2px;
+}
+
+/* ── Imagen de reemplazo cuando una foto no carga ── */
+img.img-sin-foto {
+  object-fit: contain !important;
+  background: #efe7dd;
+}
+
+.logo-icon-fallback {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--cafe-oscuro, #3d3028);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}

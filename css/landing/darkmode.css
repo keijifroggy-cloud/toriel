@@ -1,0 +1,1082 @@
+/* ============================================================
+   TORIEL — darkmode.css
+   ============================================================ */
+
+/* ── Variables modo oscuro ── */
+html.dark {
+    --cafe-oscuro: #e8e8ea;
+    --cafe-medio: #b0b0b8;
+    --cafe-claro: #87878f;
+    --crema: #19191b;
+    --crema-suave: #212123;
+    --blanco: #2a2a2d;
+    --gris-borde: #3c3c40;
+    --gris-texto: #a0a0a6;
+    --shadow-s: 0 2px 0.5rem rgba(0, 0, 0, 0.2);
+    --shadow-m: 0 0.375rem 1.25rem rgba(0, 0, 0, 0.3);
+}
+
+/* ── Base ── */
+html.dark body {
+    background: #19191b;
+    color: #e8e8ea;
+}
+
+/* ── Header ── */
+html.dark .main-header {
+    background: #212123;
+    border-bottom: 1px solid #3c3c40;
+    box-shadow: 0 1px 0 #3c3c40;
+}
+
+html.dark .nav-link,
+html.dark .btn-nav {
+    color: #b0b0b8;
+}
+
+html.dark .nav-link:hover,
+html.dark .btn-nav:hover {
+    color: #e8e8ea;
+}
+
+html.dark .buscador {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .buscador::placeholder {
+    color: #6e6e74;
+}
+
+/* ── Carrito badge (circulo con numero de productos) ── */
+html.dark .carrito-badge {
+    background: #b0b0b8;
+    color: #121214;
+}
+
+/* ── Cards y contenedores genericos ── */
+html.dark .tendencia-card,
+html.dark .producto-card,
+html.dark .pedido-card,
+html.dark .perfil-container,
+html.dark .modal-card,
+html.dark .config-bloque,
+html.dark .perfil-content-box,
+html.dark .card-style,
+html.dark .categoria-card {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .tendencia-img {
+    background: #2a2a2d;
+}
+
+html.dark .perfil-sidebar {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+}
+
+/* ── Textos con colores hardcodeados en index.css ── */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6 {
+    color: #e8e8ea;
+}
+
+html.dark p,
+html.dark span,
+html.dark li,
+html.dark label {
+    color: #e8e8ea;
+}
+
+html.dark .texto-secundario,
+html.dark .text-muted,
+html.dark small {
+    color: #a0a0a6;
+}
+
+/* ── Hero / Banner ── */
+html.dark .banner-texto {
+    background-color: #121214;
+}
+
+/* ── Carrusel de categorias ── */
+html.dark .carrusel-contenedor {
+    background: #19191b;
+}
+
+html.dark .categoria-icono {
+    background: #19191b;
+    border-color: #3c3c40;
+}
+
+/* ── Contacto / About (background: white hardcodeado) ── */
+html.dark .seccion-contacto-about {
+    background: #19191b;
+    border-color: #3c3c40;
+}
+
+html.dark .contacto-col h4,
+html.dark .about-col h4,
+html.dark .contacto-lista li,
+html.dark .contacto-lista i,
+html.dark .about-col p {
+    color: #e8e8ea;
+}
+
+html.dark .redes-sociales a {
+    border-color: #3c3c40;
+    color: #b0b0b8;
+}
+
+html.dark .redes-sociales a:hover {
+    background: #3c3c40;
+    color: #e8e8ea;
+    border-color: #3c3c40;
+}
+
+/* ── Inputs genericos ── */
+html.dark .perfil-input,
+html.dark input:not([type="checkbox"]):not([type="radio"]),
+html.dark textarea,
+html.dark select {
+    background: #19191b;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .perfil-input::placeholder,
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #6e6e74;
+}
+
+html.dark .perfil-input:focus,
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus {
+    border-color: #b0b0b8;
+    box-shadow: 0 0 0 0.1875rem rgba(176, 176, 184, 0.2);
+    outline: none;
+}
+
+html.dark .perfil-input:disabled {
+    background: #212123;
+    color: #6e6e74;
+}
+
+/* ── Inputs especificos del modal login/registro ── */
+html.dark .modal-input {
+    background: #19191b;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .modal-input::placeholder {
+    color: #6e6e74;
+}
+
+html.dark .modal-input:focus {
+    border-color: #b0b0b8;
+    box-shadow: 0 0 0 0.1875rem rgba(176, 176, 184, 0.2);
+}
+
+/* ── Mensajes de error de campo (.error-campo, carrito.css) ── */
+html.dark .error-campo {
+    color: #ff9aa6 !important;
+    background: #3a1216 !important;
+    border-left-color: #c0392b !important;
+}
+
+/* ── Modal panel (login, registro, admin, etc.) ── */
+html.dark .modal-panel {
+    background: #2a2a2d;
+    color: #e8e8ea;
+}
+
+html.dark .modal-titulo {
+    color: #e8e8ea;
+}
+
+html.dark .modal-bienvenida {
+    color: #b0b0b8;
+}
+
+html.dark .modal-subtitulo {
+    color: #a0a0a6;
+}
+
+html.dark .modal-close {
+    color: #a0a0a6;
+}
+
+html.dark .modal-close:hover {
+    color: #e8e8ea;
+}
+
+html.dark .modal-divider {
+    color: #6e6e74;
+}
+
+html.dark .modal-divider::before,
+html.dark .modal-divider::after {
+    background: #3c3c40;
+}
+
+html.dark .modal-link-registro {
+    color: #a0a0a6;
+}
+
+html.dark .modal-link-registro a {
+    color: #b0b0b8;
+}
+
+html.dark .link-olvide {
+    color: #b0b0b8;
+}
+
+html.dark .link-admin-acceso {
+    color: #6e6e74;
+}
+
+html.dark .link-admin-acceso:hover {
+    color: #e8e8ea;
+}
+
+html.dark .pass-toggle {
+    color: #6e6e74;
+}
+
+html.dark .form-group label {
+    color: #e8e8ea;
+}
+
+html.dark .form-check {
+    color: #e8e8ea;
+}
+
+/* ── Botones sociales (Google / Apple) ── */
+html.dark .btn-social {
+    background: #212123;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .btn-social:hover {
+    background: #3c3c40;
+    border-color: #4c4c52;
+    color: #e8e8ea;
+}
+
+/* ── Social login header (Google/Apple modal) ── */
+html.dark .social-login-header {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .apple-submit {
+    background: #2a2a2d;
+    color: #e8e8ea;
+    border: 1px solid #3c3c40;
+}
+
+/* ── Footer ── */
+html.dark .main-footer {
+    background: #121214;
+    border-top: 1px solid #3c3c40;
+    color: #a0a0a6;
+}
+
+html.dark .main-footer a {
+    color: #b0b0b8;
+}
+
+html.dark .main-footer a:hover {
+    color: #e8e8ea;
+}
+
+/* ── Modal overlay ── */
+html.dark .modal-overlay {
+    background: rgba(0, 0, 0, 0.6) !important;
+}
+
+html.dark .modal-carrito-panel,
+html.dark .modal-panel,
+html.dark .modal-card {
+    background: #2a2a2d;
+    color: #e8e8ea;
+}
+
+html.dark .modal-header,
+html.dark .modal-footer,
+html.dark .modal-carrito-header {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .modal-carrito-header h3 {
+    color: #e8e8ea;
+}
+
+/* ── Carrito items ── */
+html.dark .carrito-item {
+    border-color: #3c3c40;
+}
+
+html.dark .carrito-item-img {
+    background: #19191b;
+}
+
+html.dark .carrito-item-nombre {
+    color: #e8e8ea;
+}
+
+html.dark .carrito-item-precio {
+    color: #b0b0b8;
+}
+
+html.dark .carrito-footer {
+    border-color: #3c3c40;
+    background: #2a2a2d;
+}
+
+html.dark .carrito-subtotal {
+    color: #28282a;
+}
+
+html.dark .carrito-nota {
+    color: #a0a0a6;
+}
+
+html.dark .carrito-item-del {
+    color: #6e6e74;
+}
+
+html.dark .carrito-item-del:hover {
+    color: #e07060;
+}
+
+/* ── Botones principales ── */
+html.dark .btn-guardar,
+html.dark .btn-primary,
+html.dark .btn-modal-primary,
+html.dark .btn-anadir-carrito {
+    background: #b0b0b8;
+    color: #121214;
+    border-color: #b0b0b8;
+}
+
+/* ── Asegurar contraste: fondo claro = letra oscura en modo oscuro ── */
+html.dark [style*="background: #b0b0b8"],
+html.dark [style*="background:#b0b0b8"],
+html.dark [style*="background: #e8e8ea"],
+html.dark [style*="background:#e8e8ea"],
+html.dark [style*="background: #87878f"],
+html.dark [style*="background:#87878f"],
+html.dark [style*="background: #a0a0a6"],
+html.dark [style*="background:#a0a0a6"],
+html.dark [style*="background: #fff"],
+html.dark [style*="background:#fff"],
+html.dark [style*="background: #ffffff"],
+html.dark [style*="background:#ffffff"],
+html.dark [style*="background: white"] {
+    color: #121214 !important;
+}
+
+/* ── Asegurar contraste: fondo oscuro = letra clara en modo oscuro ── */
+html.dark [style*="background: #19191b"],
+html.dark [style*="background:#19191b"],
+html.dark [style*="background: #212123"],
+html.dark [style*="background:#212123"],
+html.dark [style*="background: #2a2a2d"],
+html.dark [style*="background:#2a2a2d"],
+html.dark [style*="background: #121214"],
+html.dark [style*="background:#121214"],
+html.dark [style*="background: #3c3c40"],
+html.dark [style*="background:#3c3c40"],
+html.dark [style*="background: #000"],
+html.dark [style*="background:#000"],
+html.dark [style*="background: #000000"],
+html.dark [style*="background:#000000"],
+html.dark [style*="background: black"] {
+    color: #e8e8ea !important;
+}
+
+/* ── Asegurar contraste en modo claro (sin .dark) ── */
+/* Fondo claro = letra oscura */
+:not(.dark) [style*="background: #b0b0b8"],
+:not(.dark) [style*="background:#b0b0b8"],
+:not(.dark) [style*="background: #e8e8ea"],
+:not(.dark) [style*="background:#e8e8ea"],
+:not(.dark) [style*="background: #87878f"],
+:not(.dark) [style*="background:#87878f"],
+:not(.dark) [style*="background: #a0a0a6"],
+:not(.dark) [style*="background:#a0a0a6"],
+:not(.dark) [style*="background: #fff"],
+:not(.dark) [style*="background:#fff"],
+:not(.dark) [style*="background: #ffffff"],
+:not(.dark) [style*="background:#ffffff"],
+:not(.dark) [style*="background: white"] {
+    color: #121214 !important;
+}
+
+/* Fondo oscuro = letra clara */
+:not(.dark) [style*="background: #19191b"],
+:not(.dark) [style*="background:#19191b"],
+:not(.dark) [style*="background: #212123"],
+:not(.dark) [style*="background:#212123"],
+:not(.dark) [style*="background: #2a2a2d"],
+:not(.dark) [style*="background:#2a2a2d"],
+:not(.dark) [style*="background: #121214"],
+:not(.dark) [style*="background:#121214"],
+:not(.dark) [style*="background: #3c3c40"],
+:not(.dark) [style*="background:#3c3c40"],
+:not(.dark) [style*="background: #000"],
+:not(.dark) [style*="background:#000"],
+:not(.dark) [style*="background: #000000"],
+:not(.dark) [style*="background:#000000"],
+:not(.dark) [style*="background: black"] {
+    color: #e8e8ea !important;
+}
+
+html.dark .btn-guardar:hover,
+html.dark .btn-primary:hover,
+html.dark .btn-modal-primary:hover,
+html.dark .btn-anadir-carrito:hover {
+    background: #e8e8ea;
+    border-color: #e8e8ea;
+    color: #121214;
+}
+
+html.dark .btn-pedido-detalle {
+    border-color: #b0b0b8;
+    color: #b0b0b8;
+    background: transparent;
+}
+
+html.dark .btn-pedido-detalle:hover {
+    background: #b0b0b8;
+    color: #121214;
+}
+
+html.dark .btn-pedido-factura {
+    background: #b0b0b8;
+    color: #121214;
+}
+
+html.dark .btn-secondary,
+html.dark .btn-outline,
+html.dark .btn-ver-todo,
+html.dark .btn-leer-mas {
+    background: transparent;
+    border-color: #3c3c40;
+    color: #b0b0b8;
+}
+
+html.dark .btn-secondary:hover,
+html.dark .btn-outline:hover {
+    background: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .btn-publicar {
+    background: #b0b0b8;
+    color: #121214;
+}
+
+html.dark .btn-publicar:hover {
+    background: #e8e8ea;
+    color: #121214;
+}
+
+/* ── Perfil nav tabs ── */
+html.dark .perfil-nav .nav-item {
+    color: #6e6e74;
+}
+
+html.dark .perfil-nav .nav-item.active {
+    color: #e8e8ea;
+    border-bottom-color: #b0b0b8;
+}
+
+html.dark .perfil-nav .nav-item:hover {
+    color: #e8e8ea;
+}
+
+/* ── Pedidos ── */
+html.dark .pedido-header {
+    background: #212123;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .pedido-footer {
+    border-color: #3c3c40;
+}
+
+html.dark .spec-row,
+html.dark .detalle-fila {
+    border-color: #3c3c40;
+}
+
+html.dark .detalle-hr {
+    border-color: #3c3c40;
+}
+
+/* ── Admin sidebar ── */
+html.dark .admin-sidebar,
+html.dark .sidebar {
+    background: #121214;
+    border-color: #3c3c40;
+}
+
+html.dark .admin-nav a,
+html.dark .sidebar-nav a {
+    color: #a0a0a6;
+}
+
+html.dark .admin-nav a:hover,
+html.dark .admin-nav a.active,
+html.dark .sidebar-nav a:hover,
+html.dark .sidebar-nav a.active {
+    background: #3c3c40;
+    color: #e8e8ea;
+}
+
+/* ── Admin contenido, cards y tablas ── */
+html.dark .admin-content,
+html.dark .dashboard-card,
+html.dark .admin-tabla-wrap,
+html.dark .admin-perfil-card,
+html.dark .admin-perfil-form {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .admin-perfil-card h3 {
+    color: #e8e8ea;
+}
+
+html.dark table {
+    background: #2a2a2d;
+    color: #e8e8ea;
+    border-color: #3c3c40;
+}
+
+html.dark th {
+    background: #3c3c40;
+    color: #e8e8ea;
+    border-color: #4c4c52;
+}
+
+html.dark td {
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark tr:nth-child(even) td {
+    background: #212123;
+}
+
+html.dark tr:hover td {
+    background: #3c3c40;
+}
+
+/* ── Links generales ── */
+html.dark a {
+    color: #b0b0b8;
+}
+
+html.dark a:hover {
+    color: #e8e8ea;
+}
+
+/* ── Separadores y bordes ── */
+html.dark hr {
+    border-color: #3c3c40;
+}
+
+/* ── Secciones con background claro hardcodeado ── */
+html.dark .seccion-tendencias,
+html.dark .categorias-venta {
+    background: #19191b;
+    border-color: #3c3c40;
+}
+
+html.dark .tendencias-header h2,
+html.dark .tendencia-card h4,
+html.dark .categoria-card h3,
+html.dark .tendencia-precio {
+    color: #e8e8ea;
+}
+
+/* ── Scrollbar (navegadores webkit) ── */
+html.dark ::-webkit-scrollbar {
+    width: 0.5rem;
+    height: 0.5rem;
+}
+
+html.dark ::-webkit-scrollbar-track {
+    background: #19191b;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+    background: #3c3c40;
+    border-radius: 0.25rem;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: #4c4c52;
+}
+
+/* ── Barra de filtros del catálogo ── */
+html.dark .header-filtros {
+    border-top-color: #3c3c40;
+}
+
+html.dark .filtro-btn {
+    color: #e8e8ea;
+    background: #2a2a2d;
+    border-color: #3c3c40;
+}
+
+html.dark .filtro-btn:hover,
+html.dark .filtro-dropdown.abierto .filtro-btn {
+    background: #3c3c40;
+    border-color: #4c4c52;
+}
+
+html.dark .filtro-badge {
+    background: #b0b0b8;
+    color: #121214;
+}
+
+html.dark .filtro-limpiar {
+    color: #a0a0a6;
+}
+
+html.dark .filtro-limpiar:hover {
+    color: #e8e8ea;
+}
+
+html.dark .filtro-panel {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.5);
+}
+
+html.dark .filtro-panel .filtro-opcion {
+    color: #e8e8ea !important;
+}
+
+html.dark .filtro-panel .filtro-opcion:hover {
+    background: #3c3c40;
+}
+
+html.dark .filtro-opcion input {
+    accent-color: #b0b0b8;
+}
+
+html.dark .filtro-opcion .swatch {
+    border-color: #4c4c52;
+}
+
+/* ── Boton modo oscuro — header paginas normales ── */
+#btn-darkmode {
+    background: none;
+    border: 0.0938rem solid var(--gris-borde);
+    border-radius: 0.5rem;
+    width: 2.375rem;
+    height: 2.375rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.0625rem;
+    color: var(--cafe-oscuro);
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    flex-shrink: 0;
+}
+
+#btn-darkmode:hover {
+    background: var(--crema);
+    border-color: var(--cafe-medio);
+    transform: scale(1.08);
+}
+
+html.dark #btn-darkmode {
+    border-color: #3c3c40;
+    color: #b0b0b8;
+    background: #2a2a2d;
+}
+
+/* ── Boton modo oscuro — admin (flotante esquina) ── */
+#btn-darkmode-admin {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background: #3c3c40;
+    color: #e8e8ea;
+    border: none;
+    font-size: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.25);
+    transition: background 0.2s, transform 0.2s;
+    z-index: 9000;
+}
+
+#btn-darkmode-admin:hover {
+    background: #4c4c52;
+    transform: scale(1.1);
+}
+
+html.dark #btn-darkmode-admin {
+    background: #b0b0b8;
+    color: #121214;
+}
+
+/* ── Badges de estado de pedidos (usuario y admin) ── */
+html.dark .estado-badge,
+html.dark .pedido-estado {
+    color: #121214 !important;
+}
+
+html.dark .estado-pendiente,
+html.dark .estado-procesando {
+    background: #b89040 !important;
+    color: #121214 !important;
+}
+
+html.dark .estado-confirmado {
+    background: #4a8090 !important;
+    color: #e8e8ea !important;
+}
+
+html.dark .estado-enviado {
+    background: #4a70a0 !important;
+    color: #e8e8ea !important;
+}
+
+html.dark .estado-entregado {
+    background: #4a8060 !important;
+    color: #e8e8ea !important;
+}
+
+html.dark .estado-cancelado {
+    background: #904040 !important;
+    color: #e8e8ea !important;
+}
+
+/* ── Badges de estado de usuarios ── */
+html.dark .estado-usuario-badge.activo {
+    background: #4a8060 !important;
+    color: #e8e8ea !important;
+}
+
+html.dark .estado-usuario-badge.inactivo {
+    background: #904040 !important;
+    color: #e8e8ea !important;
+}
+
+/* ── Badges de stock ── */
+html.dark .stock-alto {
+    background: #4a8060 !important;
+    color: #e8e8ea !important;
+}
+
+html.dark .stock-medio {
+    background: #b89040 !important;
+    color: #121214 !important;
+}
+
+html.dark .stock-bajo {
+    background: #904040 !important;
+    color: #e8e8ea !important;
+}
+
+/* ── Avatar admin (circulo con inicial) ── */
+html.dark .admin-avatar,
+html.dark .mini-avatar {
+    background: #b0b0b8;
+    color: #121214;
+}
+
+/* ── Avatar perfil usuario ── */
+html.dark .perfil-avatar {
+    background: #3c3c40;
+    color: #b0b0b8;
+}
+
+html.dark .perfil-badge {
+    background: rgba(176, 176, 184, 0.18);
+    color: #b0b0b8;
+}
+
+/* ── Captcha trigger (No soy un robot) ── */
+html.dark .captcha-trigger-row {
+    background: #212123;
+    border-color: #3c3c40;
+}
+
+html.dark .captcha-trigger-row:hover {
+    border-color: #b0b0b8;
+    box-shadow: 0 0 0 2px rgba(176, 176, 184, 0.15);
+}
+
+html.dark .captcha-trigger-row.verified {
+    border-color: #4a8060;
+    background: #2a3828;
+}
+
+html.dark .captcha-trigger-checkbox {
+    background: #19191b;
+    border-color: #3c3c40;
+}
+
+html.dark .captcha-trigger-text {
+    color: #a0a0a6;
+}
+
+html.dark .captcha-trigger-logo {
+    color: #6e6e74;
+}
+
+/* ── Captcha modal ── */
+html.dark .captcha-modal {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+}
+
+html.dark .captcha-instruccion {
+    color: #a0a0a6;
+}
+
+html.dark .captcha-instruccion strong {
+    color: #e8e8ea;
+}
+
+html.dark .captcha-cell {
+    background: #19191b;
+}
+
+html.dark .captcha-placeholder {
+    background: linear-gradient(135deg, #212123 0%, #19191b 100%);
+    color: #6e6e74;
+}
+
+html.dark .captcha-btn-refresh {
+    background: #212123;
+    border-color: #3c3c40;
+    color: #a0a0a6;
+}
+
+html.dark .captcha-btn-cancelar {
+    background: transparent;
+    border-color: #3c3c40;
+    color: #6e6e74;
+}
+
+html.dark .captcha-btn-cancelar:hover {
+    background: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .captcha-brand {
+    color: #6e6e74;
+}
+
+/* ── Cookies banner ── */
+html.dark .ck-banner {
+    background: #212123;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .ck-title {
+    color: #e8e8ea;
+}
+
+html.dark .ck-desc {
+    color: #a0a0a6;
+}
+
+html.dark .ck-toggle-row {
+    background: #19191b;
+    border-color: #3c3c40;
+}
+
+html.dark .ck-toggle-row:hover {
+    background: #2a2a2d;
+    border-color: #4c4c52;
+}
+
+html.dark .ck-toggle-name {
+    color: #e8e8ea;
+}
+
+html.dark .ck-toggle-desc {
+    color: #a0a0a6;
+}
+
+html.dark .ck-legal {
+    color: #6e6e74;
+    border-top-color: #3c3c40;
+}
+
+html.dark .ck-btn-outline {
+    color: #b0b0b8;
+    border-color: #3c3c40;
+}
+
+html.dark .ck-btn-outline:hover {
+    background: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .ck-info-box {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .ck-info-title {
+    color: #e8e8ea;
+}
+
+html.dark .ck-info-body {
+    color: #a0a0a6;
+}
+
+html.dark .ck-info-body h3 {
+    color: #e8e8ea;
+    border-bottom-color: #3c3c40;
+}
+
+html.dark .ck-info-header {
+    border-bottom-color: #3c3c40;
+}
+
+html.dark .ck-info-footer {
+    border-top-color: #3c3c40;
+}
+
+/* ── Modal detalle producto ── */
+html.dark .modal-detalle-panel {
+    background: #2a2a2d;
+}
+
+html.dark .detalle-imagen-col {
+    background: #212123;
+}
+
+html.dark .detalle-header {
+    border-bottom-color: #3c3c40;
+}
+
+html.dark .detalle-header h2,
+html.dark .detalle-precio,
+html.dark .detalle-label,
+html.dark .spec-label {
+    color: #e8e8ea;
+}
+
+html.dark .detalle-descripcion,
+html.dark .spec-valor {
+    color: #a0a0a6;
+}
+
+html.dark .detalle-specs {
+    border-color: #3c3c40;
+}
+
+html.dark .detalle-specs-titulo {
+    background: #19191b;
+    border-bottom-color: #3c3c40;
+    color: #e8e8ea;
+}
+
+html.dark .detalle-cantidad {
+    border-color: #3c3c40;
+}
+
+html.dark .detalle-cantidad button {
+    background: #212123;
+    color: #e8e8ea;
+}
+
+html.dark .detalle-cantidad button:hover {
+    background: #3c3c40;
+}
+
+html.dark .detalle-cantidad span {
+    color: #e8e8ea;
+}
+
+html.dark .btn-comprar-ahora {
+    border-color: #b0b0b8;
+    color: #b0b0b8;
+}
+
+html.dark .btn-comprar-ahora:hover {
+    background: #b0b0b8;
+    color: #121214;
+}
+
+/* ── Mensajes emergentes (toasts) — fondo negro, texto legible en modo oscuro ── */
+/* #toast: login.html / registro.html (login.css / registro.css) */
+html.dark #toast {
+    background: #121214;
+    color: #e8e8ea;
+}
+
+/* #torielToast: creado por JS inline (ropa.js, hogar.js, login.js) —
+   necesita !important porque el estilo inline (background:#3D3028) tiene
+   más prioridad que una regla de clase/ID sin !important. */
+html.dark #torielToast {
+    background: #121214 !important;
+    color: #e8e8ea !important;
+}
+
+/* #favoritosToast: creado por JS inline (favoritos.js) — mismo caso. */
+html.dark #favoritosToast {
+    background: #121214 !important;
+    color: #e8e8ea !important;
+}
+
+/* .perfil-toast: usaba var(--cafe-oscuro), que en modo oscuro se redefine
+   como color CLARO (#e8e8ea) para texto — */
+html.dark .perfil-toast {
+    background: #121214;
+    color: #e8e8ea;
+}
+
+/* ── Panel PYME (perfilpyme.html / pyme.css) ──*/
+html.dark .admin-table-wrapper {
+    background: #2a2a2d;
+    border-color: #3c3c40;
+}
+
+/* Botones de acción por fila (editar / desactivar / restaurar tela):*/
+html.dark .btn-accion.btn-editar    { background: #1f3a52; color: #7fb3e0; }
+html.dark .btn-accion.btn-eliminar  { background: #3a1f24; color: #e08a96; }
+html.dark .btn-accion.btn-restaurar { background: #1f3a2a; color: #7fcf9a; }
+
+/* Badge de estado de la tela (Activa / Desactivada) */
+html.dark .estado-activa   { background: #1f3a2a; color: #7fcf9a; }
+html.dark .estado-inactiva { background: #3a1f24; color: #e08a96; }

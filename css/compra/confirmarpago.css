@@ -1,0 +1,180 @@
+.confirmacion-wrapper {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3.75rem 1.25rem;
+}
+
+.confirmacion-card {
+  background: var(--card-bg, #fff);
+  border-radius: 1.125rem;
+  box-shadow: 0 0.75rem 2.5rem rgba(0,0,0,.10);
+  padding: 3.25rem 2.75rem;
+  max-width: 32.5rem;
+  width: 100%;
+  text-align: center;
+  font-family: 'Jost', sans-serif;
+}
+
+.confirmacion-icono {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin: 0 auto 1.5rem;
+  background: var(--bg-estado);
+  color: var(--color-estado);
+}
+
+.confirmacion-titulo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--text-main, #3D3028);
+  margin: 0 0 0.625rem;
+}
+
+.confirmacion-mensaje {
+  font-size: 0.9375rem;
+  color: var(--text-muted, #6b5e54);
+  line-height: 1.6;
+  margin: 0 0 2rem;
+}
+
+.detalles-tx {
+  background: var(--box-bg, #f7f4f0);
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  text-align: left;
+  margin-bottom: 2rem;
+}
+
+.detalles-tx h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-main, #3D3028);
+  margin: 0 0 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.detalle-linea {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  color: var(--text-muted, #5a4e45);
+  padding: 0.4375rem 0;
+  border-bottom: 1px solid var(--border-color, #ede8e2);
+}
+
+.detalle-linea:last-child {
+  border-bottom: none;
+}
+
+.detalle-linea .label {
+  color: var(--text-muted, #8a7e75);
+}
+
+.detalle-linea .valor {
+  font-weight: 600;
+  color: var(--text-main, #3D3028);
+}
+
+.detalle-linea .valor.monto {
+  font-size: 1rem;
+  color: var(--color-estado);
+}
+
+.badge-estado {
+  display: inline-block;
+  padding: 0.1875rem 0.75rem;
+  border-radius: 1.25rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg-estado);
+  color: var(--color-estado);
+}
+
+.btn-confirmacion {
+  display: inline-block;
+  background: var(--btn-bg, #3D3028);
+  color: var(--btn-text, #fff);
+  font-family: 'Jost', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.875rem 2rem;
+  border-radius: 2.5rem;
+  border: none;
+  cursor: pointer;
+  transition: background .2s;
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+.btn-confirmacion:hover {
+  background: #5a4030;
+}
+
+.btn-confirmacion.secundario {
+  background: transparent;
+  color: var(--text-main, #3D3028);
+  border: 2px solid var(--text-main, #3D3028);
+  margin-bottom: 0;
+}
+
+.btn-confirmacion.secundario:hover {
+  background: var(--box-bg, #f7f4f0);
+}
+
+.error-bloque {
+  background: #fdf0f2;
+  border-radius: 0.625rem;
+  padding: 1rem 1.25rem;
+  color: #9b2335;
+  font-size: 0.875rem;
+  margin-bottom: 1.5rem;
+}
+
+.seguro-nota {
+  font-size: 0.75rem;
+  color: #a09080;
+  margin-top: 1.25rem;
+}
+
+@media(max-width:560px){
+  .confirmacion-card{padding:2.25rem 1.375rem}
+  .confirmacion-titulo{font-size:1.375rem}
+}
+
+/* ── SOPORTE MODO OSCURO INTEGRADO ──*/
+html.dark .confirmacion-card,
+html.dark .confirmacion-wrapper {
+  --card-bg: #231b15;
+  --text-main: #f7f4f0;
+  --text-muted: #cbbcb1;
+  --box-bg: #2d241e;
+  --border-color: #3d3128;
+  --btn-bg: #f7f4f0;
+  --btn-text: #231b15;
+}
+
+/* ── Footer: letras claras (modo claro y oscuro) ── */
+.main-footer .logo-title,
+.main-footer .logo-sub,
+.main-footer h4,
+.main-footer p,
+.main-footer li,
+.main-footer li i,
+.main-footer .footer-copy {
+  color: #f7f4f0 !important;
+}

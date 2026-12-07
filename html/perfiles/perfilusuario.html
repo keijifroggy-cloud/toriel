@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="es" style="overflow-x: hidden; scrollbar-width: none">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mi Perfil – TORIEL</title>
+    <link rel="stylesheet" href="../../css/landing/index.css" />
+    <link rel="stylesheet" href="../../css/perfiles/usuario.css" />
+    <link rel="stylesheet" href="../../css/landing/darkmode.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header class="main-header">
+      <div class="header-row header-top">
+        <div class="logo-box">
+          <a href="../../index.html" class="logo-icon">
+            <img src="../../img/LOGOTORIEL.png" alt="LOGO" />
+          </a>
+          <div class="logo-texto">
+            <span class="logo-title">TORIEL</span>
+            <span class="logo-sub">Textiles Originales y Elegantes</span>
+          </div>
+        </div>
+
+        <div class="buscador-wrapper">
+          <i class="fa-solid fa-magnifying-glass buscador-icon"></i>
+          <input
+            type="text"
+            class="buscador"
+            placeholder="Buscar productos..."
+            id="inputBuscador"
+          />
+        </div>
+
+        <div class="right-area">
+          <a href="../autenticacion/login.html" id="btnEntrarTexto" class="btn-nav">
+            <i class="fa-regular fa-user" id="iconoUsuario"></i
+            ><span id="textoEntrar">ENTRAR</span>
+          </a>
+          <a
+            href="../compra/carrito.html"
+            class="btn-nav btn-carrito"
+            id="btnCarritoTexto"
+          >
+            <i class="fa-solid fa-bag-shopping"></i>CARRITO
+            <span class="carrito-badge" id="carritoBadge">0</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="header-row header-nav">
+        <nav class="nav-menu">
+          <ul>
+            <li><a href="../../index.html" class="nav-link">INICIO</a></li>
+            <li><a href="../landing/catalogo.html" class="nav-link">CATÁLAGO</a></li>
+            <li>
+              <a href="../../index.html#Contacto" class="nav-link">CONTÁCTANOS</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="perfil-page">
+      <div class="perfil-container">
+        <!-- ══════ SIDEBAR ══════ -->
+        <aside class="perfil-sidebar">
+          <div class="perfil-sidebar-top">
+            <div class="perfil-avatar" id="perfilAvatar">U</div>
+            <div class="perfil-info">
+              <h3 id="perfilNombre">Usuario</h3>
+              <p id="perfilEmail">usuario@email.com</p>
+              <span class="perfil-badge" id="perfilBadge">CLIENTE</span>
+              <p class="perfil-desde" id="miembroDesde"></p>
+            </div>
+            <button class="btn-cerrar-sesion" onclick="cerrarSesionUsuario()">
+              <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+            </button>
+          </div>
+
+          <nav class="perfil-nav">
+            <a
+              href="#"
+              class="nav-item active"
+              data-seccion="cuenta"
+              onclick="
+                mostrarSeccion('cuenta');
+                return false;
+              "
+            >
+              <i class="far fa-user"></i> Mi Cuenta
+            </a>
+            <a
+              href="#"
+              class="nav-item"
+              data-seccion="pedidos"
+              onclick="
+                mostrarSeccion('pedidos');
+                return false;
+              "
+            >
+              <i class="fas fa-receipt"></i> Mis Pedidos
+            </a>
+            <a
+              href="#"
+              class="nav-item"
+              data-seccion="deseos"
+              onclick="
+                mostrarSeccion('deseos');
+                return false;
+              "
+            >
+              <i class="far fa-heart"></i> Lista de Deseos
+            </a>
+            <a
+              href="#"
+              class="nav-item"
+              data-seccion="configuracion"
+              onclick="
+                mostrarSeccion('configuracion');
+                return false;
+              "
+            >
+              <i class="fas fa-cog"></i> Configuración
+            </a>
+          </nav>
+        </aside>
+
+        <!-- ══════ CONTENIDO ══════ -->
+        <div class="perfil-content">
+          <!-- ── Mi Cuenta ── -->
+          <div id="cuentaSeccion" class="perfil-seccion active">
+            <h2>Información Personal</h2>
+            <p class="seccion-desc">Actualiza tus datos de contacto.</p>
+
+            <div class="perfil-form-grid">
+              <div class="form-group">
+                <label for="perfilNombreInput"
+                  >Nombre completo <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="perfilNombreInput"
+                  class="perfil-input"
+                  placeholder="Tu nombre completo"
+                  autocomplete="name"
+                />
+                <span class="field-error" id="errNombre"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="perfilEmailInput">Email</label>
+                <input
+                  type="email"
+                  id="perfilEmailInput"
+                  class="perfil-input"
+                  disabled
+                  autocomplete="email"
+                />
+                <p class="field-hint">El email no puede modificarse.</p>
+              </div>
+
+              <div class="form-group">
+                <label for="perfilTelefono">Teléfono</label>
+                <input
+                  type="tel"
+                  id="perfilTelefono"
+                  class="perfil-input"
+                  placeholder="Ej. 300 123 4567"
+                  autocomplete="tel"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="perfilDireccion">Dirección de envío</label>
+                <input
+                  type="text"
+                  id="perfilDireccion"
+                  class="perfil-input"
+                  placeholder="Calle, ciudad, departamento"
+                  autocomplete="street-address"
+                />
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn-guardar" onclick="guardarCambiosPerfil()">
+                <i class="fas fa-save"></i> Guardar Cambios
+              </button>
+            </div>
+          </div>
+
+          <!-- ── Mis Pedidos ── -->
+          <div id="pedidosSeccion" class="perfil-seccion">
+            <h2>Mis Pedidos</h2>
+            <p class="seccion-desc">Historial de tus compras en TORIEL.</p>
+            <div id="listaPedidos">
+              <div class="estado-vacio">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Aún no has realizado ningún pedido.</p>
+                <a href="../../index.html" class="btn-link">Explorar productos</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Lista de Deseos ── -->
+          <div id="deseosSeccion" class="perfil-seccion">
+            <h2>Lista de Deseos</h2>
+            <p class="seccion-desc">
+              Productos que guardaste para más adelante.
+            </p>
+            <div class="deseos-grid" id="listaDeseos">
+              <div class="estado-vacio">
+                <i class="far fa-heart"></i>
+                <p>Tu lista de deseos está vacía.</p>
+                <a href="../../index.html" class="btn-link">Descubrir productos</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- ── Configuración ── -->
+          <div id="configuracionSeccion" class="perfil-seccion">
+            <h2>Configuración</h2>
+            <p class="seccion-desc">Gestiona tus preferencias y seguridad.</p>
+
+            <!-- Cambiar contraseña -->
+            <div class="config-bloque">
+              <h3><i class="fas fa-lock"></i> Cambiar Contraseña</h3>
+
+              <div class="form-group">
+                <label for="passActual"
+                  >Contraseña actual <span class="req">*</span></label
+                >
+                <div class="pass-wrapper">
+                  <input
+                    type="password"
+                    id="passActual"
+                    class="perfil-input"
+                    placeholder="••••••••"
+                    autocomplete="current-password"
+                  />
+                  <button
+                    type="button"
+                    class="pass-toggle"
+                    onclick="togglePassVer('passActual', this)"
+                  >
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <span class="field-error" id="errPassActual"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="passNueva"
+                  >Nueva contraseña <span class="req">*</span></label
+                >
+                <div class="pass-wrapper">
+                  <input
+                    type="password"
+                    id="passNueva"
+                    class="perfil-input"
+                    placeholder="Mínimo 8 caracteres"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="pass-toggle"
+                    onclick="togglePassVer('passNueva', this)"
+                  >
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <span class="field-error" id="errPassNueva"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="passConfirm"
+                  >Confirmar contraseña <span class="req">*</span></label
+                >
+                <div class="pass-wrapper">
+                  <input
+                    type="password"
+                    id="passConfirm"
+                    class="perfil-input"
+                    placeholder="Repite la nueva contraseña"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    class="pass-toggle"
+                    onclick="togglePassVer('passConfirm', this)"
+                  >
+                    <i class="fa-regular fa-eye"></i>
+                  </button>
+                </div>
+                <span class="field-error" id="errPassConfirm"></span>
+              </div>
+
+              <div class="form-actions">
+                <button class="btn-guardar" onclick="cambiarPasswordCliente()">
+                  <i class="fas fa-key"></i> Actualizar Contraseña
+                </button>
+              </div>
+            </div>
+
+            <!-- Notificaciones -->
+            <div class="config-bloque">
+              <h3><i class="fas fa-bell"></i> Notificaciones</h3>
+
+              <div class="config-item">
+                <div class="config-item-texto">
+                  <span>Notificaciones por email</span>
+                  <small>Recibe actualizaciones sobre tus pedidos</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="notificacionesEmail" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="config-item">
+                <div class="config-item-texto">
+                  <span>Ofertas y promociones</span>
+                  <small>Entérate de descuentos exclusivos</small>
+                </div>
+                <label class="toggle-switch">
+                  <input type="checkbox" id="ofertasPromociones" />
+                  <span class="toggle-slider"></span>
+                </label>
+              </div>
+
+              <div class="form-actions">
+                <button
+                  class="btn-guardar btn-secundario"
+                  onclick="guardarConfiguracion()"
+                >
+                  <i class="fas fa-check"></i> Guardar Preferencias
+                </button>
+              </div>
+            </div>
+
+            <!-- Zona de peligro -->
+            <div class="config-bloque config-peligro">
+              <h3>
+                <i class="fas fa-triangle-exclamation"></i> Zona de riesgo
+              </h3>
+              <p>
+                Esta acción eliminará tu cuenta y todos tus datos de forma
+                permanente.
+              </p>
+              <button class="btn-peligro" onclick="confirmarEliminarCuenta()">
+                <i class="fas fa-trash"></i> Eliminar mi cuenta
+              </button>
+            </div>
+          </div>
+        </div>
+        <!-- /perfil-content -->
+      </div>
+      <!-- /perfil-container -->
+    </main>
+
+    <!-- ══════ MODAL: DETALLE PEDIDO ══════ -->
+    <div class="modal-overlay" id="modalDetallePedido">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Detalle del Pedido</h2>
+          <button class="modal-close" onclick="cerrarModalDetalle()">×</button>
+        </div>
+        <div class="modal-body" id="modalDetalleCuerpo"></div>
+        <div class="modal-footer">
+          <button class="btn-guardar" onclick="cerrarModalDetalle()">
+            Cerrar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ MODAL: CONFIRMAR ELIMINAR CUENTA ══════ -->
+    <div class="modal-overlay" id="modalEliminarCuenta">
+      <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+          <h2>Eliminar cuenta</h2>
+          <button class="modal-close" onclick="cerrarModalEliminar()">×</button>
+        </div>
+        <div class="modal-body">
+          <p>
+            ¿Estás seguro? Esta acción es <strong>irreversible</strong>. Se
+            eliminarán tus datos, pedidos y lista de deseos.
+          </p>
+          <div class="form-group" style="margin-top: 16px">
+            <label for="confirmDeletePass"
+              >Ingresa tu contraseña para confirmar</label
+            >
+            <input
+              type="password"
+              id="confirmDeletePass"
+              class="perfil-input"
+              placeholder="Tu contraseña"
+            />
+            <span class="field-error" id="errDeletePass"></span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancelar" onclick="cerrarModalEliminar()">
+            Cancelar
+          </button>
+          <button class="btn-peligro" onclick="eliminarCuenta()">
+            <i class="fas fa-trash"></i> Eliminar definitivamente
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════ TOAST ══════ -->
+    <div id="perfilToast" class="perfil-toast"></div>
+
+    <!--
+    ORDEN OBLIGATORIO: auth.js primero
+-->
+    <!-- ══════ FOOTER ══════ -->
+    <footer class="main-footer">
+      <div class="footer-inner">
+        <div id="contacto-col">
+          <h4>Contáctanos</h4>
+          <ul class="contacto-lista">
+            <li><i class="fa-regular fa-envelope"></i> contacto@toriel.com</li>
+            <li><i class="fa-solid fa-phone"></i> +57 317 123 4567</li>
+            <li>
+              <i class="fa-solid fa-location-dot"></i> Bucaramanga Santander,
+              Colombia
+            </li>
+          </ul>
+        </div>
+        <div class="about-col">
+          <h4>Acerca de Nosotros</h4>
+          <p>
+            En TORIEL, nuestra pasión es descubrir y ofrecer textiles que
+            cuentan una historia.
+          </p>
+          <button class="btn-leer-mas">Leer más</button>
+        </div>
+        <p class="footer-copy">© 2026 Todos los derechos reservados.</p>
+      </div>
+    </footer>
+
+    <script src="../../js/autenticacion/auth.js"></script>
+    <script src="../../js/perfiles/perfilusuario.js"></script>
+    <script src="../../js/landing/favoritos.js"></script>
+    <script src="../../js/landing/darkmode.js"></script>
+  </body>
+</html>

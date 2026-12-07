@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrador – TORIEL</title>
+    <link rel="stylesheet" href="../../css/perfiles/admin.css">
+    <link rel="stylesheet" href="../../css/landing/darkmode.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="admin-wrapper">
+
+    <!-- ═══════ SIDEBAR ═══════ -->
+    <aside class="admin-sidebar">
+        <div class="admin-brand">TORIEL <span>Admin</span></div>
+        
+        <div class="admin-user">
+            <div class="admin-avatar" id="adminAvatar">A</div>
+            <div class="admin-info">
+                <div class="admin-name" id="adminName">Administrador</div>
+                <div class="admin-email" id="adminEmail">admin@toriel.com</div>
+            </div>
+        </div>
+        
+        <nav class="admin-nav">
+            <!-- Dashboard -->
+            <button class="admin-nav-item active" data-seccion="dashboard" onclick="cambiarSeccion('dashboard')">
+                <i class="fas fa-chart-pie"></i>
+                <span class="nav-label">Dashboard</span>
+            </button>
+            
+            <!-- Solicitudes PYME -->
+            <button class="admin-nav-item" data-seccion="solicitudesPyme" onclick="cambiarSeccion('solicitudesPyme')">
+                <i class="fas fa-building"></i>
+                <span class="nav-label">Solicitudes PYME</span>
+                <span class="nav-badge" id="badgeSolicitudesPyme">0</span>
+            </button>
+            
+            <!-- Auditoría -->
+            <button class="admin-nav-item" data-seccion="auditoria" onclick="cambiarSeccion('auditoria')">
+                <i class="fas fa-clipboard-list"></i>
+                <span class="nav-label">Auditoría</span>
+            </button>
+            
+            <!-- Usuarios -->
+            <button class="admin-nav-item" data-seccion="usuarios" onclick="cambiarSeccion('usuarios')">
+                <i class="fas fa-users"></i>
+                <span class="nav-label">Usuarios</span>
+            </button>
+        </nav>
+        
+        <button class="admin-logout-btn" onclick="logoutAdmin()">
+           <i class="fas fa-sign-out-alt"></i>
+        <span class="nav-label">Cerrar sesión</span>
+</button>
+    </aside>
+
+    <!-- ═══════ MAIN ═══════ -->
+    <main class="admin-main">
+
+        <!-- ── DASHBOARD ── -->
+        <section id="dashboardSeccion" class="admin-seccion active">
+            <div class="seccion-header">
+                <h1>Dashboard</h1>
+                <p class="page-subtitle">Resumen general de la plataforma</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-dollar-sign"></i></div>
+                    <div>
+                        <p class="stat-value" id="statVentasHoy">$0</p>
+                        <p class="stat-label">Ventas hoy</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-receipt"></i></div>
+                    <div>
+                        <p class="stat-value" id="statPedidos">0</p>
+                        <p class="stat-label">Pedidos totales</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-users"></i></div>
+                    <div>
+                        <p class="stat-value" id="statUsuarios">0</p>
+                        <p class="stat-label">Clientes</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon"><i class="fas fa-boxes"></i></div>
+                    <div>
+                        <p class="stat-value" id="statProductos">0</p>
+                        <p class="stat-label">Productos activos</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <h3>Últimos pedidos</h3>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>#Pedido</th>
+                            <th>Cliente</th>
+                            <th>Total</th>
+                            <th>Estado</th>
+                            <th>Fecha</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ultimosPedidos">
+                        <tr><td colspan="5" class="empty-row">No hay pedidos recientes</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ── SOLICITUDES PYME ── -->
+        <section id="solicitudesPymeSeccion" class="admin-seccion">
+            <div class="seccion-header">
+                <h1>Solicitudes de registro PYME</h1>
+                <p class="page-subtitle">Revisa y aprueba las solicitudes de nuevas empresas</p>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Empresa</th>
+                            <th>NIT</th>
+                            <th>Contacto</th>
+                            <th>Ciudad</th>
+                            <th>Categoría</th>
+                            <th>RUT</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaSolicitudesPyme">
+                        <tr><td colspan="7" class="empty-row">Cargando…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ── AUDITORÍA ── -->
+        <section id="auditoriaSeccion" class="admin-seccion">
+            <div class="seccion-header">
+                <h1>Auditoría del Sistema</h1>
+                <p class="page-subtitle">Registro de todas las actividades realizadas en la plataforma</p>
+            </div>
+            <div id="auditoriaContainer"></div>
+        </section>
+
+        <!-- ── USUARIOS ── -->
+        <section id="usuariosSeccion" class="admin-seccion">
+            <div class="seccion-header">
+                <h1>Gestión de Usuarios</h1>
+                <p class="page-subtitle">Lista de todos los usuarios registrados en la plataforma</p>
+            </div>
+
+            <div class="admin-table-wrapper">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Usuario</th>
+                            <th>Email</th>
+                            <th>Rol</th>
+                            <th>Estado</th>
+                            <th>Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tablaUsuariosAdmin"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- ═══════ MODALES ═══════ -->
+
+<!-- MODAL: DETALLE PEDIDO -->
+<div class="modal-overlay" id="modalDetalle">
+    <div class="modal-card">
+        <div class="modal-header">
+            <h2>Detalle del Pedido</h2>
+            <button class="modal-close" onclick="cerrarModalDetalle()">×</button>
+        </div>
+        <div class="modal-body" id="modalDetalleCuerpo"></div>
+        <div class="modal-footer">
+            <button class="btn-guardar" onclick="cerrarModalDetalle()">Cerrar</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: RECHAZAR SOLICITUD PYME -->
+<div class="modal-overlay" id="modalRechazarPyme">
+    <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+            <h2>Rechazar solicitud</h2>
+            <button class="modal-close" onclick="cerrarModalRechazarPyme()">×</button>
+        </div>
+        <div class="modal-body">
+            <p>Esta acción elimina la solicitud (empresa + usuario) para que puedan volver a registrarse.</p>
+            <div class="form-group">
+                <label for="motivoRechazoPyme">Motivo (opcional)</label>
+                <textarea id="motivoRechazoPyme" class="form-input" rows="3"></textarea>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancelar" onclick="cerrarModalRechazarPyme()">Cancelar</button>
+            <button class="btn-eliminar-modal" id="btnConfirmarRechazoPyme">
+                <i class="fas fa-ban"></i> Rechazar solicitud
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: CONFIRMAR ELIMINACIÓN -->
+<div class="modal-overlay" id="modalConfirmar">
+    <div class="modal-card modal-card-sm">
+        <div class="modal-header">
+            <h2>Confirmar eliminación</h2>
+            <button class="modal-close" onclick="cerrarModalConfirmar()">×</button>
+        </div>
+        <div class="modal-body">
+            <p>¿Estás seguro? Esta acción <strong>no se puede deshacer</strong>.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancelar" onclick="cerrarModalConfirmar()">Cancelar</button>
+            <button class="btn-eliminar-modal" id="btnConfirmarEliminar">
+                <i class="fas fa-trash"></i> Eliminar
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- ═══════ TOAST ═══════ -->
+<div id="adminToast" class="admin-toast"></div>
+
+<!-- ═══════ SCRIPTS ═══════ -->
+<script src="../../js/autenticacion/auth.js"></script>
+<script src="../../js/perfiles/perfiladmin.js"></script>
+<script src="../../js/landing/darkmode.js"></script>
+
+</body>
+</html>

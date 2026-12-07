@@ -1,0 +1,604 @@
+/* ================================================
+   COOKIES.CSS — Banner TORIEL
+   Diseño: panel lateral derecho, altura automática
+   ================================================ */
+
+:root {
+    --ck-brown-dark: #3D3028;
+    --ck-brown-mid: #6D5B50;
+    --ck-brown-light: #94705D;
+    --ck-accent: #8b5e3c;
+    --ck-cream: #F5F0EB;
+    --ck-cream-soft: #FAF7F4;
+    --ck-white: #FFFFFF;
+    --ck-border: #E8E0D8;
+    --ck-text-muted: #888078;
+
+    --ck-font-head: 'Cormorant Garamond', Georgia, serif;
+    --ck-font-body: 'Jost', 'Segoe UI', sans-serif;
+
+    --ck-shadow-panel: -0.25rem 0.5rem 2rem rgba(61, 48, 40, 0.18);
+}
+
+/* ------------------------------------------------
+   Overlay
+   ------------------------------------------------ */
+.ck-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(61, 48, 40, 0.22);
+    backdrop-filter: blur(1px);
+    -webkit-backdrop-filter: blur(1px);
+    z-index: 9998;
+}
+
+.ck-overlay.visible {
+    display: block;
+}
+
+.ck-orb {
+    display: none;
+}
+
+/* ------------------------------------------------
+   Panel: esquina inferior derecha, altura automática
+   ------------------------------------------------ */
+.ck-banner {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 21.25rem;
+    max-width: calc(100vw - 2rem);
+    background: var(--ck-cream-soft);
+    border: 2px solid var(--ck-brown-dark);
+    box-shadow: var(--ck-shadow-panel);
+    z-index: 10000;
+    font-family: var(--ck-font-body);
+    color: var(--ck-brown-dark);
+    display: none;
+}
+
+.ck-banner.visible {
+    display: block;
+    animation: ckPanelIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ckPanelIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 1rem)) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+/* Franja superior */
+.ck-topbar {
+    height: 0.25rem;
+    background: var(--ck-brown-dark);
+}
+
+/* ------------------------------------------------
+   Interior
+   ------------------------------------------------ */
+.ck-inner {
+    padding: 1.5rem;
+}
+
+/* ------------------------------------------------
+   Pasos
+   ------------------------------------------------ */
+.ck-step {
+    display: none;
+}
+
+.ck-step.active {
+    display: block;
+    animation: ckStepIn 0.25s ease both;
+}
+
+@keyframes ckStepIn {
+    from {
+        opacity: 0;
+        transform: translateY(0.375rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ------------------------------------------------
+   Paso 1
+   ------------------------------------------------ */
+#ck-step-1 .ck-icon-big {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: var(--ck-cream);
+    border: 2px solid var(--ck-brown-dark);
+    border-radius: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+#ck-step-1 .ck-step-label {
+    margin-bottom: 0.1875rem;
+}
+
+#ck-step-1 .ck-title {
+    font-size: 1.55rem;
+    margin-bottom: 0.5rem;
+}
+
+#ck-step-1 .ck-desc {
+    font-size: 0.85rem;
+    margin-bottom: 0;
+}
+
+#ck-step-1 .ck-actions {
+    flex-direction: column;
+    margin-top: 1.25rem;
+    gap: 0.5rem;
+}
+
+/* ------------------------------------------------
+   Paso 2
+   ------------------------------------------------ */
+#ck-step-2 .ck-text-col .ck-step-label {
+    margin-bottom: 0.1875rem;
+}
+
+#ck-step-2 .ck-text-col .ck-title {
+    font-size: 1.3rem;
+    margin-bottom: 0.375rem;
+}
+
+#ck-step-2 .ck-text-col .ck-desc {
+    font-size: 0.82rem;
+    margin-bottom: 0.9rem;
+}
+
+#ck-step-2 .ck-controls-col {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+#ck-step-2 .ck-actions {
+    margin-top: 0.9rem;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+#ck-step-2 .ck-btn {
+    flex: none;
+    width: 100%;
+}
+
+/* ------------------------------------------------
+   Tipografía
+   ------------------------------------------------ */
+.ck-step-label {
+    font-family:    var(--ck-font-body);
+    font-size:      0.64rem;
+    font-weight:    700;
+    color:          var(--ck-accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin:         0 0 0.3125rem;
+}
+
+.ck-title {
+    font-family: var(--ck-font-head);
+    font-size:   1.5rem;
+    font-weight: 700;
+    color:       var(--ck-brown-dark);
+    margin:      0 0 0.5rem;
+    line-height: 1.15;
+}
+
+.ck-desc {
+    font-family: var(--ck-font-body);
+    font-size: 0.87rem;
+    color: var(--ck-text-muted);
+    line-height: 1.65;
+    margin: 0;
+}
+
+/* ------------------------------------------------
+   Filas toggle — sin redondeo, lista unificada
+   ------------------------------------------------ */
+.ck-toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background: var(--ck-white);
+    border: 1px solid var(--ck-border);
+    border-radius: 0;
+    padding: 0.5625rem 0.6875rem;
+    transition: background 0.15s, border-color 0.15s;
+    position: relative;
+}
+
+.ck-toggle-row+.ck-toggle-row {
+    border-top: none;
+}
+
+.ck-toggle-row:hover {
+    background: var(--ck-cream);
+    border-color: var(--ck-brown-mid);
+    z-index: 1;
+}
+
+.ck-toggle-row:hover+.ck-toggle-row {
+    border-top-color: var(--ck-brown-mid);
+}
+
+.ck-toggle-name {
+    font-family: var(--ck-font-body);
+    font-size: 0.83rem;
+    font-weight: 600;
+    color: var(--ck-brown-dark);
+    margin: 0 0 1px;
+}
+
+.ck-toggle-desc {
+    font-family: var(--ck-font-body);
+    font-size: 0.72rem;
+    color: var(--ck-text-muted);
+    margin: 0;
+}
+
+/* Badge cuadrado sólido */
+.ck-badge {
+    font-family: var(--ck-font-body);
+    font-size: 0.6rem;
+    font-weight: 700;
+    color: var(--ck-white);
+    background: var(--ck-brown-mid);
+    border: none;
+    padding: 0.1875rem 0.4375rem;
+    border-radius: 0;
+    white-space: nowrap;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    flex-shrink: 0;
+}
+
+/* ------------------------------------------------
+   Switch cuadrado
+   ------------------------------------------------ */
+.ck-switch {
+    position: relative;
+    width: 2.5rem;
+    height: 1.375rem;
+    min-width: 2.5rem;
+    cursor: pointer;
+    display: block;
+    flex-shrink: 0;
+}
+
+.ck-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+    position: absolute;
+}
+
+.ck-switch .ck-track {
+    position: absolute;
+    inset: 0;
+    border-radius: 0;
+    background: var(--ck-border);
+    border: 1px solid var(--ck-brown-light);
+    transition: background 0.2s;
+}
+
+.ck-switch input:checked+.ck-track {
+    background: var(--ck-brown-dark);
+    border-color: var(--ck-brown-dark);
+}
+
+.ck-switch .ck-knob {
+    position:       absolute;
+    top:            0.1875rem;
+    left:           0.1875rem;
+    width:          0.875rem;
+    height:         0.875rem;
+    border-radius:  0;
+    background:     var(--ck-white);
+    box-shadow:     0 1px 0.1875rem rgba(61, 48, 40, 0.25);
+    transition:     left 0.2s ease;
+    pointer-events: none;
+}
+
+.ck-switch input:checked~.ck-knob {
+    left: 1.3125rem;
+}
+
+/* ------------------------------------------------
+   Botones — cuadrados
+   ------------------------------------------------ */
+.ck-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+}
+
+.ck-btn {
+    flex: 1;
+    padding: 0.6875rem 1rem;
+    border-radius: 0;
+    font-family: var(--ck-font-body);
+    font-size: 0.83rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: background 0.18s, color 0.18s, border-color 0.18s;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.ck-btn-main {
+    background:   var(--ck-brown-dark);
+    color:        var(--ck-white);
+    border-color: var(--ck-brown-dark);
+}
+
+.ck-btn-main:hover {
+    background:   var(--ck-accent);
+    border-color: var(--ck-accent);
+}
+
+.ck-btn-outline {
+    background:   transparent;
+    color:        var(--ck-brown-dark);
+    border-color: var(--ck-brown-dark);
+}
+
+.ck-btn-outline:hover {
+    background: var(--ck-brown-dark);
+    color:      var(--ck-white);
+}
+
+/* ------------------------------------------------
+   Pie legal — separado con línea, sin espacio muerto
+   ------------------------------------------------ */
+.ck-legal {
+    font-family: var(--ck-font-body);
+    font-size:   0.69rem;
+    color:       var(--ck-text-muted);
+    text-align:  left;
+    margin:      1rem 0 0;
+    padding-top: 0.9rem;
+    border-top:  1px solid var(--ck-border);
+    line-height: 1.6;
+}
+
+.ck-legal a {
+    color: var(--ck-accent);
+}
+
+.ck-legal a:hover {
+    text-decoration: underline;
+}
+
+/* ================================================
+   MODAL INFO LEGAL
+   ================================================ */
+.ck-info-modal {
+    display:   none;
+    position:  fixed;
+    top:       50%;
+    left:      50%;
+    transform: translate(-50%, -50%);
+    width:     21.25rem;
+    max-width: calc(100vw - 2rem);
+    z-index:   10001;
+}
+
+.ck-info-modal.visible {
+    display: block;
+    animation: ckInfoIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ckInfoIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 0.75rem)) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+.ck-info-box {
+    background:     var(--ck-white);
+    border:         2px solid var(--ck-brown-dark);
+    box-shadow:     var(--ck-shadow-panel);
+    font-family:    var(--ck-font-body);
+    color:          var(--ck-brown-dark);
+    overflow:       hidden;
+    display:        flex;
+    flex-direction: column;
+    max-height:     calc(100vh - 4rem);
+}
+
+.ck-info-topbar {
+    height: 0.25rem;
+    background: var(--ck-brown-dark);
+    flex-shrink: 0;
+}
+
+.ck-info-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem 0.75rem;
+    border-bottom: 1px solid var(--ck-border);
+    flex-shrink: 0;
+}
+
+.ck-info-title {
+    font-family: var(--ck-font-head);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ck-brown-dark);
+    margin: 0;
+}
+
+.ck-info-close {
+    width: 1.875rem;
+    height: 1.875rem;
+    border-radius: 0;
+    border: 2px solid var(--ck-border);
+    background: transparent;
+    color: var(--ck-text-muted);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    flex-shrink: 0;
+}
+
+.ck-info-close:hover {
+    background: var(--ck-brown-dark);
+    color: var(--ck-white);
+    border-color: var(--ck-brown-dark);
+}
+
+.ck-info-body {
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    font-size: 0.84rem;
+    line-height: 1.75;
+    color: var(--ck-text-muted);
+    scrollbar-width: thin;
+    scrollbar-color: var(--ck-border) transparent;
+    max-height: 18.75rem;
+}
+
+.ck-info-body h3 {
+    font-family: var(--ck-font-body);
+    font-size: 0.67rem;
+    font-weight: 700;
+    color: var(--ck-brown-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 1rem 0 0.25rem;
+    padding-bottom: 0.1875rem;
+    border-bottom: 1px solid var(--ck-border);
+}
+
+.ck-info-body h3:first-of-type {
+    margin-top: 0;
+}
+
+.ck-info-body p {
+    margin: 0 0 0.4375rem;
+}
+
+/* Fecha — chip rectangular bien visible */
+.ck-info-fecha {
+    display:        inline-block         !important;
+    font-size:      0.71rem              !important;
+    font-weight:    600                  !important;
+    color:          var(--ck-white)      !important;
+    background:     var(--ck-brown-mid)  !important;
+    padding:        0.25rem 0.625rem     !important;
+    margin-bottom:  1rem                 !important;
+    border-radius:  0                    !important;
+    letter-spacing: 0.04em               !important;
+    line-height:    1.4                  !important;
+}
+
+.ck-info-footer {
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid var(--ck-border);
+    flex-shrink: 0;
+}
+
+.ck-info-footer .ck-btn {
+    width: 100%;
+}
+
+/* ================================================
+   Responsive móvil
+   ================================================ */
+@media (max-width: 480px) {
+    .ck-banner {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+    }
+
+    .ck-banner.visible {
+        animation: ckSlideUp 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes ckSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .ck-info-modal {
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        transform: none;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .ck-info-modal.visible {
+        animation: ckInfoSlideUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes ckInfoSlideUp {
+        from {
+            opacity: 0;
+            transform: translateY(100%);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .ck-info-box {
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+        max-height: 85vh;
+    }
+}

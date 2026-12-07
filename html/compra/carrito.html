@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TORIEL - Mi Carrito</title>
+  <link rel="stylesheet" href="../../css/landing/index.css">
+  <link rel="stylesheet" href="../../css/compra/carrito.css">
+  <link rel="stylesheet" href="../../css/landing/darkmode.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- ======= HEADER ======= -->
+  <header class="main-header">
+    <div class="header-row header-top">
+      <div class="logo-box">
+        <a href="../../index.html" class="logo-icon">
+          <img src="../../img/LOGOTORIEL.png" alt="LOGO">
+        </a>
+        <div class="logo-texto">
+          <span class="logo-title">TORIEL</span>
+          <span class="logo-sub">Textiles Originales y Elegantes</span>
+        </div>
+      </div>
+
+      <div class="buscador-wrapper">
+        <i class="fa-solid fa-magnifying-glass buscador-icon"></i>
+        <input type="text" class="buscador" placeholder="Buscar productos..." id="inputBuscador">
+        <div class="search-dropdown" id="searchDropdown">
+          <div class="search-item recent">
+            <div class="search-item-icon"><i class="fa-regular fa-clock"></i></div>
+            <span class="search-item-nombre">algodón orgánico</span>
+            <span class="search-item-tipo">Reciente</span>
+          </div>
+          <div class="search-item">
+            <div class="search-item-img" style="background:#ccc"></div>
+            <div class="search-item-info">
+              <span class="search-item-nombre">Tela Lycra Nylon</span>
+              <span class="search-item-desc">Tela elástica de alta calidad...</span>
+            </div>
+            <span class="search-item-tipo">Producto</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="right-area">
+        <a href="../autenticacion/login.html" id="btnEntrarTexto" class="btn-nav">
+          <i class="fa-regular fa-user" id="iconoUsuario"></i><span id="textoEntrar">ENTRAR</span>
+        </a>
+        <a href="carrito.html" class="btn-nav btn-carrito" id="btnCarritoTexto">
+          <i class="fa-solid fa-bag-shopping"></i>CARRITO
+          <span class="carrito-badge" id="carritoBadge">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-carrito">
+    <div class="carrito-container">
+      <h1>Mi Carrito de Compras</h1>
+
+      <div class="carrito-items-page" id="carritoItemsPage">
+        <p class="carrito-vacio">Tu carrito está vacío.</p>
+      </div>
+
+      <div class="carrito-footer-page" id="carritoFooter" style="display:none;">
+        <div class="carrito-subtotal">
+          <span>Subtotal</span>
+          <strong id="carritoSubtotal">$ 0</strong>
+        </div>
+        <p class="carrito-nota">Los gastos de envío e impuestos se calculan al finalizar la compra.</p>
+        <button class="btn-pagar" onclick="irACheckout()">Proceder al pago</button>
+        <a href="../../index.html" class="btn-seguir-comprando">Seguir comprando</a>
+      </div>
+    </div>
+  </main>
+
+
+  <!-- ======= MODAL CHECKOUT - ENVÍO ======= -->
+  <div id="modalCheckout" class="modal-overlay centrado">
+    <div class="modal-panel modal-checkout-panel">
+      <button class="modal-close" onclick="cerrarModal('modalCheckout')">×</button>
+      <div class="checkout-layout">
+
+        <!-- IZQUIERDA: Formulario de envío -->
+        <div class="checkout-left">
+          <h3>Dirección de Envío</h3>
+
+          <!-- Nombre completo -->
+          <div class="form-group">
+            <label>Nombre Completo <span style="color:#9b2335">*</span></label>
+            <input type="text" id="envioNombre" placeholder="Ej: Laura Martínez Gómez"
+              class="modal-input campo-nombre-envio" autocomplete="name" maxlength="80" />
+            <span class="error-campo error-envio" id="errorNombre"></span>
+            <span class="nota-campo">Nombre y apellido tal como aparecen en tu documento.</span>
+          </div>
+
+          <!-- Dirección -->
+          <div class="form-group">
+            <label>Dirección <span style="color:#9b2335">*</span></label>
+            <input type="text" id="envioDireccion" placeholder="Ej: Calle 80 # 7-51 Apto 302" class="modal-input"
+              autocomplete="street-address" maxlength="120" />
+            <span class="error-campo error-envio" id="errorDireccion"></span>
+            <span class="nota-campo">Incluye tipo de vía: Calle, Carrera, Avenida, Diagonal…</span>
+          </div>
+
+          <!-- Ciudad + Código Postal -->
+<!-- AGREGA este bloque en su lugar: -->
+<div class="form-group">
+    <label>Departamento <span style="color:#9b2335">*</span></label>
+    <select id="envioDepartamento" class="modal-input">
+        <option value="">Selecciona tu departamento…</option>
+    </select>
+</div>
+
+<div class="form-group">
+    <label>Ciudad <span style="color:#9b2335">*</span></label>
+    <select id="envioCiudad" class="modal-input" disabled>
+        <option value="">Primero selecciona un departamento…</option>
+    </select>
+    <span class="error-campo error-envio" id="errorCiudad"></span>
+</div>
+
+<!-- Código postal: ya no se le pide al usuario, se autocompleta según la ciudad -->
+<input type="hidden" id="envioPostal" />
+
+          <!-- Teléfono (opcional, útil para mensajería) -->
+          <div class="form-group">
+            <label>Teléfono de contacto <span style="color:#8a7e75;font-weight:400">(opcional)</span></label>
+            <input type="tel" id="envioTelefono" placeholder="Ej: 3001234567" class="modal-input" autocomplete="tel"
+              maxlength="12" />
+            <span class="error-campo error-envio" id="errorTelefono"></span>
+            <span class="nota-campo">Para que el mensajero pueda contactarte.</span>
+          </div>
+
+          <button class="btn-modal-primary" onclick="validarEnvioYContinuar()">
+            Continuar al Pago <i class="fa-solid fa-arrow-right" style="margin-left:6px"></i>
+          </button>
+        </div><!-- /checkout-left -->
+
+        <!-- DERECHA: Resumen del pedido -->
+        <div class="checkout-right">
+          <div class="resumen-pedido">
+            <h3>Resumen del Pedido</h3>
+            <div id="resumenItems"></div>
+            <div class="resumen-linea"><span>Subtotal</span><span id="resSubtotal">$ 0</span></div>
+            <div class="resumen-linea"><span>Envío</span><span>$ 15.000</span></div>
+            <div class="resumen-linea"><span>IVA (19%)</span><span id="resIva">$ 0</span></div>
+            <div class="resumen-linea total"><span>Total</span><span id="resTotal">$ 0</span></div>
+          </div>
+        </div>
+
+      </div><!-- /checkout-layout -->
+    </div><!-- /modal-panel -->
+  </div>
+
+
+  <!-- ======= MODAL PAGO (solo Wompi) ======= -->
+  <div id="modalPago" class="modal-overlay centrado">
+    <div class="modal-panel modal-checkout-panel">
+      <button class="modal-close" onclick="cerrarModal('modalPago')">×</button>
+      <div class="checkout-layout">
+
+        <!-- IZQUIERDA: Pago con Wompi -->
+        <div class="checkout-left">
+          <a href="#" class="link-volver" onclick="cambiarModal('modalPago','modalCheckout')">
+            ← Volver a envío
+          </a>
+          <h3>Confirmar Pago</h3>
+
+          <!-- Bloque Wompi -->
+          <div style="
+            border: 2px solid #e8e0d8;
+            border-radius: 14px;
+            padding: 24px 20px;
+            margin: 20px 0;
+            background: #faf8f6;
+            text-align: center;
+          ">
+            <!-- Logo / nombre Wompi -->
+            <div style="
+              display: inline-flex;
+              align-items: center;
+              gap: 10px;
+              background: #fff;
+              border: 1px solid #e0d8d0;
+              border-radius: 40px;
+              padding: 10px 22px;
+              margin-bottom: 18px;
+              box-shadow: 0 2px 8px rgba(0,0,0,.06);
+            ">
+              <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="16" cy="16" r="16" fill="#00C2A8"/>
+                <path d="M8 12l4 8 4-6 4 6 4-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span style="font-family:'Jost',sans-serif;font-weight:700;font-size:16px;color:#3D3028;letter-spacing:.04em;">
+                Wompi
+              </span>
+            </div>
+
+            <p style="font-family:'Jost',sans-serif;font-size:14px;color:#6b5e54;line-height:1.6;margin:0 0 8px;">
+              Al hacer clic en <strong>Pagar con Wompi</strong> serás redirigido de forma segura
+              a la pasarela de pagos, donde podrás pagar con:
+            </p>
+
+            <!-- Métodos que acepta Wompi -->
+            <div style="
+              display: flex;
+              flex-wrap: wrap;
+              gap: 8px;
+              justify-content: center;
+              margin: 14px 0 0;
+            ">
+              <span style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 12px;font-size:12px;font-family:'Jost',sans-serif;color:#5a4e45;">
+                <i class="fa-regular fa-credit-card" style="margin-right:5px;color:#00C2A8"></i>Tarjeta Crédito/Débito
+              </span>
+              <span style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 12px;font-size:12px;font-family:'Jost',sans-serif;color:#5a4e45;">
+                <i class="fa-solid fa-building-columns" style="margin-right:5px;color:#00C2A8"></i>PSE
+              </span>
+              <span style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 12px;font-size:12px;font-family:'Jost',sans-serif;color:#5a4e45;">
+                <i class="fa-solid fa-mobile-screen" style="margin-right:5px;color:#00C2A8"></i>Nequi
+              </span>
+              <span style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 12px;font-size:12px;font-family:'Jost',sans-serif;color:#5a4e45;">
+                <i class="fa-solid fa-mobile-screen" style="margin-right:5px;color:#00C2A8"></i>Daviplata
+              </span>
+            </div>
+          </div>
+
+          <!-- Nota de seguridad -->
+          <p class="seguro-nota" style="margin-bottom:18px;">
+            <i class="fa-solid fa-lock"></i>
+            Pago 100% seguro procesado por Wompi · TLS 1.3
+          </p>
+
+          <!-- Botón principal -->
+          <button class="btn-modal-primary" onclick="finalizarCompra()" style="
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: #00C2A8;
+            border: none;
+          ">
+            <i class="fa-solid fa-lock"></i>
+            Pagar con Wompi — <span id="btnPagarTotal"></span>
+          </button>
+
+        </div><!-- /checkout-left -->
+
+        <!-- DERECHA: Resumen del pedido -->
+        <div class="checkout-right">
+          <div class="resumen-pedido">
+            <h3>Resumen del Pedido</h3>
+            <div id="resumenItems2"></div>
+            <div class="resumen-linea"><span>Subtotal</span><span id="resSubtotal2">$ 0</span></div>
+            <div class="resumen-linea"><span>Envío</span><span>$ 15.000</span></div>
+            <div class="resumen-linea"><span>IVA (19%)</span><span id="resIva2">$ 0</span></div>
+            <div class="resumen-linea total"><span>Total</span><span id="resTotal2">$ 0</span></div>
+          </div>
+        </div>
+
+      </div><!-- /checkout-layout -->
+    </div><!-- /modal-panel -->
+  </div>
+
+
+  <!-- ======= MODAL GRACIAS ======= -->
+  <div id="modalGracias" class="modal-overlay centrado">
+    <div class="modal-panel modal-gracias-panel">
+      <div class="gracias-icono">✓</div>
+      <h2>¡Gracias por tu compra!</h2>
+      <p>
+        Hemos recibido tu pedido <strong id="graciasNumPedido"></strong> y lo
+        estamos procesando. Recibirás una confirmación por correo electrónico en breve.
+      </p>
+      <div class="gracias-meta">
+        <span><i class="fa-solid fa-credit-card"></i> Método: <strong id="graciasMetodo"></strong></span>
+        <span><i class="fa-regular fa-user"></i> Cliente: <strong id="graciasCliente"></strong></span>
+      </div>
+      <div id="graciasItems"></div>
+      <div class="resumen-linea total" style="margin-top:20px;">
+        <span>Total Pagado</span><span id="graciasTotal"></span>
+      </div>
+      <div class="gracias-botones">
+        <button class="btn-modal-secondary" onclick="cerrarModal('modalGracias')">
+          <i class="fa-solid fa-cart-shopping"></i> Ver mi carrito
+        </button>
+        <button class="btn-modal-primary" onclick="window.location.href='../index.html'">
+          <i class="fa-solid fa-house"></i> Ir al inicio
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="logo-icon footer-logo-icon"><img src="../../img/LOGOTORIEL.png"></div>
+        <div>
+          <span class="logo-title">TORIEL</span>
+          <span class="logo-sub">Textiles Originales y Elegantes</span>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+<script src="../../js/autenticacion/auth.js"></script>
+<script src="../../js/compra/carrito.js"></script>
+<script src="../../js/landing/darkmode.js"></script>
+<script src="../../js/autenticacion/ciudades_cascada.js"></script>
+<script src="../../js/autenticacion/login.js"></script>

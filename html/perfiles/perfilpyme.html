@@ -1,0 +1,1073 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel PYME – TORIEL</title>
+    <link rel="stylesheet" href="../../css/perfiles/pyme.css" />
+    <link rel="stylesheet" href="../../css/landing/darkmode.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="admin-wrapper">
+      <!-- ═══════ SIDEBAR ═══════ -->
+      <aside class="admin-sidebar">
+        <div class="admin-brand">
+          <i class="fas fa-store"></i>
+          <span>PYME TORIEL</span>
+        </div>
+
+        <nav class="admin-nav">
+          <button
+            class="admin-nav-item active"
+            data-seccion="mis-telas"
+            onclick="cambiarSeccion('mis-telas')"
+          >
+            <i class="fas fa-boxes"></i> Mis Telas
+          </button>
+          <button
+            class="admin-nav-item"
+            data-seccion="agregar-tela"
+            onclick="cambiarSeccion('agregar-tela')"
+          >
+            <i class="fas fa-plus"></i> Agregar Tela
+          </button>
+          <button
+            class="admin-nav-item"
+            data-seccion="stock"
+            onclick="cambiarSeccion('stock')"
+          >
+            <i class="fas fa-warehouse"></i> Mi Stock
+          </button>
+          <button
+            class="admin-nav-item"
+            data-seccion="almacenes"
+            onclick="cambiarSeccion('almacenes')"
+          >
+            <i class="fas fa-building"></i> Mis Almacenes
+          </button>
+        </nav>
+
+        <div class="admin-user-info">
+          <div class="admin-avatar" id="pymeAvatar">P</div>
+          <div>
+            <p id="pymeName">Operador PYME</p>
+            <span id="pymeEmail">pyme@toriel.com</span>
+          </div>
+        </div>
+
+        <button class="btn-admin-logout" onclick="logoutPyme()">
+          <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+        </button>
+      </aside>
+
+      <!-- ═══════ MAIN ═══════ -->
+      <main class="admin-main">
+        <!-- ── MIS TELAS ── -->
+        <section id="mis-telasSeccion" class="admin-seccion active">
+          <div class="seccion-header">
+            <h1>Mis Telas</h1>
+            <button
+              class="btn-agregar"
+              onclick="cambiarSeccion('agregar-tela')"
+            >
+              <i class="fas fa-plus"></i> Nueva tela
+            </button>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tela</th>
+                  <th>Composición</th>
+                  <th>Precio</th>
+                  <th>Categorías</th>
+                  <th>Colores</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaMisTelas">
+                <tr>
+                  <td colspan="7" class="empty-row">Cargando telas...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ── AGREGAR TELA ── -->
+        <section id="agregar-telaSeccion" class="admin-seccion">
+          <div class="seccion-header">
+            <h1>Agregar Nueva Tela</h1>
+          </div>
+
+          <div class="modal-card agregar-tela-card">
+            <div class="modal-body">
+              <form id="formAgregarTela">
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="telaId"
+                      >ID Tela <span class="req">*</span></label
+                    >
+                    <!-- Antes: pattern="TEL[0-9]{3}" (exigía TEL + 3 dígitos), que no
+                                     coincide con IDs reales como "TEL-LINO01". Se relaja para aceptar
+                                     letras, números y guiones, hasta 20 caracteres (igual al VARCHAR(20)
+                                     de ID_TELA en la BD, que no tiene CHECK de formato). -->
+                    <input
+                      type="text"
+                      id="telaId"
+                      class="form-input"
+                      placeholder="TEL-LINO01"
+                      required
+                      pattern="[A-Za-z0-9\-]{2,20}"
+                      maxlength="20"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="telaNombre"
+                      >Nombre <span class="req">*</span></label
+                    >
+                    <input
+                      type="text"
+                      id="telaNombre"
+                      class="form-input"
+                      placeholder="Nombre de la tela"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="telaUnidad"
+                      >Unidad de Medida <span class="req">*</span></label
+                    >
+                    <select id="telaUnidad" class="form-input" required>
+                      <option value="">Selecciona…</option>
+                      <option value="MTR">Metros</option>
+                      <option value="RLL">Rollos</option>
+                      <option value="TRA">Tiras</option>
+                      <option value="BLS">Bolsas</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="telaComposicion"
+                      >Composición <span class="req">*</span></label
+                    >
+                    <input
+                      type="text"
+                      id="telaComposicion"
+                      class="form-input"
+                      placeholder="100% Algodón"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="telaAncho"
+                      >Ancho Útil (m) <span class="req">*</span></label
+                    >
+                    <input
+                      type="number"
+                      id="telaAncho"
+                      class="form-input"
+                      placeholder="1.50"
+                      step="0.01"
+                      min="0"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="telaGramaje"
+                      >Gramaje (g/m²) <span class="req">*</span></label
+                    >
+                    <input
+                      type="number"
+                      id="telaGramaje"
+                      class="form-input"
+                      placeholder="120"
+                      min="0"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="telaPrecio"
+                      >Precio Unitario (COP) <span class="req">*</span></label
+                    >
+                    <input
+                      type="number"
+                      id="telaPrecio"
+                      class="form-input"
+                      placeholder="45000"
+                      min="0"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="telaIva">¿Tiene IVA?</label>
+                    <select id="telaIva" class="form-input">
+                      <option value="true">Sí</option>
+                      <option value="false">No</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Categorías <span class="req">*</span></label>
+                  <!-- Antes: 2 checkboxes fijos ("Ropa"/"Hogar") hardcodeados con IDs
+                               adivinados. Ahora perfilpyme.js los llena consultando
+                               obtener_categorias_tela.php, así que cualquier categoría
+                               nueva que un admin agregue aparece aquí automáticamente. -->
+                  <div class="checkbox-group" id="categoriasCheckbox">
+                    <span class="nota-campo">Cargando categorías…</span>
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label>Colores Disponibles <span class="req">*</span></label>
+                  <div
+                    class="checkbox-group checkbox-group-colores"
+                    id="coloresCheckbox"
+                  >
+                    <label
+                      ><input type="checkbox" value="FFFFFF" /><span
+                        class="color-swatch"
+                        style="background: #ffffff"
+                      ></span>
+                      Blanco</label
+                    >
+                    <label
+                      ><input type="checkbox" value="000000" /><span
+                        class="color-swatch"
+                        style="background: #000000"
+                      ></span>
+                      Negro</label
+                    >
+                    <label
+                      ><input type="checkbox" value="FF0000" /><span
+                        class="color-swatch"
+                        style="background: #ff0000"
+                      ></span>
+                      Rojo</label
+                    >
+                    <label
+                      ><input type="checkbox" value="0000FF" /><span
+                        class="color-swatch"
+                        style="background: #0000ff"
+                      ></span>
+                      Azul</label
+                    >
+                    <label
+                      ><input type="checkbox" value="00FF00" /><span
+                        class="color-swatch"
+                        style="background: #00ff00"
+                      ></span>
+                      Verde</label
+                    >
+                    <label
+                      ><input type="checkbox" value="FFFF00" /><span
+                        class="color-swatch"
+                        style="background: #ffff00"
+                      ></span>
+                      Amarillo</label
+                    >
+                    <label
+                      ><input type="checkbox" value="FFA500" /><span
+                        class="color-swatch"
+                        style="background: #ffa500"
+                      ></span>
+                      Naranja</label
+                    >
+                    <label
+                      ><input type="checkbox" value="800080" /><span
+                        class="color-swatch"
+                        style="background: #800080"
+                      ></span>
+                      Púrpura</label
+                    >
+                    <label
+                      ><input type="checkbox" value="FFC0CB" /><span
+                        class="color-swatch"
+                        style="background: #ffc0cb"
+                      ></span>
+                      Rosa</label
+                    >
+                    <label
+                      ><input type="checkbox" value="808080" /><span
+                        class="color-swatch"
+                        style="background: #808080"
+                      ></span>
+                      Gris</label
+                    >
+                    <label
+                      ><input type="checkbox" value="8B4513" /><span
+                        class="color-swatch"
+                        style="background: #8b4513"
+                      ></span>
+                      Marrón</label
+                    >
+                    <label
+                      ><input type="checkbox" value="F5F5DC" /><span
+                        class="color-swatch"
+                        style="background: #f5f5dc"
+                      ></span>
+                      Beige</label
+                    >
+                  </div>
+
+                  <!-- NUEVO: color exacto por código hexadecimal. Los checkboxes de
+                               arriba son un atajo a colores que YA existen en el catálogo
+                               TAB_COLORES; este mini-formulario permite pedir un color que
+                               no está en la lista, dando su hex exacto y un nombre. Al
+                               guardar, crear_tela.php lo agrega al catálogo (si no existe
+                               todavía) y lo usa como variante de esta tela. -->
+                  <div class="color-custom-card" style="margin: 14px 0 0 0">
+                    <label style="margin-bottom: 8px; display: block"
+                      >¿No está en la lista? Agrega el color exacto</label
+                    >
+                    <div class="form-row">
+                      <div class="form-group">
+                        <label for="colorPersonalizadoPicker">Color</label>
+                        <input
+                          type="color"
+                          id="colorPersonalizadoPicker"
+                          class="form-input"
+                          value="#4b0082"
+                          style="height: 42px; padding: 4px"
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="colorPersonalizadoHex">Código hex</label>
+                        <input
+                          type="text"
+                          id="colorPersonalizadoHex"
+                          class="form-input"
+                          placeholder="4B0082"
+                          maxlength="6"
+                          pattern="[0-9A-Fa-f]{6}"
+                        />
+                      </div>
+                      <div class="form-group">
+                        <label for="colorPersonalizadoNombre">Nombre del color</label>
+                        <input
+                          type="text"
+                          id="colorPersonalizadoNombre"
+                          class="form-input"
+                          placeholder="Índigo"
+                        />
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      class="btn-link"
+                      onclick="agregarColorPersonalizado()"
+                    >
+                      + Agregar este color a la tela
+                    </button>
+                    <div id="coloresPersonalizadosLista" class="checkbox-group checkbox-group-colores"></div>
+                  </div>
+                </div>
+
+                <!-- NUEVO: unicolor vs. estampada (TAB_TELAS.TIPO_PATRON). Si tiene
+                             estampado, el detalle se agrega al nombre de la tela, como se
+                             pidió, para que quede visible en el catálogo sin necesitar una
+                             columna nueva en la base de datos. -->
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="telaTipoPatron">Tipo de tela</label>
+                    <select
+                      id="telaTipoPatron"
+                      class="form-input"
+                      onchange="
+                        document.getElementById('telaEstampadoDetalleGrupo').style.display =
+                          this.value === 'estampada' ? 'block' : 'none'
+                      "
+                    >
+                      <option value="unicolor">Unicolor</option>
+                      <option value="estampada">Estampada</option>
+                    </select>
+                  </div>
+                  <div class="form-group" id="telaEstampadoDetalleGrupo" style="display: none">
+                    <label for="telaEstampadoDetalle">Detalle del estampado</label>
+                    <input
+                      type="text"
+                      id="telaEstampadoDetalle"
+                      class="form-input"
+                      placeholder="Flores azules"
+                    />
+                  </div>
+                </div>
+
+                <!-- Almacén/proveedor/stock YA NO van en este formulario: crear_tela.php
+                             solo crea la ficha de producto (TAB_TELAS + categorías + colores).
+                             El stock inicial (con almacén, proveedor y los 3 umbrales que exige
+                             TAB_INVENTARIOS) se pide justo después, en el modal
+                             #modalStockInicial, apenas la tela se guarda con éxito. -->
+
+                <!-- NUEVO: antes no existía ningún campo de imagen aquí (el que se había
+                             puesto por error era un input de texto/URL en el panel de Admin, que
+                             no debía crear telas). La imagen la debe subir la PYME dueña del
+                             producto, como archivo real desde su equipo. -->
+                <div class="form-group">
+                  <label for="telaImagenArchivo"
+                    >Foto de la tela <span class="req">*</span></label
+                  >
+                  <!-- NUEVO: "required" — sin foto, la tarjeta del catálogo
+                               público queda rota (listar_telas.php arma una URL
+                               igual, apuntando a un archivo que nunca existió).
+                               Ver también la validación espejo en crear_tela.php,
+                               porque el atributo required se puede saltar
+                               llamando el endpoint directamente. -->
+                  <input
+                    type="file"
+                    id="telaImagenArchivo"
+                    class="form-input"
+                    accept="image/png, image/jpeg, image/webp"
+                    required
+                    onchange="
+                      previsualizarImagenTela(this, 'telaImagenPreview')
+                    "
+                  />
+                  <span class="nota-campo"
+                    >JPG, PNG o WEBP, máx. 5MB. Obligatoria — se sube al
+                    guardar la tela.</span
+                  >
+                  <img
+                    id="telaImagenPreview"
+                    alt="Vista previa"
+                    style="
+                      display: none;
+                      max-width: 160px;
+                      margin-top: 10px;
+                      border-radius: 8px;
+                    "
+                  />
+                </div>
+
+                <!-- NUEVO: público/privado. Una tela "privada" queda como
+                             borrador (no aparece en el catálogo público de
+                             listar_telas.php) hasta que la publiques desde "Mis
+                             Telas". Útil para terminar de cargar fotos/stock
+                             sin exponerla todavía. -->
+                <div class="form-group">
+                  <label for="telaVisibilidad">Visibilidad</label>
+                  <select id="telaVisibilidad" class="form-input">
+                    <option value="publica">Pública (visible en el catálogo)</option>
+                    <option value="privada">Privada (borrador, no visible)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="telaDescripcion">Descripción</label>
+                  <textarea
+                    id="telaDescripcion"
+                    class="form-input"
+                    rows="3"
+                    placeholder="Describe la tela para el catálogo…"
+                    maxlength="500"
+                  ></textarea>
+                  <span class="nota-campo"
+                    >Evita groserías, insultos o lenguaje ofensivo: el
+                    nombre y la descripción se revisan automáticamente antes
+                    de publicarse.</span
+                  >
+                </div>
+
+              </form>
+            </div>
+
+            <div class="modal-footer">
+              <button
+                class="btn-cancelar"
+                onclick="cambiarSeccion('mis-telas')"
+              >
+                Cancelar
+              </button>
+              <button class="btn-guardar" onclick="guardarTela()">
+                <i class="fas fa-save"></i> Guardar y continuar a Stock
+                Inicial
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ── STOCK ── -->
+        <section id="stockSeccion" class="admin-seccion">
+          <div class="seccion-header">
+            <h1>Mi Stock</h1>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tela</th>
+                  <th>Color</th>
+                  <th>Almacén</th>
+                  <th>Stock Actual</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="tablaStock">
+                <tr>
+                  <td colspan="5" class="empty-row">Cargando stock...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- ── MIS ALMACENES ── -->
+        <!-- NUEVO: antes solo se podía crear un almacén "a escondidas", dentro
+                     del modal de Stock Inicial que aparece justo después de crear una
+                     tela. Esta sección le permite a la PYME registrar y ver sus
+                     almacenes en cualquier momento, sin depender de estar creando una
+                     tela. Reutiliza los mismos endpoints (obtener_almacenes.php,
+                     registrar_almacenes.php, ciudades.php/departamentos.php) para no
+                     duplicar lógica de servidor. El alta ahora vive en un modal
+                     propio (modalNuevoAlmacen, más abajo junto a los demás modales)
+                     en vez de una tarjeta que se mostraba/ocultaba dentro de la
+                     misma página — mismo patrón que "Editar Tela". -->
+        <section id="almacenesSeccion" class="admin-seccion">
+          <div class="seccion-header">
+            <h1>Mis Almacenes</h1>
+            <button class="btn-agregar" onclick="abrirModalNuevoAlmacen()">
+              <i class="fas fa-plus"></i> Nuevo almacén
+            </button>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Nombre</th>
+                  <th>Tipo</th>
+                  <th>Ciudad</th>
+                  <th>Dirección</th>
+                  <th>Teléfono</th>
+                </tr>
+              </thead>
+              <tbody id="tablaMisAlmacenes">
+                <tr>
+                  <td colspan="6" class="empty-row">Cargando almacenes...</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="nota-campo"
+            >El inventario de tus telas (sección "Mi Stock") se registra por
+            almacén. Crea aquí el almacén antes de dar de alta el stock inicial
+            de una tela.</span
+          >
+        </section>
+      </main>
+    </div>
+
+    <!-- ═══════ MODAL: NUEVO ALMACÉN (sección "Mis Almacenes") ═══════ -->
+    <!-- Pide exactamente los mismos atributos que TAB_ALMACENES admite desde
+         el formulario: NOM_ALMACEN, TIPO_ALMACEN, ID_CIUDAD (vía
+         departamento → ciudad en cascada) y DIRECCION_ALMACEN/TELEFONO_ALMACEN.
+         ID_ALMACEN y NIT_PYME no se piden porque los genera el servidor
+         (registrar_almacenes.php), como ya documenta ese archivo. -->
+    <div class="modal-overlay" id="modalNuevoAlmacen">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Nuevo Almacén</h2>
+          <button class="modal-close" onclick="cerrarModalNuevoAlmacen()">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nuevoAlmNombrePagina"
+                >Nombre del almacén <span class="req">*</span></label
+              >
+              <input
+                type="text"
+                id="nuevoAlmNombrePagina"
+                class="form-input"
+                placeholder="Bodega Principal"
+              />
+            </div>
+            <div class="form-group">
+              <label for="nuevoAlmTipoPagina">Tipo</label>
+              <select id="nuevoAlmTipoPagina" class="form-input">
+                <option value="PT">Producto Terminado</option>
+                <option value="TR">Tránsito / Materia Prima</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nuevoAlmDepartamentoPagina"
+                >Departamento <span class="req">*</span></label
+              >
+              <select
+                id="nuevoAlmDepartamentoPagina"
+                class="form-input"
+                onchange="cargarCiudadesPorDepartamento('nuevoAlmDepartamentoPagina')"
+              >
+                <option value="">Cargando departamentos...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="nuevoAlmCiudadPagina"
+                >Ciudad <span class="req">*</span></label
+              >
+              <select id="nuevoAlmCiudadPagina" class="form-input" disabled>
+                <option value="">Elige un departamento primero</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nuevoAlmDireccionPagina"
+                >Dirección <span class="req">*</span></label
+              >
+              <input
+                type="text"
+                id="nuevoAlmDireccionPagina"
+                class="form-input"
+                placeholder="Cra 45 # 12-30, Bodega 4"
+                maxlength="150"
+              />
+              <span class="nota-campo"
+                >Debe incluir al menos 4 letras y 3 números (ej: Cra 45 #
+                12-30).</span
+              >
+            </div>
+            <div class="form-group">
+              <label for="nuevoAlmTelefonoPagina">Teléfono (opcional)</label>
+              <input
+                type="text"
+                id="nuevoAlmTelefonoPagina"
+                class="form-input"
+                placeholder="3001234567"
+                maxlength="10"
+                inputmode="numeric"
+              />
+              <span class="nota-campo"
+                >Celular colombiano: empieza en 3 y tiene 10 dígitos.</span
+              >
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancelar" onclick="cerrarModalNuevoAlmacen()">
+            Cancelar
+          </button>
+          <button class="btn-guardar" onclick="crearAlmacenPagina()">
+            <i class="fas fa-save"></i> Guardar almacén
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ MODAL: EDITAR TELA ═══════ -->
+    <div class="modal-overlay" id="modalEditarTela">
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2>Editar Tela</h2>
+          <button class="modal-close" onclick="cerrarModalEditarTela()">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <form id="formEditarTela">
+            <input type="hidden" id="editarTelaId" />
+            <div class="form-group">
+              <label for="editarTelaNombre">Nombre</label>
+              <input
+                type="text"
+                id="editarTelaNombre"
+                class="form-input"
+                required
+              />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="editarTelaPrecio">Precio</label>
+                <input
+                  type="number"
+                  id="editarTelaPrecio"
+                  class="form-input"
+                  min="0"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="editarTelaIva">IVA</label>
+                <select id="editarTelaIva" class="form-input">
+                  <option value="true">Sí</option>
+                  <option value="false">No</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- NUEVO: público/privado desde el modal de edición, reutilizando
+                         IND_ACTIVA (mismo campo que activa/desactiva.php). -->
+            <div class="form-group">
+              <label for="editarTelaVisibilidad">Visibilidad</label>
+              <select id="editarTelaVisibilidad" class="form-input">
+                <option value="publica">Pública (visible en el catálogo)</option>
+                <option value="privada">Privada (borrador, no visible)</option>
+              </select>
+            </div>
+
+            <!-- NUEVO: permite reemplazar la foto y actualizar la descripción de una tela ya existente -->
+            <div class="form-group">
+              <label for="editarTelaImagenArchivo">Foto de la tela</label>
+              <input
+                type="file"
+                id="editarTelaImagenArchivo"
+                class="form-input"
+                accept="image/png, image/jpeg, image/webp"
+                onchange="
+                  previsualizarImagenTela(this, 'editarTelaImagenPreview')
+                "
+              />
+              <span class="nota-campo"
+                >Deja este campo vacío para conservar la foto actual.</span
+              >
+              <img
+                id="editarTelaImagenPreview"
+                alt="Vista previa"
+                style="
+                  display: none;
+                  max-width: 160px;
+                  margin-top: 10px;
+                  border-radius: 8px;
+                "
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="editarTelaDescripcion">Descripción</label>
+              <textarea
+                id="editarTelaDescripcion"
+                class="form-input"
+                rows="3"
+              ></textarea>
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancelar" onclick="cerrarModalEditarTela()">
+            Cancelar
+          </button>
+          <button class="btn-guardar" onclick="actualizarTela()">
+            Actualizar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ MODAL: STOCK INICIAL (paso 2, tras crear la tela) ═══════ -->
+    <!-- Se abre automáticamente cuando crear_tela.php responde ok:true. Pide
+         proveedor + almacén (con atajo para dar de alta uno nuevo sin salir
+         del modal) y, por cada color que se acaba de registrar, cantidad,
+         precio de compra y los 3 umbrales que exige CHK_LOGICA_ALERTAS de
+         TAB_INVENTARIOS (STOCK_MINIMO < PUNTO_REORDEN < STOCK_MAXIMO). Todo
+         se envía en un solo POST a ingreso_stock.php. -->
+    <div class="modal-overlay" id="modalStockInicial">
+      <div class="modal-card" style="max-width: 700px">
+        <div class="modal-header">
+          <h2>Stock Inicial</h2>
+          <button class="modal-close" onclick="cerrarModalStockInicial()">
+            ×
+          </button>
+        </div>
+        <div class="modal-body">
+          <p class="nota-campo" id="stockInicialTelaInfo"></p>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="stockProveedor"
+                >Proveedor <span class="req">*</span></label
+              >
+              <select id="stockProveedor" class="form-input" required>
+                <option value="">Selecciona…</option>
+              </select>
+              <button
+                type="button"
+                class="btn-link"
+                onclick="toggleFormNuevoProveedor()"
+              >
+                + Nuevo proveedor
+              </button>
+            </div>
+            <div class="form-group">
+              <label for="stockAlmacen"
+                >Almacén <span class="req">*</span></label
+              >
+              <select id="stockAlmacen" class="form-input" required>
+                <option value="">Selecciona…</option>
+              </select>
+              <button
+                type="button"
+                class="btn-link"
+                onclick="toggleFormNuevoAlmacen()"
+              >
+                + Nuevo almacén
+              </button>
+            </div>
+          </div>
+
+          <!-- Mini-formulario de proveedor nuevo (oculto por defecto) -->
+          <div
+            id="formNuevoProveedor"
+            class="modal-card"
+            style="display: none; margin: 0 0 16px 0; padding: 12px"
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nuevoProvNit"
+                  >NIT/Documento <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="nuevoProvNit"
+                  class="form-input"
+                  placeholder="900123456-7"
+                />
+                <span class="nota-campo"
+                  >6 a 10 dígitos, con guion de verificación opcional.</span
+                >
+              </div>
+              <div class="form-group">
+                <label for="nuevoProvNombre"
+                  >Nombre <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="nuevoProvNombre"
+                  class="form-input"
+                  placeholder="Textiles del Valle S.A.S"
+                />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nuevoProvDepartamento"
+                  >Departamento <span class="req">*</span></label
+                >
+                <select
+                  id="nuevoProvDepartamento"
+                  class="form-input"
+                  onchange="cargarCiudadesPorDepartamento('nuevoProvDepartamento')"
+                >
+                  <option value="">Selecciona…</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nuevoProvCiudad"
+                  >Ciudad <span class="req">*</span></label
+                >
+                <select id="nuevoProvCiudad" class="form-input" disabled>
+                  <option value="">Elige un departamento primero</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nuevoProvTelefono"
+                  >Teléfono <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="nuevoProvTelefono"
+                  class="form-input"
+                  placeholder="3001234567"
+                  maxlength="10"
+                  inputmode="numeric"
+                />
+                <span class="nota-campo"
+                  >Celular colombiano: empieza en 3 y tiene 10 dígitos.</span
+                >
+              </div>
+              <div class="form-group">
+                <label for="nuevoProvCorreo"
+                  >Correo <span class="req">*</span></label
+                >
+                <input
+                  type="email"
+                  id="nuevoProvCorreo"
+                  class="form-input"
+                />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="nuevoProvDireccion"
+                >Dirección <span class="req">*</span></label
+              >
+              <input
+                type="text"
+                id="nuevoProvDireccion"
+                class="form-input"
+                placeholder="Cra 45 # 12-30"
+                maxlength="150"
+              />
+              <span class="nota-campo"
+                >Debe incluir al menos 4 letras y 3 números (ej: Cra 45 #
+                12-30).</span
+              >
+            </div>
+            <button
+              type="button"
+              class="btn-guardar"
+              onclick="crearProveedorInline()"
+            >
+              Guardar proveedor
+            </button>
+          </div>
+
+          <!-- Mini-formulario de almacén nuevo (oculto por defecto) -->
+          <div
+            id="formNuevoAlmacen"
+            class="modal-card"
+            style="display: none; margin: 0 0 16px 0; padding: 12px"
+          >
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nuevoAlmNombre"
+                  >Nombre del almacén <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="nuevoAlmNombre"
+                  class="form-input"
+                  placeholder="Bodega Principal"
+                />
+              </div>
+              <div class="form-group">
+                <label for="nuevoAlmTipo">Tipo</label>
+                <select id="nuevoAlmTipo" class="form-input">
+                  <option value="PT">Producto Terminado</option>
+                  <option value="TR">Tránsito / Materia Prima</option>
+                </select>
+              </div>
+            </div>
+            <!-- NUEVO: datos de punto físico del almacén (ver
+                         ALTER_almacenes_punto_fisico.sql). Sin esto, un almacén era solo
+                         un nombre + tipo, sin ubicación real. -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nuevoAlmDepartamento"
+                  >Departamento <span class="req">*</span></label
+                >
+                <select
+                  id="nuevoAlmDepartamento"
+                  class="form-input"
+                  onchange="cargarCiudadesPorDepartamento('nuevoAlmDepartamento')"
+                >
+                  <option value="">Selecciona…</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="nuevoAlmCiudad"
+                  >Ciudad <span class="req">*</span></label
+                >
+                <select id="nuevoAlmCiudad" class="form-input" disabled>
+                  <option value="">Elige un departamento primero</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nuevoAlmDireccion"
+                  >Dirección <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="nuevoAlmDireccion"
+                  class="form-input"
+                  placeholder="Cra 45 # 12-30, Bodega 4"
+                  maxlength="150"
+                />
+                <span class="nota-campo"
+                  >Debe incluir al menos 4 letras y 3 números.</span
+                >
+              </div>
+              <div class="form-group">
+                <label for="nuevoAlmTelefono">Teléfono (opcional)</label>
+                <input
+                  type="text"
+                  id="nuevoAlmTelefono"
+                  class="form-input"
+                  placeholder="3001234567"
+                  maxlength="10"
+                  inputmode="numeric"
+                />
+                <span class="nota-campo"
+                  >Celular colombiano: empieza en 3, 10 dígitos.</span
+                >
+              </div>
+            </div>
+            <button
+              type="button"
+              class="btn-guardar"
+              onclick="crearAlmacenInline()"
+            >
+              Guardar almacén
+            </button>
+          </div>
+
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Color</th>
+                  <th>Cantidad</th>
+                  <th>Precio compra</th>
+                  <th>Stock mínimo</th>
+                  <th>Punto reorden</th>
+                  <th>Stock máximo</th>
+                </tr>
+              </thead>
+              <tbody id="tablaStockInicialColores">
+                <!-- Filas generadas por perfilpyme.js, una por cada color de la tela -->
+              </tbody>
+            </table>
+          </div>
+          <span class="nota-campo"
+            >Regla obligatoria por color: Stock mínimo &lt; Punto de reorden
+            &lt; Stock máximo.</span
+          >
+        </div>
+        <div class="modal-footer">
+          <button class="btn-cancelar" onclick="omitirStockInicial()">
+            Omitir por ahora
+          </button>
+          <button class="btn-guardar" onclick="guardarStockInicial()">
+            <i class="fas fa-warehouse"></i> Registrar Stock Inicial
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ TOAST ═══════ -->
+    <div id="pymeToast" class="admin-toast"></div>
+
+    <!-- ORDEN: modo_desarrollo.js primero, luego auth.js, luego perfilpyme.js -->
+    <script src="../../js/autenticacion/modo_desarrollo.js"></script>
+    <script src="../../js/autenticacion/auth.js"></script>
+    <script src="../../js/perfiles/perfilpyme.js"></script>
+    <script src="../../js/landing/darkmode.js"></script>
+  </body>
+</html>

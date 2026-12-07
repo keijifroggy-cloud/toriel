@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TORIEL - Catálogo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../css/landing/index.css">
+    <link rel="stylesheet" href="../../css/landing/productos.css">
+    <link rel="stylesheet" href="../../css/landing/catalogo.css">
+    <link rel="stylesheet" href="../../css/autenticacion/cookies.css">
+    <link rel="stylesheet" href="../../css/landing/darkmode.css">
+    <link rel="stylesheet" href="../../css/compra/carrito.css">
+    <link rel="stylesheet" href="../../css/perfiles/usuario.css">
+</head>
+
+<body>
+    <!-- ======= HEADER ======= -->
+    <header class="main-header">
+        <div class="header-row header-top">
+            <div class="logo-box">
+                <a href="../../index.html" class="logo-icon">
+                    <img src="../../img/LOGOTORIEL.png" alt="LOGO">
+                </a>
+                <div class="logo-texto">
+                    <span class="logo-title">TORIEL</span>
+                    <span class="logo-sub">Textiles Originales y Elegantes</span>
+                </div>
+            </div>
+
+            <div class="buscador-wrapper">
+                <i class="fa-solid fa-magnifying-glass buscador-icon"></i>
+                <input type="text" class="buscador" placeholder="Buscar productos..." id="inputBuscador" maxlength="60" autocomplete="off">
+                <!-- [CORRECCIÓN] Antes catalogo.html no tenía panel de sugerencias:
+                     el input solo filtraba la grilla de abajo (catalogo.js), sin
+                     mostrar resultados en tiempo real como en el resto del sitio.
+                     js/landing/busqueda.js lo llena igual que en index.html. -->
+                <div class="search-dropdown" id="searchDropdown"></div>
+            </div>
+
+            <div class="right-area">
+                <a href="../autenticacion/login.html" id="btnEntrarTexto" class="btn-nav">
+                    <i class="fa-regular fa-user" id="iconoUsuario"></i><span id="textoEntrar">ENTRAR</span>
+                </a>
+                <a href="../compra/carrito.html" class="btn-nav btn-carrito" id="btnCarritoTexto">
+                    <i class="fa-solid fa-bag-shopping"></i>CARRITO
+                    <span class="carrito-badge" id="carritoBadge">0</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="header-row header-nav">
+            <nav class="nav-menu">
+                <ul>
+                    <li><a href="../../index.html" class="nav-link">INICIO</a></li>
+                       <li><a href="../landing/catalogo.html" class="nav-link">CATÁLOGO</a></li>
+                    <li><a href="../../index.html#contacto-col" class="nav-link">CONTÁCTANOS</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <!-- ======= BARRA DE FILTROS (menús desplegables) ======= -->
+        <div class="header-row header-filtros" id="barraFiltros">
+            <div class="filtro-dropdown" data-filtro="unidad">
+                <button type="button" class="filtro-btn" id="btnFiltroUnidad">
+                    Presentación <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="filtro-panel" id="panelUnidad"></div>
+            </div>
+
+            <div class="filtro-dropdown" data-filtro="uso">
+                <button type="button" class="filtro-btn" id="btnFiltroUso">
+                    Uso <span class="filtro-badge" id="badgeUso"></span> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="filtro-panel" id="panelUso"></div>
+            </div>
+
+            <div class="filtro-dropdown" data-filtro="color">
+                <button type="button" class="filtro-btn" id="btnFiltroColor">
+                    Color <span class="filtro-badge" id="badgeColor"></span> <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="filtro-panel" id="panelColor"></div>
+            </div>
+
+            <div class="filtro-dropdown" data-filtro="tipo">
+                <button type="button" class="filtro-btn" id="btnFiltroTipo">
+                    Tipo <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="filtro-panel" id="panelTipo"></div>
+            </div>
+
+            <div class="filtro-dropdown" data-filtro="orden">
+                <button type="button" class="filtro-btn" id="btnFiltroOrden">
+                    Ordenar <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="filtro-panel" id="panelOrden"></div>
+            </div>
+
+            <button type="button" class="filtro-limpiar" id="btnLimpiarFiltros">
+                <i class="fa-solid fa-xmark"></i> Limpiar filtros
+            </button>
+        </div>
+    </header>
+
+    <!-- ======= Contenido principal ======= -->
+    <main>
+        <section class="seccion-tendencias">
+            <div class="tendencias-header">
+                <h2 id="tituloCatalogo">Telas</h2>
+                <a href="../../index.html" class="btn-ver-todo">Volver al inicio</a>
+            </div>
+            <div class="tendencias-grid" id="catalogoGrid">
+                <!-- Las tarjetas de producto se generan por JS según unidad= -->
+            </div>
+            <p id="catalogoVacio" style="display:none; padding:40px 0; text-align:center; color:var(--gris-texto,#888078);">
+                No hay telas disponibles en esta presentación por ahora.
+            </p>
+        </section>
+    </main>
+
+    <!-- ======= MODAL DETALLE DE PRODUCTO ======= -->
+    <div class="modal-overlay centrado" id="modalDetalle">
+        <div class="modal-panel modal-detalle-panel">
+            <button class="modal-close" onclick="cerrarModal('modalDetalle')" aria-label="Cerrar">&#x2715;</button>
+            <div class="detalle-layout">
+
+                <div class="detalle-imagen-col">
+                    <button type="button" class="btn-favorito btn-favorito-modal" id="btnFavoritoDetalle" aria-pressed="false" aria-label="Agregar a favoritos" title="Agregar a favoritos">
+                        <i class="fa-regular fa-heart"></i>
+                    </button>
+                    <div class="detalle-img-wrap">
+                        <img id="detalleImg" src="" alt="">
+                    </div>
+                </div>
+
+                <div class="detalle-info-col">
+                    <div class="detalle-header">
+                        <h2 id="detalleNombre"></h2>
+                        <p class="detalle-precio" id="detallePrecio"></p>
+                    </div>
+
+                    <p class="detalle-descripcion" id="detalleDescripcion"></p>
+
+                    <div class="detalle-colores-wrap">
+                        <p class="detalle-label">
+                            Color:&nbsp;<span class="color-activo-nombre" id="detalleColorActivo"></span>
+                        </p>
+                        <div class="colores-opciones" id="detalleColores"></div>
+                    </div>
+
+                    <div class="detalle-specs">
+                        <p class="detalle-specs-titulo">Especificaciones</p>
+                        <div id="detalleSpecs"></div>
+                    </div>
+
+                    <div class="detalle-cantidad-wrap">
+                        <p class="detalle-label">Cantidad</p>
+                        <div class="detalle-cantidad">
+                            <button onclick="cambiarCantidadDetalle(-1)" aria-label="Reducir cantidad">&#x2212;</button>
+                            <span id="detalleCantidad">1</span>
+                            <button onclick="cambiarCantidadDetalle(1)" aria-label="Aumentar cantidad">&#x2B;</button>
+                        </div>
+                    </div>
+
+                    <p class="detalle-stock-nota" id="detalleStockNota" style="display:none"></p>
+
+                    <div class="detalle-acciones">
+                        <button class="btn-anadir-carrito" id="btnAnadirDetalle">
+                            <i class="fa-solid fa-bag-shopping"></i> Agregar al carrito
+                        </button>
+                        <button class="btn-comprar-ahora" id="btnComprarDetalle">
+                            <i class="fa-solid fa-bolt"></i> Comprar ahora
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="../../js/autenticacion/auth.js"></script>
+    <script src="../../js/landing/modal.js"></script>
+    <script src="../../js/compra/carrito-comun.js"></script>
+    <script src="../../js/landing/productos.js"></script>
+    <script src="../../js/landing/favoritos.js"></script>
+    <script src="../../js/landing/busqueda.js"></script>
+    <script src="../../js/landing/catalogo.js"></script>
+    <script src="../../js/autenticacion/cookies.js"></script>
+    <script src="../../js/landing/darkmode.js"></script>
+</body>
+
+</html>

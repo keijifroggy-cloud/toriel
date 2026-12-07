@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TorielPay — Pago de pruebas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/pasarela.css">
+</head>
+<body>
+<!-- Va en html/compra/pasarela.html. Se abre desde carrito.js con ?ref=<id_pedido> -->
+<main class="pay-wrap">
+  <div class="banner">🧪 Modo pruebas: aquí no se cobra dinero real. No escribas datos de tarjetas reales.</div>
+
+  <!-- ===== Resumen del pedido ===== -->
+  <section class="resumen" aria-labelledby="tituloResumen">
+    <h1 id="tituloResumen">Resumen del pedido</h1>
+    <div class="vendedor" id="vendedor">Cargando…</div>
+    <ul class="items" id="items"></ul>
+    <div class="total"><span>Total (IVA incluido)</span><strong id="total">—</strong></div>
+    <div class="ref" id="ref"></div>
+
+    <details class="pruebas">
+      <summary>Datos de prueba</summary>
+      <table>
+        <tr><td>Tarjeta ✔</td><td><code>4242 4242 4242 4242</code></td></tr>
+        <tr><td>Tarjeta ✖</td><td><code>4000 0000 0000 0002</code></td></tr>
+        <tr><td>Sin fondos</td><td><code>4000 0000 0000 9995</code></td></tr>
+        <tr><td>Pendiente</td><td><code>4000 0000 0000 0077</code></td></tr>
+        <tr><td>Error</td><td><code>4000 0000 0000 0119</code></td></tr>
+        <tr><td>Nequi / Daviplata</td><td><code>3991111111</code> ✔ · <code>3992222222</code> ✖ · <code>3993333333</code> ⏳</td></tr>
+        <tr><td>Vence / CVV</td><td>cualquier fecha futura / 3 dígitos</td></tr>
+      </table>
+    </details>
+  </section>
+
+  <!-- ===== Pago ===== -->
+  <section class="pago" aria-labelledby="tituloPago">
+    <h1 id="tituloPago" style="margin:0 0 14px;font-size:20px">TorielPay</h1>
+
+    <div class="tabs" id="tabs" role="tablist" aria-label="Método de pago">
+      <button role="tab" data-m="CARD" aria-selected="true">Tarjeta</button>
+      <button role="tab" data-m="NEQUI" aria-selected="false">Nequi</button>
+      <button role="tab" data-m="PSE" aria-selected="false">PSE</button>
+      <button role="tab" data-m="BANCOLOMBIA" aria-selected="false">Bancolombia</button>
+      <button role="tab" data-m="DAVIPLATA" aria-selected="false">Daviplata</button>
+    </div>
+
+    <form id="formPago" novalidate>
+      <div class="panel on" data-p="CARD">
+        <label>Número de tarjeta
+          <input id="numero" inputmode="numeric" autocomplete="off" placeholder="4242 4242 4242 4242" maxlength="19">
+        </label>
+        <div class="row">
+          <label>Vence (MM/AA)<input id="venc" inputmode="numeric" autocomplete="off" placeholder="12/29" maxlength="5"></label>
+          <label>CVV<input id="cvv" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="123"></label>
+        </div>
+        <label>Titular<input id="titular" autocomplete="off" placeholder="Como aparece en la tarjeta"></label>
+        <span class="hint">El número completo y el CVV no se guardan: solo los últimos 4 dígitos.</span>
+      </div>
+
+      <div class="panel" data-p="NEQUI">
+        <label>Celular de Nequi<input id="telNequi" inputmode="numeric" maxlength="10" placeholder="3991111111"></label>
+        <span class="hint">Recibirás la aprobación en tu app (simulado).</span>
+      </div>
+
+      <div class="panel" data-p="DAVIPLATA">
+        <label>Celular de Daviplata<input id="telDavi" inputmode="numeric" maxlength="10" placeholder="3991111111"></label>
+      </div>
+
+      <div class="panel" data-p="PSE">
+        <label>Banco
+          <select id="banco">
+            <option value="aprueba">Banco de pruebas (aprueba)</option>
+            <option value="rechaza">Banco de pruebas (rechaza)</option>
+            <option value="pendiente">Banco de pruebas (pendiente)</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="panel" data-p="BANCOLOMBIA">
+        <label>Resultado simulado
+          <select id="resBanc">
+            <option value="aprobar">Aprobar la transferencia</option>
+            <option value="rechazar">Rechazar la transferencia</option>
+          </select>
+        </label>
+      </div>
+
+      <button class="pay-btn" id="btnPagar" type="submit" disabled>Pagar</button>
+    </form>
+
+    <div class="resultado" id="resultado" role="status" aria-live="polite"></div>
+  </section>
+</main>
+
+<script src="../../js/auth.js"></script>
+<script>
+(function () {
+  "use strict";
+  var API = "../../php/compra/pasarela_procesar.php";
+  var ref = new URLSearchParams(location.search).get("ref");
+  var metodo = "CARD";
+  var pagoPendiente = null;   // id_pago devuelto cuando el resultado es PENDING
+
+  var $ = function (id) { return document.getElementById(id); };
+  var cop = function (n) { return "$ " + Number(n).toLocaleString("es-CO", { maximumFractionDigits: 0 }) + " COP"; };
+  var esc = function (s) { var d = document.createElement("div"); d.textContent = s == null ? "" : s; return d.innerHTML; };
+
+  // authFetch (js/auth.js) agrega el token Bearer. Sin sesión el servidor responde 401.
+  function llamar(url, opts) {
+    if (typeof authFetch !== "function") {
+      return Promise.reject(new Error("No se cargó js/auth.js"));
+    }
+    return authFetch(url, opts).then(function (r) {
+      return r.text().then(function (txt) {
+        var data;
+        try { data = JSON.parse(txt); } catch (e) { data = { ok: false, mensaje: "Respuesta inesperada del servidor (HTTP " + r.status + ")." }; }
+        data._http = r.status;
+        return data;
+      });
+    });
+  }
+
+  function mostrar(clase, html) {
+    var el = $("resultado");
+    el.className = "resultado " + clase;
+    el.innerHTML = html;
+  }
+
+  /* ---- Carga del resumen ---- */
+  if (!ref) {
+    $("vendedor").textContent = "No se indicó el pedido.";
+    mostrar("err", "Falta la referencia del pedido. <div class='acciones'><a href='carrito.html'>Volver al carrito</a></div>");
+  } else {
+    $("ref").textContent = "Pedido " + ref;
+    llamar(API + "?id_pedido=" + encodeURIComponent(ref)).then(function (d) {
+      if (d._http === 401 || d._http === 403) {
+        $("vendedor").textContent = "Necesitas iniciar sesión como cliente.";
+        return mostrar("err", "Inicia sesión con tu cuenta de cliente para pagar. <div class='acciones'><a href='carrito.html'>Volver al carrito</a></div>");
+      }
+      if (!d.ok) {
+        $("vendedor").textContent = "Pedido no disponible";
+        return mostrar("err", esc(d.mensaje || "No se encontró el pedido."));
+      }
+      $("vendedor").textContent = "Vendido por " + d.empresa;
+      $("total").textContent = cop(d.total);
+      $("items").innerHTML = d.items.map(function (i) {
+        var sub = Number(i.cantidad_solicitada) * Number(i.precio_unitario_tela);
+        return "<li><span>" + esc(i.nom_tela) + "<small><span class='dot' style='background:#" + esc(i.id_color_hexa) + "'></span>" +
+               Number(i.cantidad_solicitada) + " × " + cop(i.precio_unitario_tela) + "</small></span><span>" + cop(sub) + "</span></li>";
+      }).join("");
+      if (d.estado !== "PENDIENTE_PAGO") {
+        mostrar("pend", "Este pedido ya está en estado <b>" + esc(d.estado) + "</b>; no admite más pagos. <div class='acciones'><a href='carrito.html'>Volver a la tienda</a></div>");
+      } else {
+        $("btnPagar").disabled = false;
+        $("btnPagar").textContent = "Pagar " + cop(d.total);
+      }
+    }).catch(function (e) { mostrar("err", esc(e.message)); });
+  }
+
+  /* ---- Pestañas ---- */
+  $("tabs").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-m]");
+    if (!b) return;
+    metodo = b.dataset.m;
+    document.querySelectorAll("#tabs button").forEach(function (x) { x.setAttribute("aria-selected", x === b ? "true" : "false"); });
+    document.querySelectorAll(".panel").forEach(function (p) { p.classList.toggle("on", p.dataset.p === metodo); });
+    $("resultado").className = "resultado";
+  });
+
+  /* ---- Máscaras de la tarjeta ---- */
+  $("numero").addEventListener("input", function (e) {
+    e.target.value = e.target.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim();
+  });
+  $("venc").addEventListener("input", function (e) {
+    var v = e.target.value.replace(/\D/g, "").slice(0, 4);
+    e.target.value = v.length > 2 ? v.slice(0, 2) + "/" + v.slice(2) : v;
+  });
+
+  function datos() {
+    switch (metodo) {
+      case "CARD": return { numero: $("numero").value, venc: $("venc").value, cvv: $("cvv").value, titular: $("titular").value };
+      case "NEQUI": return { telefono: $("telNequi").value };
+      case "DAVIPLATA": return { telefono: $("telDavi").value };
+      case "PSE": return { banco: $("banco").value };
+      default: return { resultado: $("resBanc").value };
+    }
+  }
+
+  // Quita del carrito SOLO lo que se acaba de pagar (carrito.js guardó el snapshot).
+  function limpiarCarritoPagado() {
+    try {
+      var pend = JSON.parse(localStorage.getItem("toriel_pedido_pendiente") || "null");
+      var carrito = JSON.parse(localStorage.getItem("toriel_carrito") || "[]");
+      if (pend && pend.referencia === ref) {
+        var k = function (i) { return [i.idAlmacen, i.idTela, i.idColorHexa].join("|"); };
+        var pagados = pend.items.map(k);
+        localStorage.setItem("toriel_carrito", JSON.stringify(carrito.filter(function (i) { return pagados.indexOf(k(i)) === -1; })));
+      }
+      localStorage.removeItem("toriel_pedido_pendiente");
+      localStorage.removeItem("toriel_referencia");
+    } catch (e) { /* localStorage no disponible: no es crítico */ }
+  }
+
+  function renderResultado(r) {
+    var volver = "<a href='carrito.html'>Volver a la tienda</a>";
+    if (r.estado === "APPROVED") {
+      limpiarCarritoPagado();
+      $("btnPagar").disabled = true;
+      mostrar("ok", "✔ <b>Pago aprobado.</b> Factura <b>" + esc(r.id_factura) + "</b>. La tienda ya fue notificada de tu compra." +
+              "<div class='acciones'>" + volver + "</div>");
+    } else if (r.estado === "PENDING") {
+      pagoPendiente = r.id_pago;
+      $("btnPagar").disabled = true;
+      mostrar("pend", "⏳ <b>Pago pendiente de confirmación.</b> En producción la pasarela te avisaría por webhook. " +
+              "Para probar, simula la respuesta:" +
+              "<div class='acciones'><button type='button' data-res='APPROVED'>Simular aprobado</button>" +
+              "<button type='button' data-res='DECLINED'>Simular rechazado</button></div>");
+    } else if (r.estado === "DECLINED") {
+      mostrar("err", "✖ <b>Pago rechazado</b> (" + esc(r.codigo) + "). Tu pedido sigue disponible: prueba con otro método.");
+    } else {
+      mostrar("err", "⚠ " + esc(r.mensaje || "Ocurrió un error procesando el pago.") + (r.estado === "ERROR" && r.codigo ? " (" + esc(r.codigo) + ")" : ""));
+    }
+  }
+
+  $("formPago").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (!ref) return;
+    $("btnPagar").disabled = true;
+    mostrar("pend", "Procesando…");
+    llamar(API, { method: "POST", body: JSON.stringify({ id_pedido: ref, metodo: metodo, datos: datos() }) })
+      .then(function (r) {
+        if (r._http === 401 || r._http === 403) { $("btnPagar").disabled = false; return mostrar("err", "Tu sesión expiró. Inicia sesión de nuevo."); }
+        if (r._http === 422 || r._http === 404) { $("btnPagar").disabled = false; return mostrar("err", esc(r.mensaje)); }
+        if (r.estado === "YA_PROCESADO" || r.estado === "PENDING_EXISTENTE") { return mostrar("pend", esc(r.mensaje)); }
+        if (r.estado === "DECLINED" || r.estado === "ERROR") { $("btnPagar").disabled = false; }
+        renderResultado(r);
+      })
+      .catch(function (err) { $("btnPagar").disabled = false; mostrar("err", esc(err.message)); });
+  });
+
+  /* ---- Simulación del webhook para pagos PENDING ---- */
+  $("resultado").addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-res]");
+    if (!b || !pagoPendiente) return;
+    llamar(API, { method: "POST", body: JSON.stringify({ accion: "resolver", id_pago: pagoPendiente, resultado: b.dataset.res }) })
+      .then(function (r) {
+        if (!r.ok) { return mostrar("err", esc(r.mensaje || "No se pudo resolver el pago.")); }
+        pagoPendiente = null;
+        if (r.estado === "DECLINED") { $("btnPagar").disabled = false; }
+        renderResultado(r);
+      });
+  });
+})();
+</script>
+</body>
+</html>

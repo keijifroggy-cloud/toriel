@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TORIEL — Confirmación de Pago</title>
+  <link rel="stylesheet" href="{{base}}css/landing/index.css">
+  <link rel="stylesheet" href="{{base}}css/compra/confirmarpago.css">
+  <link rel="stylesheet" href="{{base}}css/landing/darkmode.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body style="--bg-estado: {{bg}}; --color-estado: {{color}};">
+
+  <header class="main-header">
+    <div class="header-row header-top">
+      <div class="logo-box">
+        <a href="{{base}}index.html" class="logo-icon">
+          <img src="{{base}}img/LOGOTORIEL.png" alt="LOGO TORIEL">
+        </a>
+        <div class="logo-texto">
+          <span class="logo-title">TORIEL</span>
+          <span class="logo-sub">Textiles Originales y Elegantes</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="confirmacion-wrapper">
+    <div class="confirmacion-card">
+
+      <div class="confirmacion-icono">{{icono}}</div>
+      <h1 class="confirmacion-titulo">{{titulo}}</h1>
+      <p class="confirmacion-mensaje">{{mensaje}}</p>
+
+      {{error_bloque}}
+
+      {{detalles_bloque}}
+
+      {{botones_bloque}}
+
+      <p class="seguro-nota"><i class="fa-solid fa-lock"></i> Pago procesado de forma segura por Wompi · TLS 1.3</p>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <div class="logo-icon footer-logo-icon">
+          <img src="{{base}}img/LOGOTORIEL.png" alt="TORIEL">
+        </div>
+        <div>
+          <span class="logo-title">TORIEL</span>
+          <span class="logo-sub">Textiles Originales y Elegantes</span>
+        </div>
+      </div>
+      <p class="footer-copy">© 2026 Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script>
+    function limpiarCarrito() {
+      localStorage.removeItem('toriel_carrito');
+      localStorage.removeItem('toriel_referencia');
+      localStorage.removeItem('toriel_wompi_ref');
+    }
+    {{script_extra}}
+  </script>
+  <script src="{{base}}js/landing/darkmode.js"></script>
+</body>
+</html>
