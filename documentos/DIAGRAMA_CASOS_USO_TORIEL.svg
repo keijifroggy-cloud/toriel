@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1800 1200" role="img" aria-labelledby="title description">
+  <title id="title">Diagrama de casos de uso TORIEL - producción</title>
+  <desc id="description">Funciones operativas identificadas en el sitio y el código, con el pago señalado como no operativo en producción.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #202b36; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #526579; }
+      .boundary { fill: #fff; stroke: #526579; stroke-width: 2; stroke-dasharray: 9 6; }
+      .uc { stroke-width: 2; }
+      .guest-uc { fill: #eaf4ff; stroke: #4a78a8; }
+      .pyme-uc { fill: #edf8ea; stroke: #57934b; }
+      .admin-uc { fill: #f3edfa; stroke: #8063a6; }
+      .blocked-uc { fill: #fff1d6; stroke: #c57a14; stroke-width: 3; }
+      .uc-label { font-size: 15px; text-anchor: middle; dominant-baseline: middle; }
+      .line { fill: none; stroke: #8492a0; stroke-width: 1.6; }
+      .pending-line { fill: none; stroke: #c57a14; stroke-width: 1.8; stroke-dasharray: 7 6; }
+      .include { fill: none; stroke: #4a78a8; stroke-width: 1.7; stroke-dasharray: 6 5; marker-end: url(#arrow); }
+      .actor { fill: none; stroke: #35485a; stroke-width: 3; stroke-linecap: round; }
+      .actor-label { font-size: 15px; font-weight: 600; text-anchor: middle; }
+      .note { fill: #fff8e8; stroke: #c57a14; stroke-width: 1.8; }
+      .note-text { font-size: 14px; fill: #70420a; }
+      .relation-label { font-size: 12px; fill: #4a78a8; }
+      .legend { font-size: 14px; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10" fill="none" stroke="#4a78a8" stroke-width="1.5"/>
+    </marker>
+  </defs>
+  <rect width="1800" height="1200" fill="#f7f9fc"/>
+  <text x="900" y="42" class="title" text-anchor="middle">TORIEL — DIAGRAMA DE CASOS DE USO</text>
+  <text x="900" y="68" class="subtitle" text-anchor="middle">Alcance: funciones operativas en producción; funciones pendientes identificadas aparte</text>
+
+  <rect x="280" y="95" width="1220" height="1035" rx="8" class="boundary"/>
+  <text x="900" y="124" class="subtitle" text-anchor="middle" font-weight="700">Sistema TORIEL</text>
+
+  <g class="line">
+    <path d="M170 220 L390 176"/>
+    <path d="M170 220 L680 176"/>
+    <path d="M170 220 L1240 176"/>
+    <path d="M170 220 L390 302"/>
+    <path d="M170 560 L390 430"/>
+    <path d="M170 560 L680 430"/>
+    <path d="M170 560 L390 680"/>
+    <path d="M1600 830 L390 1000"/>
+    <path d="M1600 830 L1280 1000"/>
+  </g>
+  <path class="pending-line" d="M1600 590 L820 590"/>
+  <g class="pending-line">
+    <path d="M170 560 L390 555"/>
+    <path d="M170 560 L680 680"/>
+    <path d="M1600 405 L390 820"/>
+    <path d="M1600 405 L680 820"/>
+    <path d="M1600 405 L1000 820"/>
+    <path d="M1600 830 L680 1000"/>
+    <path d="M1600 830 L1000 1000"/>
+  </g>
+
+  <g class="include">
+    <path d="M800 430 C900 392 960 360 1030 360"/>
+    <path d="M800 430 C890 456 960 474 1030 474"/>
+  </g>
+  <text x="890" y="386" class="relation-label">«include»</text>
+  <text x="900" y="470" class="relation-label">«include»</text>
+
+  <g aria-label="Visitante">
+    <circle cx="130" cy="175" r="15" class="actor"/>
+    <path d="M130 190 L130 235 M102 207 L158 207 M130 235 L105 270 M130 235 L155 270" class="actor"/>
+    <text x="130" y="294" class="actor-label">Visitante</text>
+  </g>
+  <g aria-label="Cliente">
+    <circle cx="130" cy="515" r="15" class="actor"/>
+    <path d="M130 530 L130 575 M102 547 L158 547 M130 575 L105 610 M130 575 L155 610" class="actor"/>
+    <text x="130" y="634" class="actor-label">Cliente</text>
+  </g>
+  <g aria-label="PYME">
+    <circle cx="1600" cy="360" r="15" class="actor"/>
+    <path d="M1600 375 L1600 420 M1572 392 L1628 392 M1600 420 L1575 455 M1600 420 L1625 455" class="actor"/>
+    <text x="1600" y="479" class="actor-label">PYME</text>
+  </g>
+  <g aria-label="Administrador">
+    <circle cx="1600" cy="785" r="15" class="actor"/>
+    <path d="M1600 800 L1600 845 M1572 817 L1628 817 M1600 845 L1575 880 M1600 845 L1625 880" class="actor"/>
+    <text x="1600" y="904" class="actor-label">Administrador</text>
+  </g>
+  <g aria-label="Pasarela no operativa">
+    <circle cx="1600" cy="545" r="15" class="actor"/>
+    <path d="M1600 560 L1600 605 M1572 577 L1628 577 M1600 605 L1575 640 M1600 605 L1625 640" class="actor"/>
+    <text x="1600" y="664" class="actor-label" fill="#8a4b08">Pasarela de pago</text>
+    <text x="1600" y="684" class="subtitle" text-anchor="middle">no operativa</text>
+  </g>
+
+  <g>
+    <ellipse cx="490" cy="176" rx="100" ry="31" class="uc guest-uc"/>
+    <text x="490" y="176" class="uc-label">Explorar catálogo</text>
+    <ellipse cx="790" cy="176" rx="110" ry="31" class="uc guest-uc"/>
+    <text x="790" y="176" class="uc-label">Buscar y filtrar telas</text>
+    <ellipse cx="1090" cy="176" rx="120" ry="31" class="uc guest-uc"/>
+    <text x="1090" y="176" class="uc-label">Consultar detalle de tela</text>
+    <ellipse cx="1360" cy="176" rx="120" ry="31" class="uc guest-uc"/>
+    <text x="1360" y="176" class="uc-label">Registrarse / iniciar sesión</text>
+    <ellipse cx="500" cy="302" rx="115" ry="31" class="uc guest-uc"/>
+    <text x="500" y="302" class="uc-label">Solicitar registro de PYME</text>
+
+    <ellipse cx="490" cy="430" rx="100" ry="31" class="uc guest-uc"/>
+    <text x="490" y="430" class="uc-label">Gestionar carrito</text>
+    <ellipse cx="800" cy="430" rx="125" ry="31" class="uc guest-uc"/>
+    <text x="800" y="430" class="uc-label">Crear pedido pendiente de pago</text>
+    <ellipse cx="1150" cy="360" rx="120" ry="31" class="uc guest-uc"/>
+    <text x="1150" y="360" class="uc-label">Validar disponibilidad de stock</text>
+    <ellipse cx="1150" cy="474" rx="120" ry="31" class="uc guest-uc"/>
+    <text x="1150" y="474" class="uc-label">Registrar datos de envío</text>
+    <ellipse cx="800" cy="590" rx="125" ry="36" class="uc blocked-uc"/>
+    <text x="800" y="590" class="uc-label" fill="#70420a">Pagar pedido — no operativo</text>
+    <ellipse cx="500" cy="555" rx="120" ry="31" class="uc blocked-uc"/>
+    <text x="500" y="550" class="uc-label" font-size="13">Consultar pedidos</text>
+    <text x="500" y="566" class="uc-label" font-size="12">y editar perfil: sin conexión</text>
+    <ellipse cx="500" cy="680" rx="115" ry="31" class="uc guest-uc"/>
+    <text x="500" y="680" class="uc-label">Gestionar lista de deseos</text>
+    <ellipse cx="800" cy="680" rx="115" ry="31" class="uc blocked-uc"/>
+    <text x="800" y="675" class="uc-label" font-size="13">Publicar reseña</text>
+    <text x="800" y="691" class="uc-label" font-size="12">no se persiste</text>
+
+    <ellipse cx="500" cy="820" rx="115" ry="31" class="uc blocked-uc"/>
+    <text x="500" y="815" class="uc-label" font-size="13">Gestionar catálogo</text>
+    <text x="500" y="831" class="uc-label" font-size="12">API no encontrada</text>
+    <ellipse cx="790" cy="820" rx="115" ry="31" class="uc blocked-uc"/>
+    <text x="790" y="815" class="uc-label" font-size="13">Gestionar stock</text>
+    <text x="790" y="831" class="uc-label" font-size="12">API no encontrada</text>
+    <ellipse cx="1100" cy="820" rx="110" ry="31" class="uc blocked-uc"/>
+    <text x="1100" y="815" class="uc-label" font-size="13">Gestionar almacenes</text>
+    <text x="1100" y="831" class="uc-label" font-size="12">API no encontrada</text>
+
+    <ellipse cx="500" cy="1000" rx="120" ry="31" class="uc admin-uc"/>
+    <text x="500" y="1000" class="uc-label">Consultar solicitudes PYME</text>
+    <ellipse cx="790" cy="1000" rx="120" ry="31" class="uc blocked-uc"/>
+    <text x="790" y="995" class="uc-label" font-size="13">Gestionar usuarios</text>
+    <text x="790" y="1011" class="uc-label" font-size="12">ruta API incorrecta</text>
+    <ellipse cx="1100" cy="1000" rx="110" ry="31" class="uc blocked-uc"/>
+    <text x="1100" y="995" class="uc-label" font-size="13">Consultar auditoría</text>
+    <text x="1100" y="1011" class="uc-label" font-size="12">ruta API incorrecta</text>
+    <ellipse cx="1360" cy="1000" rx="120" ry="31" class="uc admin-uc"/>
+    <text x="1360" y="1000" class="uc-label">Consultar panel administrativo</text>
+  </g>
+
+  <rect x="1000" y="535" width="440" height="105" rx="6" class="note"/>
+  <text x="1020" y="560" class="note-text">
+    <tspan x="1020" dy="0" font-weight="700">PENDIENTE EN PRODUCCIÓN</tspan>
+    <tspan x="1020" dy="21">TorielPay es un simulador que devuelve HTTP 403.</tspan>
+    <tspan x="1020" dy="19">El pedido queda PENDIENTE_PAGO, sin factura.</tspan>
+    <tspan x="1020" dy="19">PYME y acciones admin usan rutas API que no coinciden.</tspan>
+    <tspan x="1020" dy="19">Perfil/pedidos no carga datos; reseñas no persisten.</tspan>
+  </text>
+
+  <g transform="translate(330 1155)">
+    <rect x="0" y="-13" width="16" height="16" rx="3" class="guest-uc"/>
+    <text x="25" y="0" class="legend">Visitante / Cliente</text>
+    <rect x="210" y="-13" width="16" height="16" rx="3" class="admin-uc"/>
+    <text x="235" y="0" class="legend">Administrador activo</text>
+    <rect x="420" y="-13" width="16" height="16" rx="3" class="blocked-uc"/>
+    <text x="445" y="0" class="legend">No operativo / pendiente</text>
+    <text x="740" y="0" class="legend">Las funciones PYME y administrativas sin rutas válidas aparecen en ámbar.</text>
+  </g>
+</svg>

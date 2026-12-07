@@ -6,9 +6,9 @@
  */
 if (!defined('DB_HOST'))    define('DB_HOST', 'localhost');
 if (!defined('DB_PORT'))    define('DB_PORT', '5432');
-if (!defined('DB_NAME'))    define('DB_NAME', '');
-if (!defined('DB_USER'))    define('DB_USER', '');       // o el usuario que creaste
-if (!defined('DB_PASS'))    define('DB_PASS', '');
+if (!defined('DB_NAME'))    define('DB_NAME', 'db_toriel');
+if (!defined('DB_USER'))    define('DB_USER', 'ytolosa');       // o el usuario que creaste
+if (!defined('DB_PASS'))    define('DB_PASS', 'toriel2026*');
 if (!defined('DB_SSLMODE')) define('DB_SSLMODE', 'prefer');
 
 // Base pública del sitio, usada por rutas_imagenes.php para armar URLs
