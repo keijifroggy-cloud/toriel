@@ -16,8 +16,8 @@
  */
 header('Content-Type: application/json');
 
-require_once __DIR__ . '/../con_db/db_config.php';
-require_once __DIR__ . '/../con_db/pyme_auth.php';
+require_once __DIR__ . '/../../con_db/db_config.php';
+require_once __DIR__ . '/../../con_db/pyme_auth.php';
 
 torielExigirMetodo('GET');
 

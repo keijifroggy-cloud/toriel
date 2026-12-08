@@ -173,7 +173,7 @@
         const img = _corregirImg((p.colores && p.colores[0] && p.colores[0].img) || p.img);
         return `
             <div class="search-item" data-id="${id}" role="button" tabindex="0">
-                <div class="search-item-img">${img ? `<img src="${img}" alt="" style="width:100%;height:100%;object-fit:cover">` : ""}</div>
+                <div class="search-item-img">${img ? `<img src="${img}" alt="">` : ""}</div>
                 <div class="search-item-info">
                     <span class="search-item-nombre">${p.nombre}</span>
                     <span class="search-item-desc">${(p.descripcion || "").slice(0, 60)}</span>
@@ -299,7 +299,7 @@
         const wrapper = input.closest(".buscador-wrapper");
         const icono = wrapper ? wrapper.querySelector(".buscador-icon") : null;
         if (icono) {
-            icono.style.cursor = "pointer";
+            icono.classList.add("buscador-icon-accion");
             icono.addEventListener("click", () => {
                 if (input.value.trim().length === 0) { input.focus(); return; }
                 cerrar();

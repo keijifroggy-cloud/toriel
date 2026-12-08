@@ -24,7 +24,7 @@
  *      puede renombrar archivos y escribir en la BD.
  */
 
-require __DIR__ . '/../con_db/db_config.php';
+require __DIR__ . '/../../../con_db/db_config.php';
 
 header('Content-Type: text/plain; charset=utf-8');
 

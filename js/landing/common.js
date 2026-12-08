@@ -46,7 +46,7 @@ function cargarHeader() {
                     <div class="buscador-wrapper">
                         <i class="fa-solid fa-magnifying-glass buscador-icon"></i>
                         <input type="text" class="buscador" id="buscadorGlobal" placeholder="Buscar productos...">
-                        <div class="search-dropdown" id="searchDropdown" style="display:none"></div>
+                        <div class="search-dropdown" id="searchDropdown" hidden></div>
                     </div>
                     
                     <div class="right-area">
@@ -147,9 +147,9 @@ function actualizarBadgeCarrito() {
     if (badge) {
         if (totalItems > 0) {
             badge.textContent = totalItems;
-            badge.style.display = 'inline-block';
+            badge.hidden = false;
         } else {
-            badge.style.display = 'none';
+            badge.hidden = true;
         }
     }
 }

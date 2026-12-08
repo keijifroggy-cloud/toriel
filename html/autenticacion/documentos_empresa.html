@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TORIEL – Verificación de empresa</title>
     <link rel="stylesheet" href="../../css/autenticacion/registro.css" />
-    <link rel="stylesheet" href="../../css/autenticacion/registro_pyme.css" />
+    <link rel="stylesheet" href="../../css/autenticacion/auth-pages.css" />
     <link rel="stylesheet" href="../../css/landing/darkmode.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -40,14 +40,14 @@
             <p class="form-subtitulo" id="docsSubtitulo">Cargando estado de tu solicitud…</p>
 
             <!-- Aviso de rechazo (lo muestra el JS si el admin devolvió los documentos) -->
-            <div id="docsAvisoRechazo" class="error-msg" style="display:none; margin-bottom:14px"></div>
+            <div id="docsAvisoRechazo" class="error-msg auth-docs-rejection"></div>
 
             <!-- Estado: EN_REVISION / otros (sin formulario) -->
-            <div id="docsMensajeEstado" style="display:none; margin: 12px 0 20px"></div>
+            <div id="docsMensajeEstado" class="auth-docs-hidden auth-docs-status"></div>
 
             <!-- Estado: DOCS_PENDIENTES (formulario) -->
-            <div id="docsFormulario" style="display:none">
-              <p style="margin-bottom:16px">
+            <div id="docsFormulario" class="auth-docs-hidden">
+              <p class="auth-docs-copy">
                 Tu solicitud fue aceptada. Para confirmar que la empresa existe, adjunta estos dos
                 documentos en <strong>PDF</strong> (máx. 5&nbsp;MB cada uno). Solo los usa el equipo de
                 TORIEL para verificar tu empresa.
@@ -65,12 +65,12 @@
                 <span class="error-msg" id="docCamaraError"></span>
               </div>
 
-              <button class="btn-primary" id="btnEnviarDocs" onclick="enviarDocumentosEmpresa()">
+              <button class="btn-primary" id="btnEnviarDocs" data-action="documents-submit">
                 ENVIAR DOCUMENTOS
               </button>
             </div>
 
-            <p class="link-cambio"><a href="login.html" onclick="return cerrarSesionDocs()">Cerrar sesión</a></p>
+            <p class="link-cambio"><a href="login.html" data-action="documents-logout">Cerrar sesión</a></p>
           </div>
         </div>
       </div>
@@ -83,5 +83,6 @@
     <script src="../../js/autenticacion/login.js"></script>
     <script src="../../js/landing/darkmode.js"></script>
     <script src="../../js/autenticacion/documentos_empresa.js"></script>
+    <script src="../../js/autenticacion/auth-page-actions.js"></script>
   </body>
 </html>

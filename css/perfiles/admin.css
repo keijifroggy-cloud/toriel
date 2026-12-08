@@ -10,6 +10,31 @@
     box-sizing: border-box;
 }
 
+.hidden { display: none !important; }
+
+.texto-muted { color: #aaa; }
+
+.auditoria-filtros {
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #ede8e2;
+}
+
+.auditoria-filtros label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.auditoria-filtros .filtro-fecha { width: auto; }
+
+.rol-tabla {
+    background: #ede8e2;
+    color: #3d3028;
+}
+
 html, body {
     height: 100%;
     font-family: 'Jost', sans-serif;

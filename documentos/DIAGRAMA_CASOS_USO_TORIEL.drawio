@@ -51,10 +51,10 @@
         <mxCell id="uc_address" value="Registrar datos de envío" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF4FF;strokeColor=#4A78A8;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="1030" y="430" width="250" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="uc_pay" value="Pagar pedido — no operativo en producción" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF1D6;strokeColor=#C57A14;strokeWidth=2;fontSize=14;fontColor=#70420A;" vertex="1" parent="1">
+        <mxCell id="uc_pay" value="Pagar pedido con ePayco (modo pruebas)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF1D6;strokeColor=#C57A14;strokeWidth=2;fontSize=14;fontColor=#70420A;" vertex="1" parent="1">
           <mxGeometry x="680" y="520" width="290" height="70" as="geometry"/>
         </mxCell>
-        <mxCell id="uc_orders" value="Perfil y pedidos (sin conexión)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF1D6;strokeColor=#C57A14;fontSize=14;" vertex="1" parent="1">
+        <mxCell id="uc_orders" value="Consultar perfil e historial de pedidos" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF4FF;strokeColor=#4A78A8;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="390" y="540" width="240" height="60" as="geometry"/>
         </mxCell>
         <mxCell id="uc_favorites" value="Gestionar lista de deseos" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF4FF;strokeColor=#4A78A8;fontSize=14;" vertex="1" parent="1">
@@ -64,13 +64,13 @@
           <mxGeometry x="680" y="650" width="240" height="60" as="geometry"/>
         </mxCell>
 
-        <mxCell id="uc_products" value="Gestionar catálogo de telas (API pendiente)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF1D6;strokeColor=#C57A14;fontSize=14;" vertex="1" parent="1">
+        <mxCell id="uc_products" value="Gestionar catálogo de telas" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF4FF;strokeColor=#4A78A8;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="390" y="790" width="240" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="uc_inventory" value="Consultar y gestionar stock (API pendiente)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF1D6;strokeColor=#C57A14;fontSize=14;" vertex="1" parent="1">
+        <mxCell id="uc_inventory" value="Consultar stock y proveedores" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF4FF;strokeColor=#4A78A8;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="680" y="790" width="240" height="60" as="geometry"/>
         </mxCell>
-        <mxCell id="uc_warehouses" value="Gestionar almacenes (API pendiente)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF1D6;strokeColor=#C57A14;fontSize=14;" vertex="1" parent="1">
+        <mxCell id="uc_warehouses" value="Gestionar almacenes" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF4FF;strokeColor=#4A78A8;fontSize=14;" vertex="1" parent="1">
           <mxGeometry x="980" y="790" width="230" height="60" as="geometry"/>
         </mxCell>
 
@@ -87,8 +87,8 @@
           <mxGeometry x="1240" y="930" width="240" height="60" as="geometry"/>
         </mxCell>
 
-        <mxCell id="note_payment" value="PENDIENTE: TorielPay devuelve HTTP 403 en producción; el pedido queda PENDIENTE_PAGO. El panel PYME y varias acciones admin usan rutas API que no coinciden. El perfil/pedidos no carga datos y las reseñas solo se agregan en pantalla, sin persistir." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8E8;strokeColor=#C57A14;fontSize=13;align=left;spacing=8;" vertex="1" parent="1">
-          <mxGeometry x="1000" y="520" width="430" height="90" as="geometry"/>
+        <mxCell id="note_payment" value="DEPENDENCIAS PARA PRODUCCIÓN: checkout ePayco implementado en modo de pruebas. Los cobros reales siguen bloqueados hasta activar Split Payments y registrar receptores de las PYMES. Comisión acordada: 15%; envío fuera del checkout. Falta validar la dispersión con la cuenta habilitada." style="shape=note;whiteSpace=wrap;html=1;fillColor=#FFF8E8;strokeColor=#C57A14;fontSize=13;align=left;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="520" width="430" height="110" as="geometry"/>
         </mxCell>
 
         <mxCell id="a_guest_catalog" style="endArrow=none;html=1;rounded=0;strokeColor=#667788;" edge="1" parent="1" source="guest" target="uc_catalog"><mxGeometry relative="1" as="geometry"/></mxCell>

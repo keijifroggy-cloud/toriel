@@ -44,6 +44,13 @@ let catalogoItems = [];   // [{id, p}] ya con rutas de imagen corregidas
 let textoBusqueda = '';
 let filtrosActivos = { unidad: null, uso: [], color: [], tipo: null, orden: 'relevancia' };
 
+document.addEventListener('click', (evento) => {
+    const tarjeta = evento.target.closest('[data-producto-detalle]');
+    if (tarjeta && !evento.target.closest('.btn-favorito')) {
+        abrirDetalle(tarjeta.dataset.productoDetalle);
+    }
+});
+
 function _specValor(p, label) {
     const s = (p.specs || []).find(s => s.label === label);
     return s ? String(s.valor) : '';
@@ -60,24 +67,24 @@ function _prepararCatalogo() {
 // ── Tarjeta de producto (mismo look que "Tendencias" del home) ───────────────
 function _tarjetaHTML(id, p) {
     const puntos = (p.colores || [])
-        .map(c => `<span class="color-dot" style="background:${c.hex}" title="${c.nombre}"></span>`)
+        .map(c => `<span class="color-dot" data-color="${_attr(c.hex)}" title="${_attr(c.nombre)}"></span>`)
         .join('');
     // _estrellasHTML viene de productos.js; se degrada sola si el producto
     // todavía no trae calificacionPromedio/totalResenas.
     const estrellas = typeof _estrellasHTML === 'function' ? _estrellasHTML(p) : '';
 
     return `
-        <article class="tendencia-card" onclick="abrirDetalle('${id}')">
+        <article class="tendencia-card" data-producto-detalle="${_attr(id)}">
             <div class="tendencia-img">
-                <button type="button" class="btn-favorito" data-id="${id}" data-nombre="${p.nombre}" data-precio="${p.precio}" data-img="${p.img}" aria-pressed="false" aria-label="Agregar a favoritos" title="Agregar a favoritos">
+                <button type="button" class="btn-favorito" data-id="${_attr(id)}" data-nombre="${_attr(p.nombre)}" data-precio="${Number(p.precio) || 0}" data-img="${_attr(p.img)}" aria-pressed="false" aria-label="Agregar a favoritos" title="Agregar a favoritos">
                     <i class="fa-regular fa-heart"></i>
                 </button>
                 ${p.tipo ? `<span class="tela-badge">${TIPO_LABEL[p.tipo] || p.tipo}</span>` : ''}
-                <img src="${p.img}" alt="${p.nombre}">
+                <img src="${_attr(p.img)}" alt="${_attr(p.nombre)}">
             </div>
             <div class="tendencia-colores">${puntos}</div>
             ${estrellas}
-            <h4>${p.nombre}</h4>
+            <h4>${_attr(p.nombre)}</h4>
             <p class="tendencia-precio">$ ${Number(p.precio).toLocaleString('es-CO')}</p>
         </article>
     `;
@@ -88,7 +95,10 @@ function _renderGrid(items) {
     const vacio = document.getElementById('catalogoVacio');
     if (!grid) return;
     grid.innerHTML = items.map(({ id, p }) => _tarjetaHTML(id, p)).join('');
-    if (vacio) vacio.style.display = items.length === 0 ? '' : 'none';
+    grid.querySelectorAll('[data-color]').forEach((elemento) => {
+        elemento.style.backgroundColor = elemento.dataset.color;
+    });
+    if (vacio) vacio.hidden = items.length !== 0;
     if (window.Favoritos) Favoritos.pintarEstadoInicial(grid);
 }
 
@@ -168,10 +178,10 @@ function _construirPanelUso() {
     catalogoItems.forEach(({ p }) => (p.uso || []).forEach(u => valoresPresentes.add(u)));
 
     if (valoresPresentes.size === 0) {
-        dropdown.style.display = 'none';
+        dropdown.hidden = true;
         return;
     }
-    dropdown.style.display = '';
+    dropdown.hidden = false;
 
     panel.innerHTML = [...valoresPresentes].map(u => `
         <label class="filtro-opcion">
@@ -196,13 +206,16 @@ function _construirPanelColor() {
     panel.innerHTML = [...coloresMap.entries()].map(([hex, nombre]) => `
         <label class="filtro-opcion">
             <input type="checkbox" value="${hex}" ${filtrosActivos.color.includes(hex) ? 'checked' : ''}>
-            <span class="swatch" style="background:${hex}"></span> ${nombre}
+            <span class="swatch" data-color="${_attr(hex)}"></span> ${_attr(nombre)}
         </label>
     `).join('');
     panel.querySelectorAll('input').forEach(inp => inp.addEventListener('change', () => {
         filtrosActivos.color = [...panel.querySelectorAll('input:checked')].map(i => i.value);
         _aplicarFiltros();
     }));
+    panel.querySelectorAll('[data-color]').forEach((elemento) => {
+        elemento.style.backgroundColor = elemento.dataset.color;
+    });
 }
 
 // ── Dropdown: Tipo (se oculta solo si el backend no manda p.tipo) ───────────
@@ -213,10 +226,10 @@ function _construirPanelTipo() {
 
     const hayTipo = catalogoItems.some(({ p }) => p.tipo);
     if (!hayTipo) {
-        dropdown.style.display = 'none';
+        dropdown.hidden = true;
         return;
     }
-    dropdown.style.display = '';
+    dropdown.hidden = false;
 
     panel.innerHTML = `
         <label class="filtro-opcion"><input type="radio" name="filtroTipo" value="" ${!filtrosActivos.tipo ? 'checked' : ''}> Todos</label>
@@ -342,18 +355,14 @@ function mostrarToast(msg, duracion = 2800) {
     if (!t) {
         t = document.createElement('div');
         t.id = 'torielToast';
-        t.style.cssText = 'position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);padding:13px 26px;border-radius:40px;font-family:"Jost",sans-serif;font-size:14px;font-weight:500;background:#3D3028;color:#fff;box-shadow:0 8px 28px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;';
+        t.className = 'toriel-toast';
         document.body.appendChild(t);
     }
     t.textContent = msg;
-    requestAnimationFrame(() => {
-        t.style.opacity = '1';
-        t.style.transform = 'translateX(-50%) translateY(0)';
-    });
+    requestAnimationFrame(() => t.classList.add('visible'));
     clearTimeout(t._timer);
     t._timer = setTimeout(() => {
-        t.style.opacity = '0';
-        t.style.transform = 'translateX(-50%) translateY(20px)';
+        t.classList.remove('visible');
     }, duracion);
 }
 
@@ -362,7 +371,10 @@ function mostrarToast(msg, duracion = 2800) {
     const carrito = JSON.parse(localStorage.getItem('toriel_carrito') || '[]');
     const total = carrito.reduce((s, i) => s + i.cantidad, 0);
     const badge = document.getElementById('carritoBadge');
-    if (badge && total > 0) { badge.textContent = total; badge.style.display = 'inline-block'; }
+    if (badge) {
+        badge.textContent = total;
+        badge.hidden = total === 0;
+    }
 })();
 
 // ── Sesión ───────────────────────────────────────────────────────────────────

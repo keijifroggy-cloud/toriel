@@ -65,6 +65,17 @@
     animation: ckPanelIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.ck-banner.closing {
+    animation: ckPanelOut 0.38s ease both;
+}
+
+@keyframes ckPanelOut {
+    to {
+        opacity: 0;
+        transform: translate(-50%, calc(-50% + 1rem)) scale(0.98);
+    }
+}
+
 @keyframes ckPanelIn {
     from {
         opacity: 0;

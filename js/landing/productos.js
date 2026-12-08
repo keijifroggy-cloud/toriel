@@ -100,13 +100,13 @@ function _estrellasHTML(p) {
     for (let i = 1; i <= 5; i++) {
         estrellas += i <= llenas
             ? '★'
-            : '<span style="opacity:.3">★</span>';
+            : '<span class="tendencia-estrella-vacia">★</span>';
     }
 
     return `
         <div class="tendencia-stars" title="${promedio.toFixed(1)} de 5 · ${total} reseña${total === 1 ? '' : 's'}">
             ${estrellas}
-            <span style="font-size:11px;color:var(--gris-texto);letter-spacing:0;margin-left:4px;">(${total})</span>
+            <span class="tendencia-estrellas-total">(${total})</span>
         </div>
     `;
 }
@@ -118,31 +118,34 @@ function _renderTendencias(cantidad = 4) {
     const ids = Object.keys(PRODUCTOS).slice(0, cantidad);
 
     if (ids.length === 0) {
-        grid.innerHTML = '<p style="padding:24px 4px;color:#888;">Aún no hay productos en el catálogo.</p>';
+        grid.innerHTML = '<p class="tendencias-vacias">Aún no hay productos en el catálogo.</p>';
         return;
     }
 
     grid.innerHTML = ids.map((id) => {
         const p = PRODUCTOS[id];
         const puntos = (p.colores || [])
-            .map((c) => `<span class="color-dot" style="background:${c.hex}"></span>`)
+            .map((c) => `<span class="color-dot" data-color="${_attr(c.hex)}"></span>`)
             .join('');
 
         return `
-            <article class="tendencia-card" onclick="abrirDetalle('${id}')">
+            <article class="tendencia-card" data-producto-detalle="${_attr(id)}">
                 <div class="tendencia-img">
-                    <button type="button" class="btn-favorito" data-id="${id}" data-nombre="${_attr(p.nombre)}" data-precio="${p.precio}" data-img="${_attr(p.img)}" aria-pressed="false" aria-label="Agregar a favoritos" title="Agregar a favoritos">
+                    <button type="button" class="btn-favorito" data-id="${_attr(id)}" data-nombre="${_attr(p.nombre)}" data-precio="${Number(p.precio) || 0}" data-img="${_attr(p.img)}" aria-pressed="false" aria-label="Agregar a favoritos" title="Agregar a favoritos">
                         <i class="fa-regular fa-heart"></i>
                     </button>
                     <img src="${_attr(p.img)}" alt="${_attr(p.nombre)}" loading="lazy">
                 </div>
                 <div class="tendencia-colores">${puntos}</div>
                 ${_estrellasHTML(p)}
-                <h4>${p.nombre}</h4>
+                <h4>${_attr(p.nombre)}</h4>
                 <p class="tendencia-precio">$ ${Number(p.precio).toLocaleString('es-CO')}</p>
             </article>
         `;
     }).join('');
+    grid.querySelectorAll('[data-color]').forEach((elemento) => {
+        elemento.style.backgroundColor = elemento.dataset.color;
+    });
 }
 
 productosListos.then(() => _renderTendencias());
@@ -261,11 +264,17 @@ function abrirDetalle(id) {
         coloresDiv.innerHTML = prod.colores.map((c, i) => `
             <button
                 class="color-btn ${i === 0 ? 'activo' : ''}"
-                style="background:${c.hex}"
-                title="${c.nombre}"
-                onclick="cambiarColor('${c.nombre}', '${c.img}', '${c.hex}', '${c.idAlmacen ?? ''}', '${c.idColorHexa ?? ''}', this)">
+                data-color="${_attr(c.hex)}"
+                data-nombre="${_attr(c.nombre)}"
+                data-imagen="${_attr(c.img)}"
+                data-almacen="${_attr(c.idAlmacen ?? '')}"
+                data-color-hexa="${_attr(c.idColorHexa ?? '')}"
+                title="${_attr(c.nombre)}">
             </button>
         `).join('');
+        coloresDiv.querySelectorAll('[data-color]').forEach((elemento) => {
+            elemento.style.backgroundColor = elemento.dataset.color;
+        });
     }
 
     // ── Especificaciones ──────────────────────────────────────────────────────
@@ -286,14 +295,16 @@ function abrirDetalle(id) {
     const stockNota = document.getElementById('detalleStockNota');
     if (stockNota) {
         if (stock <= 15 && stock > 0) {
-            stockNota.style.display = 'flex';
+            stockNota.hidden = false;
+            stockNota.classList.remove('agotado');
             stockNota.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> Solo quedan <strong>${stock}</strong> unidades`;
         } else if (stock === 0) {
-            stockNota.style.display = 'flex';
+            stockNota.hidden = false;
+            stockNota.classList.add('agotado');
             stockNota.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> Agotado`;
-            stockNota.style.color = '#9b2335';
         } else {
-            stockNota.style.display = 'none';
+            stockNota.hidden = true;
+            stockNota.classList.remove('agotado');
         }
     }
 
@@ -451,6 +462,43 @@ function cambiarCantidadDetalle(delta) {
     detalleCantidadActual = Math.max(1, Math.min(stock, detalleCantidadActual + delta));
     _setText('detalleCantidad', String(detalleCantidadActual));
 }
+
+document.addEventListener('click', (evento) => {
+    const color = evento.target.closest('#detalleColores .color-btn');
+    if (color) {
+        cambiarColor(
+            color.dataset.nombre,
+            color.dataset.imagen,
+            color.dataset.color,
+            color.dataset.almacen,
+            color.dataset.colorHexa,
+            color
+        );
+        return;
+    }
+
+    const cerrar = evento.target.closest('[data-cerrar-modal]');
+    if (cerrar) {
+        cerrarModal(cerrar.dataset.cerrarModal);
+        return;
+    }
+
+    const cambio = evento.target.closest('[data-cambio-cantidad]');
+    if (cambio) {
+        cambiarCantidadDetalle(Number(cambio.dataset.cambioCantidad));
+        return;
+    }
+
+    const categoria = evento.target.closest('[data-catalogo-url]');
+    if (categoria) window.location.href = categoria.dataset.catalogoUrl;
+});
+
+document.addEventListener('keydown', (evento) => {
+    if ((evento.key === 'Enter' || evento.key === ' ') && evento.target.matches('[data-catalogo-url]')) {
+        evento.preventDefault();
+        window.location.href = evento.target.dataset.catalogoUrl;
+    }
+});
 
 // ============================================================
 // AGREGAR AL CARRITO DESDE TARJETA (botón rápido)

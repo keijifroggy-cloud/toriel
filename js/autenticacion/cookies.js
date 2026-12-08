@@ -42,9 +42,9 @@
                     </div>
                     <div class="ck-actions">
                         <!-- Lleva al paso de configuración detallada -->
-                        <button class="ck-btn ck-btn-outline" onclick="ckGoStep(2)">Personalizar</button>
+                        <button type="button" class="ck-btn ck-btn-outline" data-cookie-step="2">Personalizar</button>
                         <!-- Acepta todo y cierra directamente -->
-                        <button class="ck-btn ck-btn-main" onclick="ckAcceptAll()">Aceptar todo</button>
+                        <button type="button" class="ck-btn ck-btn-main" data-cookie-action="accept">Aceptar todo</button>
                     </div>
                 </div>
 
@@ -93,17 +93,17 @@
                         </div>
 
                         <div class="ck-actions">
-                            <button class="ck-btn ck-btn-outline" onclick="ckGoStep(1)">← Volver</button>
+                            <button type="button" class="ck-btn ck-btn-outline" data-cookie-step="1">← Volver</button>
                             <!-- Guarda solo lo que el usuario activó -->
-                            <button class="ck-btn ck-btn-main" onclick="ckSaveCustom()">Guardar y continuar</button>
+                            <button type="button" class="ck-btn ck-btn-main" data-cookie-action="save">Guardar y continuar</button>
                         </div>
                     </div>
                 </div>
 
                 <!-- Pie legal -->
                 <p class="ck-legal">
-                    <a href="#" onclick="ckOpenInfo('privacidad'); return false;">Política de Privacidad</a> ·
-                    <a href="#" onclick="ckOpenInfo('cookies'); return false;">Política de Cookies</a> ·
+                    <a href="#" data-cookie-info="privacidad">Política de Privacidad</a> ·
+                    <a href="#" data-cookie-info="cookies">Política de Cookies</a> ·
                     Ley 1581 de 2012
                 </p>
 
@@ -116,14 +116,14 @@
                 <div class="ck-info-topbar"></div>
                 <div class="ck-info-header">
                     <h2 class="ck-info-title" id="ck-info-title">Política</h2>
-                    <button class="ck-info-close" onclick="ckCloseInfo()" aria-label="Cerrar">
+                    <button type="button" class="ck-info-close" data-cookie-action="close-info" aria-label="Cerrar">
                         <i class="fa-solid fa-xmark"></i>
                     </button>
                 </div>
                 <!-- El texto de la política se inyecta aquí dinámicamente -->
                 <div class="ck-info-body" id="ck-info-body"></div>
                 <div class="ck-info-footer">
-                    <button class="ck-btn ck-btn-outline" onclick="ckCloseInfo()">← Cerrar</button>
+                    <button type="button" class="ck-btn ck-btn-outline" data-cookie-action="close-info">← Cerrar</button>
                 </div>
             </div>
         </div>
@@ -136,6 +136,23 @@
        ══════════════════════════════════════════════════════ */
     document.addEventListener('DOMContentLoaded', function () {
         injectBannerHTML();
+
+        document.addEventListener('click', function (event) {
+            var control = event.target.closest('[data-cookie-step], [data-cookie-action], [data-cookie-info]');
+            if (!control) return;
+            if (control.dataset.cookieStep) {
+                window.ckGoStep(Number(control.dataset.cookieStep));
+            } else if (control.dataset.cookieInfo) {
+                event.preventDefault();
+                window.ckOpenInfo(control.dataset.cookieInfo);
+            } else if (control.dataset.cookieAction === 'accept') {
+                window.ckAcceptAll();
+            } else if (control.dataset.cookieAction === 'save') {
+                window.ckSaveCustom();
+            } else if (control.dataset.cookieAction === 'close-info') {
+                window.ckCloseInfo();
+            }
+        });
 
         var saved = localStorage.getItem(STORAGE_KEY);
         var consent = null;
@@ -173,6 +190,7 @@
         var overlay = document.getElementById('cookie-overlay');
         if (!banner) return;
         banner.classList.remove('visible');
+        banner.classList.remove('closing');
         if (overlay) overlay.classList.remove('visible');
         banner.setAttribute('aria-hidden', 'true');
     }
@@ -192,7 +210,7 @@
         saveConsent({ essential: true, analytics: true, marketing: true });
         // Cierra el banner inmediatamente con una animación de salida suave
         var banner = document.getElementById('cookie-banner');
-        if (banner) banner.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+        if (banner) banner.classList.add('closing');
         setTimeout(hideBanner, 380);
     };
 

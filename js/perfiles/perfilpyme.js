@@ -9,6 +9,70 @@ document.addEventListener("DOMContentLoaded", function () {
   cargarStock();
   cargarAlmacenes();
   cargarCategoriasTela();
+
+  const aplicarColoresData = (root = document) => {
+    if (root.nodeType === Node.ELEMENT_NODE && root.matches("[data-color]")) {
+      root.style.setProperty("--swatch-color", `#${root.dataset.color}`);
+    }
+    root.querySelectorAll("[data-color]").forEach((element) => {
+      element.style.setProperty("--swatch-color", `#${element.dataset.color}`);
+    });
+  };
+  aplicarColoresData();
+  const observadorColores = new MutationObserver((mutations) => {
+    mutations.forEach((mutation) => {
+      mutation.addedNodes.forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) aplicarColoresData(node);
+      });
+    });
+  });
+  observadorColores.observe(document.body, { childList: true, subtree: true });
+
+  document.querySelectorAll("[data-seccion]").forEach((btn) => {
+    btn.addEventListener("click", () => cambiarSeccion(btn.dataset.seccion));
+  });
+
+  document.addEventListener("click", (event) => {
+    const control = event.target.closest("[data-action]");
+    if (!control) return;
+
+    switch (control.dataset.action) {
+      case "logout-pyme": logoutPyme(); break;
+      case "agregar-color-personalizado": agregarColorPersonalizado(); break;
+      case "guardar-tela": guardarTela(); break;
+      case "cargar-pedidos-pyme": cargarPedidosPyme(); break;
+      case "abrir-modal-nuevo-almacen": abrirModalNuevoAlmacen(); break;
+      case "cerrar-modal-nuevo-almacen": cerrarModalNuevoAlmacen(); break;
+      case "crear-almacen-pagina": crearAlmacenPagina(); break;
+      case "cerrar-modal-editar-tela": cerrarModalEditarTela(); break;
+      case "actualizar-tela": actualizarTela(); break;
+      case "cerrar-modal-stock-inicial": cerrarModalStockInicial(); break;
+      case "toggle-form-nuevo-proveedor": toggleFormNuevoProveedor(); break;
+      case "toggle-form-nuevo-almacen": toggleFormNuevoAlmacen(); break;
+      case "crear-proveedor-inline": crearProveedorInline(); break;
+      case "crear-almacen-inline": crearAlmacenInline(); break;
+      case "omitir-stock-inicial": omitirStockInicial(); break;
+      case "guardar-stock-inicial": guardarStockInicial(); break;
+      case "desactivar-tela": desactivarTela(control.dataset.id); break;
+      case "restaurar-tela": restaurarTela(control.dataset.id); break;
+      case "abrir-editar-tela": abrirEditarTela(control.dataset.id); break;
+      case "quitar-color-personalizado": quitarColorPersonalizado(control.dataset.hex); break;
+    }
+  });
+
+  document.addEventListener("change", (event) => {
+    const target = event.target;
+    if (target.matches("[data-preview-target]")) {
+      previsualizarImagenTela(target, target.dataset.previewTarget);
+    }
+    if (target.matches("[data-toggle-detail]")) {
+      const detail = document.getElementById(target.dataset.toggleDetail);
+      if (detail) detail.classList.toggle("hidden", target.value !== "estampada");
+    }
+    if (target.matches("[data-departamento-target]")) {
+      cargarCiudadesPorDepartamento(target.id);
+    }
+  });
 });
 
 // ── Verificar sesión PYME ─────────────────────────────────────────
@@ -67,6 +131,7 @@ function cambiarSeccion(seccion) {
   // Cargar datos según sección
   if (seccion === "mis-telas") cargarMisTelas();
   if (seccion === "stock") cargarStock();
+  if (seccion === "pedidos") cargarPedidosPyme();
   if (seccion === "agregar-tela") {
     cargarAlmacenes();
     cargarCategoriasTela();
@@ -89,7 +154,7 @@ function cargarMisTelas() {
   // además con el catálogo público de listar_telas.php/obtener_telas.php
   // si existiera uno). Con el modo desarrollo apagado esta llamada daba
   // 404 y la tabla se quedaba en "Error al cargar telas".
-  fetch("../../php/pyme/obtener_telas_pyme.php")
+  fetch("../../php/perfiles/pyme/inventario/obtener_telas_pyme.php")
     .then((res) => res.json())
     .then((data) => {
       if (!data.ok) {
@@ -110,10 +175,10 @@ function cargarMisTelas() {
           // devuelve este campo (ver ALTER de IND_ACTIVA en TAB_TELAS).
           const activa = tela.ind_activa !== false; // por defecto true si no viene
           const botonAccion = activa
-            ? `<button class="btn-accion btn-eliminar" onclick="desactivarTela('${tela.id_tela}')" title="Desactivar">
+            ? `<button class="btn-accion btn-eliminar" data-action="desactivar-tela" data-id="${tela.id_tela}" title="Desactivar">
                            <i class="fas fa-box-archive"></i>
                        </button>`
-            : `<button class="btn-accion btn-restaurar" onclick="restaurarTela('${tela.id_tela}')" title="Restaurar">
+            : `<button class="btn-accion btn-restaurar" data-action="restaurar-tela" data-id="${tela.id_tela}" title="Restaurar">
                            <i class="fas fa-rotate-left"></i>
                        </button>`;
 
@@ -123,10 +188,10 @@ function cargarMisTelas() {
                     <td>${tela.composicion_tela}</td>
                     <td>$${parseFloat(tela.precio_unitario_tela).toLocaleString("es-CO")}</td>
                     <td>${tela.categorias.join(", ")}</td>
-                    <td>${tela.colores.map((c) => `<span class="color-dot" style="background:#${c.id_color_hexa}" title="${c.nom_color}"></span>`).join("")}</td>
+                    <td>${tela.colores.map((c) => `<span class="color-dot" data-color="${c.id_color_hexa}" title="${c.nom_color}"></span>`).join("")}</td>
                     <td>${activa ? '<span class="estado-activa">Activa</span>' : '<span class="estado-inactiva">Desactivada</span>'}</td>
                     <td>
-                        <button class="btn-accion btn-editar" onclick="abrirEditarTela('${tela.id_tela}')" title="Editar">
+                        <button class="btn-accion btn-editar" data-action="abrir-editar-tela" data-id="${tela.id_tela}" title="Editar">
                             <i class="fas fa-edit"></i>
                         </button>
                         ${botonAccion}
@@ -147,7 +212,7 @@ function cargarAlmacenes() {
   const select = document.getElementById("telaAlmacen");
   if (!select) return;
 
-  fetch("../../php/pyme/obtener_almacenes.php")
+  fetch("../../php/perfiles/pyme/inventario/obtener_almacenes.php")
     .then((res) => res.json())
     .then((data) => {
       if (!data.ok || !data.almacenes || data.almacenes.length === 0) {
@@ -176,7 +241,7 @@ function cargarCategoriasTela() {
   const cont = document.getElementById("categoriasCheckbox");
   if (!cont) return;
 
-  fetch("../../php/inventario/obtener_categorias_tela.php")
+  fetch("../../php/perfiles/pyme/inventario/obtener_categorias_tela.php")
     .then((res) => res.json())
     .then((data) => {
       if (!data.ok || !data.categorias || data.categorias.length === 0) {
@@ -206,7 +271,7 @@ function cargarStock() {
   tabla.innerHTML =
     '<tr><td colspan="5" class="empty-row">Cargando stock...</td></tr>';
 
-  fetch("../../php/pyme/obtener_stock.php")
+  fetch("../../php/perfiles/pyme/inventario/obtener_stock.php")
     .then((res) => res.json())
     .then((data) => {
       if (!data.ok) {
@@ -228,7 +293,7 @@ function cargarStock() {
           return `
                     <tr>
                         <td>${item.id_tela}<br><small>${item.nom_tela}</small></td>
-                        <td><span class="color-dot" style="background:#${item.id_color_hexa}"></span> ${item.nom_color}</td>
+                        <td><span class="color-dot" data-color="${item.id_color_hexa}"></span> ${item.nom_color}</td>
                         <td>${item.id_almacen}</td>
                         <td>${parseFloat(item.cantidad_en_stock).toFixed(2)}</td>
                         <td><span class="stock-nivel ${nivel}">${nivel === "bajo" ? "⚠️ Bajo" : "✓ Normal"}</span></td>
@@ -242,6 +307,145 @@ function cargarStock() {
       tabla.innerHTML =
         '<tr><td colspan="5" class="empty-row">Error de conexión</td></tr>';
     });
+}
+
+function cargarPedidosPyme() {
+    const tabla = document.getElementById("tablaPedidosPyme");
+    if (!tabla) return;
+    tabla.innerHTML = '<tr><td colspan="6" class="empty-row">Cargando pedidos...</td></tr>';
+
+    if (typeof authFetch !== "function") {
+      tabla.innerHTML = '<tr><td colspan="6" class="empty-row">No se cargó la autenticación.</td></tr>';
+      return;
+    }
+
+    authFetch("perfiles/pyme/obtener_historial_pedidos.php")
+      .then(async (res) => {
+        const datos = await res.json();
+        if (!res.ok || !datos.ok) throw new Error(datos.mensaje || "No se pudieron cargar los pedidos.");
+        return datos.pedidos;
+      })
+      .then((pedidos) => {
+        tabla.replaceChildren();
+        if (!pedidos.length) {
+          tabla.innerHTML = '<tr><td colspan="6" class="empty-row">Aún no tienes pedidos pagados.</td></tr>';
+          return;
+        }
+
+        pedidos.forEach((pedido) => {
+          const fila = document.createElement("tr");
+          const valores = [
+            pedido.id_pedido,
+            pedido.nombre_cliente || pedido.id_cliente,
+            pedido.fecha_creacion,
+            `$${Number(pedido.total_a_pagar).toLocaleString("es-CO")} COP`,
+            pedido.estado_pedido.replace(/_/g, " "),
+          ];
+          valores.forEach((valor) => {
+            const celda = document.createElement("td");
+            celda.textContent = valor;
+            fila.appendChild(celda);
+          });
+
+          const acciones = document.createElement("td");
+          const siguiente = {
+            CONFIRMADO: ["EN_PREPARACION", "Preparar"],
+            EN_PREPARACION: ["ENVIADO", "Marcar enviado"],
+            ENVIADO: ["ENTREGADO", "Marcar entregado"],
+          }[pedido.estado_pedido];
+          if (siguiente) {
+            const botonEstado = document.createElement("button");
+            botonEstado.type = "button";
+            botonEstado.className = "btn-estado-pedido";
+            botonEstado.textContent = siguiente[1];
+            botonEstado.addEventListener("click", () => cambiarEstadoPedidoPyme(pedido.id_pedido, siguiente[0]));
+            acciones.appendChild(botonEstado);
+          }
+          const botonDetalle = document.createElement("button");
+          botonDetalle.type = "button";
+          botonDetalle.className = "btn-estado-pedido";
+          botonDetalle.textContent = "Detalle";
+          botonDetalle.addEventListener("click", () => verDetallePedidoPyme(pedido.id_pedido));
+          acciones.appendChild(botonDetalle);
+          fila.appendChild(acciones);
+          tabla.appendChild(fila);
+        });
+      })
+      .catch((error) => {
+        tabla.replaceChildren();
+        const fila = document.createElement("tr");
+        const celda = document.createElement("td");
+        celda.colSpan = 6;
+        celda.className = "empty-row";
+        celda.textContent = error.message;
+        fila.appendChild(celda);
+        tabla.appendChild(fila);
+      });
+}
+
+function cambiarEstadoPedidoPyme(idPedido, estadoNuevo) {
+    if (typeof authFetch !== "function") {
+      mostrarToastPyme("No se cargó la autenticación.");
+      return;
+    }
+    authFetch("perfiles/pyme/actualizar_estado_pedido.php", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id_pedido: idPedido, estado_nuevo: estadoNuevo }),
+    })
+      .then(async (res) => {
+        const datos = await res.json();
+        if (!res.ok || !datos.ok) throw new Error(datos.mensaje || "No se pudo actualizar el pedido.");
+        mostrarToastPyme("Estado del pedido actualizado.");
+        cargarPedidosPyme();
+      })
+      .catch((error) => mostrarToastPyme(error.message));
+}
+
+function verDetallePedidoPyme(idPedido) {
+    const contenedor = document.getElementById("detallePedidoPyme");
+    if (!contenedor || typeof authFetch !== "function") return;
+    contenedor.hidden = false;
+    contenedor.textContent = "Cargando detalle del pedido…";
+
+    authFetch(`perfiles/pyme/obtener_historial_pedidos.php?id_pedido=${encodeURIComponent(idPedido)}`)
+      .then(async (res) => {
+        const datos = await res.json();
+        if (!res.ok || !datos.ok) throw new Error(datos.mensaje || "No se pudo cargar el detalle.");
+        return datos.pedido;
+      })
+      .then((pedido) => {
+        contenedor.replaceChildren();
+        const titulo = document.createElement("h2");
+        titulo.textContent = `Detalle ${pedido.id_pedido}`;
+        const envio = document.createElement("p");
+        envio.textContent = pedido.envio
+          ? `Enviar a ${pedido.envio.nombre_destinatario}, ${pedido.envio.direccion_envio}, ${pedido.envio.nom_ciudad || ""}`
+          : "El pedido no tiene dirección de envío registrada.";
+        const productos = document.createElement("ul");
+        pedido.productos.forEach((item) => {
+          const linea = document.createElement("li");
+          linea.textContent = `${item.nom_tela} (${item.id_color_hexa}) · ${item.cantidad_solicitada}`;
+          productos.appendChild(linea);
+        });
+        const historialTitulo = document.createElement("h3");
+        historialTitulo.textContent = "Historial de estados";
+        const historial = document.createElement("ol");
+        pedido.historial.forEach((cambio) => {
+          const evento = document.createElement("li");
+          evento.textContent = `${cambio.estado_nuevo.replace(/_/g, " ")} · ${cambio.fecha_cambio}`;
+          historial.appendChild(evento);
+        });
+        const cerrar = document.createElement("button");
+        cerrar.type = "button";
+        cerrar.className = "btn-cancelar";
+        cerrar.textContent = "Cerrar detalle";
+        cerrar.addEventListener("click", () => { contenedor.hidden = true; });
+        contenedor.append(titulo, envio, productos, historialTitulo, historial, cerrar);
+      })
+      .catch((error) => {
+        contenedor.textContent = error.message;
+      });
 }
 
 // ── Colores personalizados (hex exacto que no está en la lista fija) ──
@@ -290,9 +494,9 @@ function renderColoresPersonalizados() {
     .map(
       (c) => `
       <label>
-        <span class="color-swatch" style="background:#${c.hex}"></span>
+        <span class="color-swatch" data-color="${c.hex}"></span>
         ${c.nombre} (#${c.hex})
-        <button type="button" class="btn-link" onclick="quitarColorPersonalizado('${c.hex}')">✕</button>
+        <button type="button" class="btn-link" data-action="quitar-color-personalizado" data-hex="${c.hex}">✕</button>
       </label>`,
     )
     .join("");
@@ -417,7 +621,7 @@ function guardarTela() {
   formData.append("payload", JSON.stringify(tela));
   formData.append("imagen", inputImagen.files[0]); // ya validado como obligatorio arriba
 
-  fetch("../../php/pyme/crear_tela.php", {
+  fetch("../../php/perfiles/pyme/inventario/crear_tela.php", {
     method: "POST",
     body: formData,
   })
@@ -426,8 +630,8 @@ function guardarTela() {
       if (data.ok) {
         mostrarToastPyme("✓ Tela creada. Ahora registra su stock inicial.");
         form.reset();
-        document.getElementById("telaImagenPreview").style.display = "none";
-        document.getElementById("telaEstampadoDetalleGrupo").style.display = "none";
+        document.getElementById("telaImagenPreview").classList.add("hidden");
+        document.getElementById("telaEstampadoDetalleGrupo").classList.add("hidden");
         coloresPersonalizados = [];
         renderColoresPersonalizados();
         abrirModalStockInicial(data.id_tela, data.colores);
@@ -461,7 +665,7 @@ function abrirModalStockInicial(idTela, colores) {
     .map(
       (color) => `
         <tr data-color="${color}">
-          <td><span class="color-dot" style="background:#${color}"></span> #${color}</td>
+          <td><span class="color-dot" data-color="${color}"></span> #${color}</td>
           <td><input type="number" class="form-input col-cantidad" min="0" step="0.01" placeholder="100" /></td>
           <td><input type="number" class="form-input col-precio" min="0" step="0.01" placeholder="15000" /></td>
           <td><input type="number" class="form-input col-stockmin" min="0" step="0.01" placeholder="10" /></td>
@@ -474,13 +678,13 @@ function abrirModalStockInicial(idTela, colores) {
   cargarProveedores();
   cargarAlmacenesParaStock();
   cargarDepartamentos();
-  document.getElementById("formNuevoProveedor").style.display = "none";
-  document.getElementById("formNuevoAlmacen").style.display = "none";
-  document.getElementById("modalStockInicial").style.display = "flex";
+  document.getElementById("formNuevoProveedor").classList.add("hidden");
+  document.getElementById("formNuevoAlmacen").classList.add("hidden");
+  document.getElementById("modalStockInicial").classList.add("active");
 }
 
 function cerrarModalStockInicial() {
-  document.getElementById("modalStockInicial").style.display = "none";
+  document.getElementById("modalStockInicial").classList.remove("active");
 }
 
 // ── "Omitir por ahora": la tela ya quedó creada, el stock se puede
@@ -493,7 +697,7 @@ function omitirStockInicial() {
 // ── Cargar proveedores propios en el <select> del modal ───────────
 function cargarProveedores() {
   const select = document.getElementById("stockProveedor");
-  fetch("../../php/pyme/obtener_proveedores.php")
+  fetch("../../php/perfiles/pyme/inventario/obtener_proveedores.php")
     .then((res) => res.json())
     .then((data) => {
       if (!data.ok || !data.proveedores || data.proveedores.length === 0) {
@@ -516,7 +720,7 @@ function cargarProveedores() {
 // ── Cargar almacenes propios en el <select> del modal ──────────────
 function cargarAlmacenesParaStock() {
   const select = document.getElementById("stockAlmacen");
-  fetch("../../php/pyme/obtener_almacenes.php")
+  fetch("../../php/perfiles/pyme/inventario/obtener_almacenes.php")
     .then((res) => res.json())
     .then((data) => {
       if (!data.ok || !data.almacenes || data.almacenes.length === 0) {
@@ -756,12 +960,12 @@ function validarDatosAlmacen(almacen) {
 
 function toggleFormNuevoProveedor() {
   const div = document.getElementById("formNuevoProveedor");
-  div.style.display = div.style.display === "none" ? "block" : "none";
+  div.classList.toggle("hidden");
 }
 
 function toggleFormNuevoAlmacen() {
   const div = document.getElementById("formNuevoAlmacen");
-  div.style.display = div.style.display === "none" ? "block" : "none";
+  div.classList.toggle("hidden");
 }
 
 // ── Crear proveedor sin salir del modal de stock inicial ───────────
@@ -777,7 +981,7 @@ function crearProveedorInline() {
 
   if (!validarDatosProveedor(proveedor)) return;
 
-  fetch("../../php/pyme/registrar_proveedor.php", {
+  fetch("../../php/perfiles/pyme/inventario/registrar_proveedor.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(proveedor),
@@ -827,7 +1031,7 @@ function crearAlmacenInline() {
 
   if (!validarDatosAlmacen(almacen)) return;
 
-  fetch("../../php/pyme/registrar_almacenes.php", {
+  fetch("../../php/perfiles/pyme/inventario/registrar_almacenes.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(almacen),
@@ -863,7 +1067,7 @@ function cargarMisAlmacenes() {
   tabla.innerHTML =
     '<tr><td colspan="6" class="empty-row">Cargando almacenes...</td></tr>';
 
-  fetch("../../php/pyme/obtener_almacenes.php")
+  fetch("../../php/perfiles/pyme/inventario/obtener_almacenes.php")
     .then((res) => res.json())
     .then((data) => {
       if (!data.ok) {
@@ -903,7 +1107,7 @@ function cargarMisAlmacenes() {
 
 // ── Modal "Nuevo Almacén" (sección Mis Almacenes) ──────────────────
 function abrirModalNuevoAlmacen() {
-  document.getElementById("modalNuevoAlmacen").style.display = "flex";
+  document.getElementById("modalNuevoAlmacen").classList.add("active");
   // Se recarga cada vez que se abre (en vez de confiar en que ya haya
   // cargado antes) para que, si el primer intento falló por lo que sea,
   // el usuario no quede con un <select> vacío sin poder reintentar.
@@ -911,7 +1115,7 @@ function abrirModalNuevoAlmacen() {
 }
 
 function cerrarModalNuevoAlmacen() {
-  document.getElementById("modalNuevoAlmacen").style.display = "none";
+  document.getElementById("modalNuevoAlmacen").classList.remove("active");
 }
 
 // ── Mis Almacenes: crear ────────────────────────────────────────────
@@ -930,7 +1134,7 @@ function crearAlmacenPagina() {
 
   if (!validarDatosAlmacen(almacen)) return;
 
-  fetch("../../php/pyme/registrar_almacenes.php", {
+  fetch("../../php/perfiles/pyme/inventario/registrar_almacenes.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(almacen),
@@ -1021,7 +1225,7 @@ function guardarStockInicial() {
     return;
   }
 
-  fetch("../../php/pyme/ingreso_stock.php", {
+  fetch("../../php/perfiles/pyme/inventario/ingreso_stock.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -1051,7 +1255,7 @@ function guardarStockInicial() {
 
 // ── Abrir modal editar tela ───────────────────────────────────────
 function abrirEditarTela(idTela) {
-  fetch(`../../php/pyme/obtener_tela.php?id=${idTela}`)
+  fetch(`../../php/perfiles/pyme/inventario/obtener_tela.php?id=${encodeURIComponent(idTela)}`)
     .then((res) => res.json())
     .then((data) => {
       if (!data.ok) {
@@ -1074,7 +1278,7 @@ function abrirEditarTela(idTela) {
         selectVisibilidad.value = tela.ind_activa === false ? "privada" : "publica";
       }
 
-      document.getElementById("modalEditarTela").style.display = "flex";
+      document.getElementById("modalEditarTela").classList.add("active");
     })
     .catch((err) => {
       console.error("Error:", err);
@@ -1084,7 +1288,7 @@ function abrirEditarTela(idTela) {
 
 // ── Cerrar modal editar tela ───────────────────────────────────────
 function cerrarModalEditarTela() {
-  document.getElementById("modalEditarTela").style.display = "none";
+  document.getElementById("modalEditarTela").classList.remove("active");
 }
 
 // ── Actualizar tela ───────────────────────────────────────────────
@@ -1128,7 +1332,7 @@ function actualizarTela() {
     formData.append("imagen", inputImagenEditar.files[0]);
   }
 
-  fetch("../../php/pyme/actualizar_tela.php", {
+  fetch("../../php/perfiles/pyme/inventario/actualizar_tela.php", {
     method: "POST",
     body: formData,
   })
@@ -1160,7 +1364,7 @@ function desactivarTela(idTela) {
     return;
   }
 
-  fetch("../../php/pyme/desactivar_tela.php", {
+  fetch("../../php/perfiles/pyme/inventario/desactivar_tela.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id_tela: idTela }),
@@ -1185,7 +1389,7 @@ function desactivarTela(idTela) {
 
 // ── Restaurar una tela previamente desactivada ────────────────────
 function restaurarTela(idTela) {
-  fetch("../../php/pyme/restaurar_tela.php", {
+  fetch("../../php/perfiles/pyme/inventario/restaurar_tela.php", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ id_tela: idTela }),
@@ -1240,7 +1444,7 @@ function mostrarToastPyme(msg, duracion = 3000) {
 function previsualizarImagenTela(input, idPreview) {
   const preview = document.getElementById(idPreview);
   if (!input.files || !input.files[0]) {
-    preview.style.display = "none";
+    preview.classList.add("hidden");
     preview.src = "";
     return;
   }
@@ -1248,13 +1452,13 @@ function previsualizarImagenTela(input, idPreview) {
   if (archivo.size > 5 * 1024 * 1024) {
     alert("La imagen supera los 5MB permitidos.");
     input.value = "";
-    preview.style.display = "none";
+    preview.classList.add("hidden");
     return;
   }
   const lector = new FileReader();
   lector.onload = (e) => {
     preview.src = e.target.result;
-    preview.style.display = "block";
+    preview.classList.remove("hidden");
   };
   lector.readAsDataURL(archivo);
 }

@@ -10,7 +10,7 @@
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
-require __DIR__ . '/../con_db/db_config.php';
+require __DIR__ . '/../../../con_db/db_config.php';
 
 $usuarioSesion = $_SESSION['toriel_usuario'] ?? null;
 if (!$usuarioSesion || $usuarioSesion['rol'] !== 'pyme') {

@@ -77,19 +77,19 @@
         <!-- CATEGORÍAS -->
         <section class="categorias-venta">
             <div class="categorias-grid">
-                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?unidad=MTR'">
+                <article class="categoria-card" data-catalogo-url="html/landing/catalogo.html?unidad=MTR" role="link" tabindex="0">
                     <div class="categoria-icono"><img src="img/TelaPorMetro.PNG" alt="Telas por metros"></div>
                     <h3>Telas por metros</h3>
                 </article>
-                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?unidad=RLL'">
+                <article class="categoria-card" data-catalogo-url="html/landing/catalogo.html?unidad=RLL" role="link" tabindex="0">
                     <div class="categoria-icono"><img src="img/TelasPorRollos.jpg" alt="Telas por rollos"></div>
                     <h3>Telas por rollos</h3>
                 </article>
-                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?unidad=BLS'">
+                <article class="categoria-card" data-catalogo-url="html/landing/catalogo.html?unidad=BLS" role="link" tabindex="0">
                     <div class="categoria-icono"><img src="img/TelaRetazos.jpg" alt="Telas por bolsas"></div>
                     <h3>Telas por bolsas</h3>
                 </article>
-                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?unidad=TRA'">
+                <article class="categoria-card" data-catalogo-url="html/landing/catalogo.html?unidad=TRA" role="link" tabindex="0">
                     <div class="categoria-icono"><img src="img/TelaPorTiras.jpg" alt="Telas por tiras"></div>
                     <h3>Telas por tiras</h3>
                 </article>
@@ -114,15 +114,15 @@
                 <p>Filtra nuestro catálogo de telas según tu proyecto.</p>
             </div>
             <div class="categorias-grid categorias-grid-3">
-                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?uso=camisetas,camisas,faldas,pantalones,sudaderas,chaquetas,uniformes,vestidos,blusas'">
+                <article class="categoria-card" data-catalogo-url="html/landing/catalogo.html?uso=camisetas,camisas,faldas,pantalones,sudaderas,chaquetas,uniformes,vestidos,blusas" role="link" tabindex="0">
                     <div class="categoria-icono"><img src="img/camisa.jpg" alt="Telas para confección de ropa"></div>
                     <h3>Confección &amp; moda</h3>
                 </article>
-                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?uso=cojines,cortinas,sabanas,manteles,decoracion'">
+                <article class="categoria-card" data-catalogo-url="html/landing/catalogo.html?uso=cojines,cortinas,sabanas,manteles,decoracion" role="link" tabindex="0">
                     <div class="categoria-icono"><img src="img/cortinarustico.jpg" alt="Telas para hogar y decoración"></div>
                     <h3>Hogar &amp; decoración</h3>
                 </article>
-                <article class="categoria-card" onclick="location.href='html/landing/catalogo.html?uso=manualidades'">
+                <article class="categoria-card" data-catalogo-url="html/landing/catalogo.html?uso=manualidades" role="link" tabindex="0">
                     <div class="categoria-icono"><img src="img/TelaRetazos.jpg" alt="Telas para manualidades"></div>
                     <h3>Manualidades</h3>
                 </article>
@@ -138,75 +138,41 @@
 
             <div class="reseñas-layout">
 
-                <!-- Columna izquierda: cards -->
-                <div class="reseñas-grid">
-                    <article class="reseña-card">
-                        <div class="estrellas">★★★★★</div>
-                        <blockquote>"La calidad de las telas es excepcional. Mi proyecto de tapicería quedó increíble."
-                        </blockquote>
-                        <footer>
-                            <strong>Ana Sofía R.</strong>
-                            <span>Diseñadora de Interiores</span>
-                        </footer>
-                    </article>
-                    <article class="reseña-card">
-                        <div class="estrellas">★★★★★</div>
-                        <blockquote>"Encontré exactamente el lino que buscaba para mi colección de verano. ¡Volveré!"
-                        </blockquote>
-                        <footer>
-                            <strong>Carlos Pérez</strong>
-                            <span>Diseñador de Modas</span>
-                        </footer>
-                    </article>
-                    
-                    
-                    <article class="reseña-card">
-                        <div class="estrellas">★★★★<span style="color:#ccc">★</span></div>
-                        <blockquote>"Gran variedad y excelente servicio al cliente. Me ayudaron a elegir la tela
-                            perfecta."</blockquote>
-                        <footer>
-                            <strong>Lucía Méndez</strong>
-                            <span>Artesana Textil</span>
-                        </footer>
-                    </article>
+                <div class="reseñas-grid" aria-live="polite">
+                    <p class="resena-estado">Cargando reseñas...</p>
                 </div>
 
                 <!-- Columna derecha: formulario -->
                 <div class="form-opinion">
-                    <h3>Deja tu opinión</h3>
+                    <h3>Opina sobre un producto</h3>
 
-                    <!-- Estado: usuario NO logueado -->
-                    <div id="resena-bloqueado"
-                        style="display:none; flex-direction:column; align-items:center; gap:14px; padding:28px 0; text-align:center;">
-                        <div
-                            style="width:52px;height:52px;border-radius:50%;background:var(--crema);display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--cafe-medio);">
+                    <div id="resena-bloqueado" class="resena-bloqueado" hidden>
+                        <div class="resena-candado">
                             <i class="fa-solid fa-lock"></i>
                         </div>
-                        <p style="font-size:14px;color:var(--gris-texto);line-height:1.6;">
-                            Debes <strong style="color:var(--cafe-oscuro);">iniciar sesión</strong> para publicar una
-                            reseña.
+                        <p>
+                            Debes iniciar sesión con una cuenta de cliente para publicar una reseña.
                         </p>
-                        <a href="html/autenticacion/login.html" class="btn-publicar"
-                            style="text-align:center;text-decoration:none;display:block;">
+                        <a href="html/autenticacion/login.html" class="btn-publicar resena-login">
                             Iniciar sesión
                         </a>
                     </div>
-                    
-                    <!-- Campos del formulario (visibles solo con sesión activa) -->
-                    <div id="resena-campos">
+
+                    <form id="resena-campos" hidden>
                         <div class="form-group">
-                            <label for="autor">Nombre</label>
-                            <input type="text" id="autor" placeholder="Tu nombre completo" maxlength="60">
-                            <span class="error-msg" id="resena-error-autor" style="display:none"></span>
+                            <label for="productoResena">Producto</label>
+                            <select id="productoResena" required>
+                                <option value="">Selecciona un producto</option>
+                            </select>
+                            <span class="error-msg" id="resena-error-producto" hidden></span>
                         </div>
 
                         <div class="form-group">
                             <label for="comentario">Tu experiencia</label>
-                            <textarea id="comentario" placeholder="Comparte tu experiencia con TORIEL..."
-                                maxlength="400"></textarea>
-                            <span id="resena-contador"
-                                style="font-size:11px;color:var(--gris-texto);text-align:right;display:block;margin-top:4px;">0/400</span>
-                            <span class="error-msg" id="resena-error-comentario" style="display:none"></span>
+                            <textarea id="comentario" placeholder="Comparte tu experiencia con este producto..."
+                                maxlength="400" required></textarea>
+                            <span id="resena-contador" class="resena-contador">0/400</span>
+                            <span class="error-msg" id="resena-error-comentario" hidden></span>
                         </div>
 
                         <div class="form-group">
@@ -223,10 +189,11 @@
                                 <input type="radio" id="s1" name="puntos" value="1"><label for="s1"
                                     title="1 estrella">&#x2605;</label>
                             </div>
+                            <span class="error-msg" id="resena-error-calificacion" hidden></span>
                         </div>
 
-                        <button class="btn-publicar" type="button" id="btnPublicarResena">Publicar Reseña</button>
-                    </div>
+                        <button class="btn-publicar" type="submit" id="btnPublicarResena">Publicar reseña</button>
+                    </form>
 
                 </div>
             </div>
@@ -257,7 +224,7 @@
     <!-- ======= MODAL DETALLE DE PRODUCTO ======= -->
     <div class="modal-overlay centrado" id="modalDetalle">
         <div class="modal-panel modal-detalle-panel">
-            <button class="modal-close" onclick="cerrarModal('modalDetalle')" aria-label="Cerrar">&#x2715;</button>
+            <button class="modal-close" data-cerrar-modal="modalDetalle" aria-label="Cerrar">&#x2715;</button>
             <div class="detalle-layout">
 
                 <!-- Columna imagen -->
@@ -298,14 +265,14 @@
                     <div class="detalle-cantidad-wrap">
                         <p class="detalle-label">Cantidad</p>
                         <div class="detalle-cantidad">
-                            <button onclick="cambiarCantidadDetalle(-1)" aria-label="Reducir cantidad">&#x2212;</button>
+                            <button data-cambio-cantidad="-1" aria-label="Reducir cantidad">&#x2212;</button>
                             <span id="detalleCantidad">1</span>
-                            <button onclick="cambiarCantidadDetalle(1)" aria-label="Aumentar cantidad">&#x2B;</button>
+                            <button data-cambio-cantidad="1" aria-label="Aumentar cantidad">&#x2B;</button>
                         </div>
                     </div>
 
                     <!-- Nota de stock bajo -->
-                    <p class="detalle-stock-nota" id="detalleStockNota" style="display:none"></p>
+                    <p class="detalle-stock-nota" id="detalleStockNota" hidden></p>
 
                     <!-- Botones de acción -->
                     <div class="detalle-acciones">
@@ -334,21 +301,19 @@
                         </button>
 
                         <!-- Estado: usuario NO logueado -->
-                        <div id="detalleResenaBloqueado"
-                            style="display:none; flex-direction:column; align-items:center; gap:12px; padding:20px 0; text-align:center;">
-                            <div
-                                style="width:44px;height:44px;border-radius:50%;background:var(--crema);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--cafe-medio);">
+                        <div id="detalleResenaBloqueado" class="detalle-resena-bloqueado" hidden>
+                            <div class="detalle-resena-candado">
                                 <i class="fa-solid fa-lock"></i>
                             </div>
-                            <p style="font-size:13px;color:var(--gris-texto);line-height:1.6;margin:0;">
-                                Debes <strong style="color:var(--cafe-oscuro);">iniciar sesión</strong> para publicar una reseña.
+                            <p class="detalle-resena-aviso">
+                                Debes <strong>iniciar sesión</strong> para publicar una reseña.
                             </p>
-                            <a href="html/autenticacion/login.html" class="btn-publicar" style="text-align:center;text-decoration:none;display:inline-block;">
+                            <a href="html/autenticacion/login.html" class="btn-publicar detalle-resena-login">
                                 Iniciar sesión
                             </a>
                         </div>
 
-                        <form class="form-resena-modal" id="formResenaModal" style="display:none">
+                        <form class="form-resena-modal" id="formResenaModal" hidden>
                             <div class="form-group">
                                 <label>Tu calificación</label>
                                 <div class="star-selector" id="starSelectorModal">
@@ -363,10 +328,6 @@
                                     <input type="radio" name="calificacionModal" id="starModal1" value="1">
                                     <label for="starModal1">★</label>
                                 </div>
-                            </div>
-                            <div class="form-group">
-                                <label>Tu nombre</label>
-                                <input type="text" id="resenaNombreModal" placeholder="Nombre" required>
                             </div>
                             <div class="form-group">
                                 <label>Comentario</label>

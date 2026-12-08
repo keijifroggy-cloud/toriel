@@ -27,8 +27,8 @@
   font-size: 2.25rem;
   font-weight: 700;
   margin: 0 auto 1.5rem;
-  background: var(--bg-estado);
-  color: var(--color-estado);
+  background: var(--bg-estado, #fdf3e7);
+  color: var(--color-estado, #b36a00);
 }
 
 .confirmacion-titulo {
@@ -89,7 +89,7 @@
 
 .detalle-linea .valor.monto {
   font-size: 1rem;
-  color: var(--color-estado);
+  color: var(--color-estado, #b36a00);
 }
 
 .badge-estado {
@@ -98,8 +98,8 @@
   border-radius: 1.25rem;
   font-size: 0.75rem;
   font-weight: 600;
-  background: var(--bg-estado);
-  color: var(--color-estado);
+  background: var(--bg-estado, #fdf3e7);
+  color: var(--color-estado, #b36a00);
 }
 
 .btn-confirmacion {
@@ -149,6 +149,21 @@
   font-size: 0.75rem;
   color: #a09080;
   margin-top: 1.25rem;
+}
+
+.confirmacion-aprobado {
+  --bg-estado: #eaf6ef;
+  --color-estado: #27704a;
+}
+
+.confirmacion-pendiente {
+  --bg-estado: #fdf3e7;
+  --color-estado: #b36a00;
+}
+
+.confirmacion-rechazado {
+  --bg-estado: #fbeceb;
+  --color-estado: #9b2335;
 }
 
 @media(max-width:560px){

@@ -2,8 +2,7 @@
 /**
  * validarypagar.php — TORIEL
  *
- * Núcleo del cobro. Lo usan la pasarela propia (pasarela_procesar.php) y,
- * si algún día lo reactivas, confirmacion.php (Wompi).
+ * Núcleo del cobro. Lo usan la confirmación de ePayco y el simulador de pruebas.
  *
  * [REESCRITO] Cambios frente a la versión anterior, todos para que coincida
  * con BASE_DE_DATOS_TORIEL.sql:
@@ -108,9 +107,8 @@ function validarYPagar(PDO $pdo, string $idPedido, array $datos): array
         // 3. Líneas del pedido con precio e IVA de la tela (el precio sale de la BD, nunca del navegador)
         $st = $pdo->prepare(
             "SELECT d.ID_ALMACEN, d.NIT_PYME, d.ID_TELA, d.ID_COLOR_HEXA, d.CANTIDAD_SOLICITADA,
-                    t.PRECIO_UNITARIO_TELA, t.IND_IVA
+                    d.PRECIO_UNITARIO, d.PORCENTAJE_IVA
                FROM TAB_DETALLE_PEDIDO_TEMPORAL d
-               JOIN TAB_TELAS t ON t.ID_TELA = d.ID_TELA AND t.NIT_PYME = d.NIT_PYME
               WHERE d.ID_PEDIDO = :id
               ORDER BY d.ID_ALMACEN, d.ID_TELA, d.ID_COLOR_HEXA"
         );
@@ -125,19 +123,38 @@ function validarYPagar(PDO $pdo, string $idPedido, array $datos): array
         $porcIva = (float) $param['val_por_iva'];
         $total   = 0.0;
         foreach ($lineas as &$l) {
-            $l['calc'] = torielCalcularLinea((float) $l['precio_unitario_tela'], (float) $l['cantidad_solicitada'], (bool) $l['ind_iva'], $porcIva);
+            $porcentajeIva = (float) $l['porcentaje_iva'];
+            $l['calc'] = torielCalcularLinea(
+                (float) $l['precio_unitario'],
+                (float) $l['cantidad_solicitada'],
+                $porcentajeIva > 0,
+                $porcentajeIva
+            );
             $total    += $l['calc']['valor_total'];
         }
         unset($l);
         $total = round($total, 2);
 
         // El monto aprobado por la pasarela debe coincidir con lo que vale el pedido hoy.
-        $st = $pdo->prepare("SELECT MONTO_CENTAVOS FROM TAB_PAGOS WHERE ID_PAGO = :p AND ID_PEDIDO = :ped FOR UPDATE");
+        $st = $pdo->prepare(
+            "SELECT MONTO_CENTAVOS, ESTADO, ID_TRANSACCION, PROVEEDOR
+               FROM TAB_PAGOS
+              WHERE ID_PAGO = :p AND ID_PEDIDO = :ped
+              FOR UPDATE"
+        );
         $st->execute([':p' => $idPago, ':ped' => $idPedido]);
         $pago = torielFila($st->fetch(PDO::FETCH_ASSOC));
         if (!$pago) {
             $pdo->rollBack();
             return ['ok' => false, 'mensaje' => 'El pago no corresponde a este pedido.', 'id_factura' => null];
+        }
+        if ($pago['estado'] !== 'PENDING') {
+            $pdo->rollBack();
+            return ['ok' => false, 'mensaje' => 'El intento de pago ya no está pendiente.', 'id_factura' => null];
+        }
+        if ($pago['id_transaccion'] !== null && $pago['id_transaccion'] !== $idTransaccion) {
+            $pdo->rollBack();
+            return ['ok' => false, 'mensaje' => 'La transacción no corresponde al intento de pago.', 'id_factura' => null];
         }
         if ((int) $pago['monto_centavos'] !== (int) round($total * 100)) {
             $pdo->rollBack();
@@ -160,14 +177,18 @@ function validarYPagar(PDO $pdo, string $idPedido, array $datos): array
              VALUES (:f, :alm, :nit, :tela, :color, :cant, :precio, :pct, :sub, :iva, :tot)"
         );
         $stInv = $pdo->prepare(
-            "SELECT CANTIDAD_EN_STOCK FROM TAB_INVENTARIOS
+            "SELECT CANTIDAD_EN_STOCK, CANTIDAD_RESERVADA FROM TAB_INVENTARIOS
               WHERE ID_ALMACEN = :alm AND NIT_PYME = :nit AND ID_TELA = :tela AND ID_COLOR_HEXA = :color
               FOR UPDATE"
         );
         $stDescuento = $pdo->prepare(
             "UPDATE TAB_INVENTARIOS
-                SET CANTIDAD_EN_STOCK = CANTIDAD_EN_STOCK - :cant, FECHA_ULT_ACTUALIZACION = NOW()
-              WHERE ID_ALMACEN = :alm AND NIT_PYME = :nit AND ID_TELA = :tela AND ID_COLOR_HEXA = :color"
+                SET CANTIDAD_EN_STOCK = CANTIDAD_EN_STOCK - :cant,
+                    CANTIDAD_RESERVADA = CANTIDAD_RESERVADA - :cant_reservada,
+                    FECHA_ULT_ACTUALIZACION = NOW()
+              WHERE ID_ALMACEN = :alm AND NIT_PYME = :nit AND ID_TELA = :tela AND ID_COLOR_HEXA = :color
+                AND CANTIDAD_EN_STOCK >= :cant_disponible
+                AND CANTIDAD_RESERVADA >= :cant_reservada_check"
         );
         $stMov = $pdo->prepare(
             "INSERT INTO TAB_MOVIMIENTOS_STOCK
@@ -201,20 +222,28 @@ function validarYPagar(PDO $pdo, string $idPedido, array $datos): array
 
             // Stock: se bloquea la fila y se valida ANTES de facturar.
             $stInv->execute($k);
-            $anterior = $stInv->fetchColumn();
-            if ($anterior === false || (float) $anterior < $cantidad) {
+            $inventario = torielFila($stInv->fetch(PDO::FETCH_ASSOC));
+            if (!$inventario || (float) $inventario['cantidad_en_stock'] < $cantidad
+                || (float) $inventario['cantidad_reservada'] < $cantidad) {
                 $pdo->rollBack();
-                return ['ok' => false, 'mensaje' => 'Stock insuficiente para ' . $l['id_tela'] . ' (color ' . $l['id_color_hexa'] . '). Disponible: ' . ($anterior === false ? 0 : (float) $anterior) . '.', 'id_factura' => null];
+                return ['ok' => false, 'mensaje' => 'La reserva de stock para ' . $l['id_tela'] . ' (color ' . $l['id_color_hexa'] . ') ya no está disponible.', 'id_factura' => null];
             }
-            $anterior = (float) $anterior;
+            $anterior = (float) $inventario['cantidad_en_stock'];
 
             $c = $l['calc'];
             $stDetalle->execute($k + [
-                ':f' => $idFactura, ':cant' => $cantidad, ':precio' => (float) $l['precio_unitario_tela'],
+                ':f' => $idFactura, ':cant' => $cantidad, ':precio' => (float) $l['precio_unitario'],
                 ':pct' => $c['porcentaje_iva'], ':sub' => $c['subtotal'], ':iva' => $c['valor_iva'], ':tot' => $c['valor_total'],
             ]);
 
-            $stDescuento->execute($k + [':cant' => $cantidad]);
+            $stDescuento->execute($k + [
+                ':cant' => $cantidad, ':cant_disponible' => $cantidad,
+                ':cant_reservada' => $cantidad, ':cant_reservada_check' => $cantidad,
+            ]);
+            if ($stDescuento->rowCount() !== 1) {
+                $pdo->rollBack();
+                return ['ok' => false, 'mensaje' => 'No se pudo descontar la reserva de inventario.', 'id_factura' => null];
+            }
             $stMov->execute($k + [
                 ':id'  => 'MOV' . date('ymdHis') . random_int(10, 99) . str_pad((string) $n, 3, '0', STR_PAD_LEFT),
                 ':usu' => $pedido['id_usuario'],
@@ -242,8 +271,19 @@ function validarYPagar(PDO $pdo, string $idPedido, array $datos): array
               WHERE NIT_PYME = :nit AND NUM_RESOLUCION_DIAN = :res"
         )->execute([':nit' => $pedido['nit_pyme'], ':res' => $param['num_resolucion_dian']]);
 
-        $pdo->prepare("UPDATE TAB_PEDIDOS_TEMPORALES SET ESTADO_PEDIDO = 'CONFIRMADO', FECHA_EXPIRACION_RESERVA = NULL WHERE ID_PEDIDO = :id")
+        $pdo->prepare("UPDATE TAB_PEDIDOS_TEMPORALES
+                          SET ESTADO_PEDIDO = 'CONFIRMADO', FECHA_EXPIRACION_RESERVA = NULL,
+                              FECHA_ULT_CAMBIO_ESTADO = NOW()
+                        WHERE ID_PEDIDO = :id")
             ->execute([':id' => $idPedido]);
+        $pdo->prepare(
+            "INSERT INTO TAB_HISTORIAL_ESTADOS_PEDIDO
+                (ID_PEDIDO, NIT_PYME, ESTADO_ANTERIOR, ESTADO_NUEVO, ID_USUARIO, OBSERVACION)
+             VALUES (:ped, :nit, 'PENDIENTE_PAGO', 'CONFIRMADO', :usu, :obs)"
+        )->execute([
+            ':ped' => $idPedido, ':nit' => $pedido['nit_pyme'], ':usu' => $pedido['id_usuario'],
+            ':obs' => 'Pago aprobado por ' . $pago['proveedor'],
+        ]);
 
         $pdo->prepare(
             "UPDATE TAB_PAGOS

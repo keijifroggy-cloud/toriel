@@ -372,6 +372,10 @@
 }
 
 /* ── Checkbox estilo TORIEL (pre-check en formulario) ── */
+.captcha-trigger-wrap {
+    margin-bottom: 14px;
+}
+
 .captcha-trigger-row {
     display: flex;
     align-items: center;

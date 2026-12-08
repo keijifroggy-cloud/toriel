@@ -14,6 +14,8 @@
  */
 header('Content-Type: application/json');
 
+require_once __DIR__ . '/../env_loader.php';
+
 if (getenv('TORIEL_ENV') === 'production') {
     http_response_code(403);
     echo json_encode(['ok' => false, 'mensaje' => 'La pasarela de pruebas está deshabilitada en producción.']);

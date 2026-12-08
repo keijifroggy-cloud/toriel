@@ -88,7 +88,7 @@
     const badge = document.getElementById("carritoBadge");
     if (badge) {
       badge.textContent = total;
-      badge.style.display = total > 0 ? "inline-block" : "none";
+      badge.hidden = total === 0;
     }
 
     const contador = document.getElementById("carritoContador");
@@ -105,23 +105,16 @@
     if (!t) {
       t = document.createElement("div");
       t.id = "torielToast";
-      t.style.cssText =
-        'position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);' +
-        'padding:13px 26px;border-radius:40px;font-family:"Jost",sans-serif;font-size:14px;' +
-        "font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,.2);z-index:9999;opacity:0;" +
-        "transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;color:#fff;";
+      t.className = "toriel-toast";
       document.body.appendChild(t);
     }
     t.textContent = msg;
-    t.style.background = tipo === "error" ? "#9b2335" : "#27704a";
-    requestAnimationFrame(() => {
-      t.style.opacity = "1";
-      t.style.transform = "translateX(-50%) translateY(0)";
-    });
+    t.classList.remove("toriel-toast-success", "toriel-toast-error");
+    t.classList.add(tipo === "error" ? "toriel-toast-error" : "toriel-toast-success");
+    requestAnimationFrame(() => t.classList.add("visible"));
     clearTimeout(t._timer);
     t._timer = setTimeout(() => {
-      t.style.opacity = "0";
-      t.style.transform = "translateX(-50%) translateY(20px)";
+      t.classList.remove("visible");
     }, 2200);
   }
 

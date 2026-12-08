@@ -29,7 +29,7 @@
   </defs>
   <rect width="1800" height="1200" fill="#f7f9fc"/>
   <text x="900" y="42" class="title" text-anchor="middle">TORIEL — DIAGRAMA DE CASOS DE USO</text>
-  <text x="900" y="68" class="subtitle" text-anchor="middle">Alcance: funciones operativas en producción; funciones pendientes identificadas aparte</text>
+  <text x="900" y="68" class="subtitle" text-anchor="middle">Estado: funciones implementadas, checkout en pruebas y dependencias de producción identificadas</text>
 
   <rect x="280" y="95" width="1220" height="1035" rx="8" class="boundary"/>
   <text x="900" y="124" class="subtitle" text-anchor="middle" font-weight="700">Sistema TORIEL</text>
@@ -83,11 +83,11 @@
     <path d="M1600 800 L1600 845 M1572 817 L1628 817 M1600 845 L1575 880 M1600 845 L1625 880" class="actor"/>
     <text x="1600" y="904" class="actor-label">Administrador</text>
   </g>
-  <g aria-label="Pasarela no operativa">
+  <g aria-label="ePayco en modo pruebas">
     <circle cx="1600" cy="545" r="15" class="actor"/>
     <path d="M1600 560 L1600 605 M1572 577 L1628 577 M1600 605 L1575 640 M1600 605 L1625 640" class="actor"/>
-    <text x="1600" y="664" class="actor-label" fill="#8a4b08">Pasarela de pago</text>
-    <text x="1600" y="684" class="subtitle" text-anchor="middle">no operativa</text>
+    <text x="1600" y="664" class="actor-label" fill="#8a4b08">ePayco</text>
+    <text x="1600" y="684" class="subtitle" text-anchor="middle">modo pruebas</text>
   </g>
 
   <g>
@@ -111,25 +111,25 @@
     <ellipse cx="1150" cy="474" rx="120" ry="31" class="uc guest-uc"/>
     <text x="1150" y="474" class="uc-label">Registrar datos de envío</text>
     <ellipse cx="800" cy="590" rx="125" ry="36" class="uc blocked-uc"/>
-    <text x="800" y="590" class="uc-label" fill="#70420a">Pagar pedido — no operativo</text>
-    <ellipse cx="500" cy="555" rx="120" ry="31" class="uc blocked-uc"/>
-    <text x="500" y="550" class="uc-label" font-size="13">Consultar pedidos</text>
-    <text x="500" y="566" class="uc-label" font-size="12">y editar perfil: sin conexión</text>
+    <text x="800" y="590" class="uc-label" fill="#70420a">Pagar pedido con ePayco (pruebas)</text>
+    <ellipse cx="500" cy="555" rx="120" ry="31" class="uc guest-uc"/>
+    <text x="500" y="550" class="uc-label" font-size="13">Consultar historial</text>
+    <text x="500" y="566" class="uc-label" font-size="12">y estado de pedidos</text>
     <ellipse cx="500" cy="680" rx="115" ry="31" class="uc guest-uc"/>
     <text x="500" y="680" class="uc-label">Gestionar lista de deseos</text>
     <ellipse cx="800" cy="680" rx="115" ry="31" class="uc blocked-uc"/>
     <text x="800" y="675" class="uc-label" font-size="13">Publicar reseña</text>
     <text x="800" y="691" class="uc-label" font-size="12">no se persiste</text>
 
-    <ellipse cx="500" cy="820" rx="115" ry="31" class="uc blocked-uc"/>
+    <ellipse cx="500" cy="820" rx="115" ry="31" class="uc guest-uc"/>
     <text x="500" y="815" class="uc-label" font-size="13">Gestionar catálogo</text>
-    <text x="500" y="831" class="uc-label" font-size="12">API no encontrada</text>
-    <ellipse cx="790" cy="820" rx="115" ry="31" class="uc blocked-uc"/>
+    <text x="500" y="831" class="uc-label" font-size="12">PYME</text>
+    <ellipse cx="790" cy="820" rx="115" ry="31" class="uc guest-uc"/>
     <text x="790" y="815" class="uc-label" font-size="13">Gestionar stock</text>
-    <text x="790" y="831" class="uc-label" font-size="12">API no encontrada</text>
-    <ellipse cx="1100" cy="820" rx="110" ry="31" class="uc blocked-uc"/>
+    <text x="790" y="831" class="uc-label" font-size="12">y proveedores</text>
+    <ellipse cx="1100" cy="820" rx="110" ry="31" class="uc guest-uc"/>
     <text x="1100" y="815" class="uc-label" font-size="13">Gestionar almacenes</text>
-    <text x="1100" y="831" class="uc-label" font-size="12">API no encontrada</text>
+    <text x="1100" y="831" class="uc-label" font-size="12">PYME</text>
 
     <ellipse cx="500" cy="1000" rx="120" ry="31" class="uc admin-uc"/>
     <text x="500" y="1000" class="uc-label">Consultar solicitudes PYME</text>
@@ -143,13 +143,14 @@
     <text x="1360" y="1000" class="uc-label">Consultar panel administrativo</text>
   </g>
 
-  <rect x="1000" y="535" width="440" height="105" rx="6" class="note"/>
+  <rect x="1000" y="520" width="440" height="135" rx="6" class="note"/>
   <text x="1020" y="560" class="note-text">
-    <tspan x="1020" dy="0" font-weight="700">PENDIENTE EN PRODUCCIÓN</tspan>
-    <tspan x="1020" dy="21">TorielPay es un simulador que devuelve HTTP 403.</tspan>
-    <tspan x="1020" dy="19">El pedido queda PENDIENTE_PAGO, sin factura.</tspan>
-    <tspan x="1020" dy="19">PYME y acciones admin usan rutas API que no coinciden.</tspan>
-    <tspan x="1020" dy="19">Perfil/pedidos no carga datos; reseñas no persisten.</tspan>
+    <tspan x="1020" dy="0" font-weight="700">DEPENDENCIAS PARA PRODUCCIÓN</tspan>
+    <tspan x="1020" dy="21">Checkout ePayco implementado para modo de pruebas.</tspan>
+    <tspan x="1020" dy="19">Cobro real bloqueado hasta activar Split Payments</tspan>
+    <tspan x="1020" dy="19">y registrar receptores de las PYMES con ePayco.</tspan>
+    <tspan x="1020" dy="19">Comisión acordada: 15%; envío fuera del checkout.</tspan>
+    <tspan x="1020" dy="19">Falta verificar dispersión con la cuenta habilitada.</tspan>
   </text>
 
   <g transform="translate(330 1155)">

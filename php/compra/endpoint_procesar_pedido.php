@@ -59,17 +59,25 @@ try {
         $lineas[$key] = ($lineas[$key] ?? ['alm' => $alm, 'tela' => $tela, 'color' => $color, 'cant' => 0.0]);
         $lineas[$key]['cant'] += (float) $cant;
     }
+    ksort($lineas, SORT_STRING);
 
     $pdo->beginTransaction();
 
     // ── Precio, IVA y NIT desde la BD. Todas las líneas deben ser de UNA sola PYME. ──
     $st = $pdo->prepare(
         "SELECT t.NIT_PYME, t.PRECIO_UNITARIO_TELA, t.IND_IVA, t.IND_ACTIVA,
-                i.CANTIDAD_EN_STOCK, e.IND_ESTADO_EMPRESA
+                i.CANTIDAD_EN_STOCK, i.CANTIDAD_RESERVADA, e.IND_ESTADO_EMPRESA
            FROM TAB_INVENTARIOS i
            JOIN TAB_TELAS t    ON t.ID_TELA = i.ID_TELA AND t.NIT_PYME = i.NIT_PYME
            JOIN TAB_EMPRESAS e ON e.NIT_PYME = t.NIT_PYME
-          WHERE i.ID_ALMACEN = :alm AND i.ID_TELA = :tela AND i.ID_COLOR_HEXA = :color"
+          WHERE i.ID_ALMACEN = :alm AND i.ID_TELA = :tela AND i.ID_COLOR_HEXA = :color
+          FOR UPDATE OF i"
+    );
+    $stReservar = $pdo->prepare(
+        "UPDATE TAB_INVENTARIOS
+            SET CANTIDAD_RESERVADA = CANTIDAD_RESERVADA + :cant,
+                FECHA_ULT_ACTUALIZACION = NOW()
+          WHERE ID_ALMACEN = :alm AND NIT_PYME = :nit AND ID_TELA = :tela AND ID_COLOR_HEXA = :color"
     );
     $nit = null;
     $detalle = [];
@@ -80,14 +88,23 @@ try {
         if (!$r || !$r['ind_activa'] || $r['ind_estado_empresa'] !== 'APROBADA') {
             throw new RuntimeException("El producto {$l['tela']} ya no está disponible.");
         }
-        if ((float) $r['cantidad_en_stock'] < $l['cant']) {
-            throw new RuntimeException("Stock insuficiente para {$l['tela']} (disponible: " . (float) $r['cantidad_en_stock'] . ').');
+        $disponible = (float) $r['cantidad_en_stock'] - (float) $r['cantidad_reservada'];
+        if ($disponible < $l['cant']) {
+            throw new RuntimeException("Stock insuficiente para {$l['tela']} (disponible: " . max(0, $disponible) . ').');
         }
         if ($nit !== null && $nit !== $r['nit_pyme']) {
             throw new RuntimeException('El carrito mezcla productos de varias tiendas. Paga una tienda a la vez.');
         }
         $nit = $r['nit_pyme'];
-        $detalle[] = $l + ['precio' => (float) $r['precio_unitario_tela'], 'iva' => (bool) $r['ind_iva']];
+        $stReservar->execute([
+            ':cant' => $l['cant'], ':alm' => $l['alm'], ':nit' => $nit,
+            ':tela' => $l['tela'], ':color' => $l['color'],
+        ]);
+        $detalle[] = $l + [
+            'precio' => (float) $r['precio_unitario_tela'],
+            'porcentaje_iva' => 0.0,
+            'iva' => (bool) $r['ind_iva'],
+        ];
     }
 
     $st = $pdo->prepare("SELECT VAL_POR_IVA FROM TAB_PARAMETROS_FACTURACION WHERE NIT_PYME = :n AND IND_VIGENTE");
@@ -98,9 +115,11 @@ try {
     }
 
     $total = 0.0;
-    foreach ($detalle as $d) {
+    foreach ($detalle as &$d) {
+        $d['porcentaje_iva'] = $d['iva'] ? (float) $porcIva : 0.0;
         $total += torielCalcularLinea($d['precio'], $d['cant'], $d['iva'], (float) $porcIva)['valor_total'];
     }
+    unset($d);
     $total = round($total, 2);
 
     // ── Encabezado ──
@@ -109,14 +128,24 @@ try {
         "INSERT INTO TAB_PEDIDOS_TEMPORALES (ID_PEDIDO, ID_USUARIO, NIT_PYME, TOTAL_A_PAGAR, ESTADO_PEDIDO, FECHA_EXPIRACION_RESERVA)
          VALUES (:id, :usu, :nit, :total, 'PENDIENTE_PAGO', NOW() + INTERVAL '30 minutes')"
     )->execute([':id' => $idPedido, ':usu' => $idUsuario, ':nit' => $nit, ':total' => $total]);
+    $pdo->prepare(
+        "INSERT INTO TAB_HISTORIAL_ESTADOS_PEDIDO
+            (ID_PEDIDO, NIT_PYME, ESTADO_ANTERIOR, ESTADO_NUEVO, ID_USUARIO, OBSERVACION)
+         VALUES (:id, :nit, NULL, 'PENDIENTE_PAGO', :usuario, 'Pedido creado y reserva de stock iniciada.')"
+    )->execute([':id' => $idPedido, ':nit' => $nit, ':usuario' => $idUsuario]);
 
     // ── Detalle ──
     $stDet = $pdo->prepare(
-        "INSERT INTO TAB_DETALLE_PEDIDO_TEMPORAL (ID_PEDIDO, ID_ALMACEN, NIT_PYME, ID_TELA, ID_COLOR_HEXA, CANTIDAD_SOLICITADA)
-         VALUES (:id, :alm, :nit, :tela, :color, :cant)"
+        "INSERT INTO TAB_DETALLE_PEDIDO_TEMPORAL
+            (ID_PEDIDO, ID_ALMACEN, NIT_PYME, ID_TELA, ID_COLOR_HEXA, CANTIDAD_SOLICITADA, PRECIO_UNITARIO, PORCENTAJE_IVA)
+         VALUES (:id, :alm, :nit, :tela, :color, :cant, :precio, :iva)"
     );
     foreach ($detalle as $d) {
-        $stDet->execute([':id' => $idPedido, ':alm' => $d['alm'], ':nit' => $nit, ':tela' => $d['tela'], ':color' => $d['color'], ':cant' => $d['cant']]);
+        $stDet->execute([
+            ':id' => $idPedido, ':alm' => $d['alm'], ':nit' => $nit,
+            ':tela' => $d['tela'], ':color' => $d['color'], ':cant' => $d['cant'],
+            ':precio' => $d['precio'], ':iva' => $d['porcentaje_iva'],
+        ]);
     }
 
     // ── Dirección de envío (1:1 con el pedido) ──

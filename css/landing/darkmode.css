@@ -823,6 +823,25 @@ html.dark .perfil-avatar {
     color: #b0b0b8;
 }
 
+html.dark .perfil-avatar.avatar-google {
+    background: #ea4335;
+}
+
+html.dark .perfil-avatar.avatar-apple {
+    background: #1d1d1f;
+}
+
+html.dark .perfil-avatar.avatar-email {
+    background: #3d3028;
+}
+
+.darkmode-floating-toggle {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 9000;
+}
+
 html.dark .perfil-badge {
     background: rgba(176, 176, 184, 0.18);
     color: #b0b0b8;

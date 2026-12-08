@@ -47,6 +47,7 @@ function pintarPerfil() {
   set('miembroDesde', _formatearMiembroDesde(sesion.miembroDesde));
 
   setVal('perfilNombreInput', nombre);
+  setVal('perfilApellidosInput', '');
   setVal('perfilEmailInput', sesion.email);
   setVal('perfilTelefono', sesion.telefono);
   setVal('perfilDireccion', sesion.direccion);
@@ -56,6 +57,25 @@ function pintarPerfil() {
   const btnEntrarTexto = document.getElementById('btnEntrarTexto');
   if (textoEntrar) textoEntrar.textContent = nombre.split(' ')[0];
   if (btnEntrarTexto) btnEntrarTexto.setAttribute('href', 'perfilusuario.html');
+}
+
+function cargarPerfilCliente() {
+  authFetch('perfiles/cliente/perfil.php')
+    .then(async (respuesta) => {
+      const datos = await respuesta.json();
+      if (!respuesta.ok || !datos.ok) {
+        throw new Error(datos.mensaje || 'No se pudo cargar el perfil.');
+      }
+      return datos.perfil;
+    })
+    .then((perfil) => {
+      document.getElementById('perfilNombreInput').value = perfil.nombres;
+      document.getElementById('perfilApellidosInput').value = perfil.apellidos;
+      document.getElementById('perfilEmailInput').value = perfil.correo_usuario;
+      document.getElementById('perfilTelefono').value = perfil.num_telef_cel;
+      document.getElementById('perfilDireccion').value = perfil.direccion;
+    })
+    .catch((error) => mostrarToastPerfil(error.message));
 }
 
 // ── Navegación entre secciones del sidebar ─────────────────────
@@ -109,9 +129,48 @@ function cerrarModalEliminar() {
   if (errEl) errEl.textContent = '';
 }
 
-// ── Acciones que todavía necesitan un endpoint en el backend ────
 function guardarCambiosPerfil() {
-  mostrarToastPerfil('Falta conectar ../php/actualizar_perfil.php');
+  const nombres = document.getElementById('perfilNombreInput').value.trim();
+  const apellidos = document.getElementById('perfilApellidosInput').value.trim();
+  const telefono = document.getElementById('perfilTelefono').value.trim();
+  const direccion = document.getElementById('perfilDireccion').value.trim();
+  const error = document.getElementById('errNombre');
+  if (error) error.textContent = '';
+  if (nombres.length < 2 || apellidos.length < 2) {
+    if (error) error.textContent = 'Ingresa nombres y apellidos de al menos 2 caracteres.';
+    return;
+  }
+  if (direccion.length < 5) {
+    mostrarToastPerfil('La dirección debe tener al menos 5 caracteres.');
+    return;
+  }
+
+  authFetch('perfiles/cliente/perfil.php', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ nombres, apellidos, telefono, direccion }),
+  })
+    .then(async (respuesta) => {
+      const datos = await respuesta.json();
+      if (!respuesta.ok || !datos.ok) {
+        throw new Error(datos.mensaje || 'No se pudo actualizar el perfil.');
+      }
+      return datos.perfil;
+    })
+    .then((perfil) => {
+      const usuario = obtenerSesion();
+      if (usuario) {
+        usuario.nombre = `${perfil.nombres} ${perfil.apellidos}`;
+        usuario.telefono = perfil.telefono;
+        usuario.direccion = perfil.direccion;
+        localStorage.setItem('toriel_sesion', JSON.stringify(usuario));
+      }
+      pintarPerfil();
+      document.getElementById('perfilNombreInput').value = perfil.nombres;
+      document.getElementById('perfilApellidosInput').value = perfil.apellidos;
+      mostrarToastPerfil('Perfil actualizado correctamente.');
+    })
+    .catch((err) => mostrarToastPerfil(err.message));
 }
 function guardarConfiguracion() {
   mostrarToastPerfil('Falta conectar el endpoint de preferencias');
@@ -196,7 +255,104 @@ function eliminarCuenta() {
     });
 }
 
-document.addEventListener('DOMContentLoaded', pintarPerfil);
+document.addEventListener('DOMContentLoaded', () => {
+  pintarPerfil();
+  cargarPerfilCliente();
+  cargarPedidosCliente();
+  conectarEventosPerfil();
+});
+
+function conectarEventosPerfil() {
+  document.querySelectorAll('.perfil-nav [data-seccion]').forEach((link) => {
+    link.addEventListener('click', (evento) => {
+      evento.preventDefault();
+      mostrarSeccion(link.dataset.seccion);
+    });
+  });
+  document.getElementById('btnCerrarSesion').addEventListener('click', cerrarSesionUsuario);
+  document.getElementById('btnGuardarPerfil').addEventListener('click', guardarCambiosPerfil);
+  document.getElementById('btnCambiarPassword').addEventListener('click', cambiarPasswordCliente);
+  document.getElementById('btnGuardarConfiguracion').addEventListener('click', guardarConfiguracion);
+  document.getElementById('btnAbrirEliminarCuenta').addEventListener('click', confirmarEliminarCuenta);
+  document.getElementById('btnEliminarCuenta').addEventListener('click', eliminarCuenta);
+  document.querySelectorAll('[data-toggle-password]').forEach((button) => {
+    button.addEventListener('click', () => togglePassVer(button.dataset.togglePassword, button));
+  });
+  document.querySelectorAll('[data-close-detail]').forEach((button) => {
+    button.addEventListener('click', cerrarModalDetalle);
+  });
+  document.querySelectorAll('[data-close-delete]').forEach((button) => {
+    button.addEventListener('click', cerrarModalEliminar);
+  });
+}
+
+function cargarPedidosCliente() {
+  const contenedor = document.getElementById('listaPedidos');
+  if (!contenedor) return;
+  contenedor.textContent = 'Cargando tus pedidos…';
+
+  if (typeof authFetch !== 'function') {
+    contenedor.textContent = 'No se pudo cargar la autenticación. Recarga la página.';
+    return;
+  }
+
+  authFetch('pedidos/obtener_historial_cliente.php')
+    .then(async (respuesta) => {
+      const datos = await respuesta.json();
+      if (!respuesta.ok || !datos.ok) {
+        throw new Error(datos.mensaje || 'No se pudo consultar el historial.');
+      }
+      return datos.pedidos;
+    })
+    .then((pedidos) => {
+      contenedor.replaceChildren();
+      if (!pedidos.length) {
+        const vacio = document.createElement('p');
+        vacio.textContent = 'Aún no has realizado ningún pedido.';
+        contenedor.appendChild(vacio);
+        return;
+      }
+
+      pedidos.forEach((pedido) => {
+        const tarjeta = document.createElement('article');
+        tarjeta.className = 'pedido-cliente';
+
+        const titulo = document.createElement('h3');
+        titulo.textContent = `Pedido ${pedido.id_pedido} · ${pedido.nom_pyme}`;
+        tarjeta.appendChild(titulo);
+
+        const estado = document.createElement('p');
+        estado.textContent = `Estado: ${pedido.estado_pedido.replace(/_/g, ' ')} · Pago: ${pedido.estado_pago.replace(/_/g, ' ')}`;
+        tarjeta.appendChild(estado);
+
+        const fecha = document.createElement('p');
+        fecha.textContent = `Fecha: ${pedido.fecha_creacion}`;
+        tarjeta.appendChild(fecha);
+
+        const items = document.createElement('ul');
+        pedido.items.forEach((item) => {
+          const linea = document.createElement('li');
+          linea.textContent = `${item.nom_tela} (${item.id_color_hexa}) · ${item.cantidad} × $${Number(item.precio_unitario).toLocaleString('es-CO')}`;
+          items.appendChild(linea);
+        });
+        tarjeta.appendChild(items);
+
+        const total = document.createElement('strong');
+        total.textContent = `Total: $${Number(pedido.total_a_pagar).toLocaleString('es-CO')} COP`;
+        tarjeta.appendChild(total);
+
+        if (pedido.id_factura_codigo) {
+          const factura = document.createElement('p');
+          factura.textContent = `Factura: ${pedido.id_factura_codigo}`;
+          tarjeta.appendChild(factura);
+        }
+        contenedor.appendChild(tarjeta);
+      });
+    })
+    .catch((error) => {
+      contenedor.textContent = error.message;
+    });
+}
 
 // ── Exports globales (para los onclick del HTML) ────────────────
 window.mostrarSeccion = mostrarSeccion;

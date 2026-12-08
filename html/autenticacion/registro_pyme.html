@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>TORIEL – Registro de Empresa (PYME)</title>
     <link rel="stylesheet" href="../../css/autenticacion/registro.css" />
-    <link rel="stylesheet" href="../../css/autenticacion/registro_pyme.css" />
     <link rel="stylesheet" href="../../css/autenticacion/captcha.css" />
+    <link rel="stylesheet" href="../../css/autenticacion/auth-pages.css" />
     <link rel="stylesheet" href="../../css/landing/darkmode.css" />
     <link
       rel="stylesheet"
@@ -75,7 +75,7 @@
           <p class="deco-title">TORIEL</p>
           <div class="deco-ornament"></div>
           <p class="deco-sub">Textiles Originales y Elegantes</p>
-          <p class="deco-cita" style="margin-top: 28px">
+          <p class="deco-cita auth-deco-quote">
             "Cada tela cuenta una historia.<br />La tuya empieza aquí."
           </p>
         </div>
@@ -90,7 +90,7 @@
             <p class="form-subtitulo">
               Solicita tu cuenta PYME para vender en TORIEL.
             </p>
-            <p class="form-subtitulo" style="font-size:0.9em">
+            <p class="form-subtitulo auth-register-note">
               Un administrador revisará tu solicitud. Si es aceptada, te pediremos
               el RUT y el certificado de Cámara de Comercio para verificar tu empresa.
             </p>
@@ -122,8 +122,8 @@
               <span class="error-msg" id="pymeNitError"></span>
             </div>
 
-            <div class="form-row" style="display: flex; gap: 12px">
-              <div class="form-group" style="flex: 1">
+            <div class="form-row auth-form-row">
+              <div class="form-group">
                 <label for="pymeContactoNombres">Nombres del contacto</label>
                 <input
                   type="text"
@@ -133,7 +133,7 @@
                   maxlength="80"
                 />
               </div>
-              <div class="form-group" style="flex: 1">
+              <div class="form-group">
                 <label for="pymeContactoApellidos"
                   >Apellidos del contacto</label
                 >
@@ -255,7 +255,8 @@
                 <button
                   type="button"
                   class="pass-toggle"
-                  onclick="togglePass('pymePass1', this)"
+                  data-action="password-toggle"
+                  data-target="pymePass1"
                   aria-label="Mostrar contraseña"
                 >
                   <i class="fa-regular fa-eye"></i>
@@ -277,7 +278,8 @@
                 <button
                   type="button"
                   class="pass-toggle"
-                  onclick="togglePass('pymePass2', this)"
+                  data-action="password-toggle"
+                  data-target="pymePass2"
                   aria-label="Mostrar contraseña"
                 >
                   <i class="fa-regular fa-eye"></i>
@@ -293,7 +295,7 @@
                 vendedores</label
               >
             </div>
-            <button class="btn-primary" id="btnRegistroPymeSubmit" onclick="registrarPymeConValidacion()">
+            <button class="btn-primary" id="btnRegistroPymeSubmit" data-action="pyme-register">
               ENVIAR SOLICITUD
             </button>
 
@@ -324,5 +326,6 @@
 <script src="../../js/landing/darkmode.js"></script>
 <script src="../../js/autenticacion/registro_pyme.js"></script>
 <script src="../../js/autenticacion/ciudades_cascada.js"></script>
+<script src="../../js/autenticacion/auth-page-actions.js"></script>
   </body>
 </html>

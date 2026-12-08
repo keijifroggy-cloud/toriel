@@ -680,6 +680,10 @@ body::-webkit-scrollbar {
     margin-bottom: 1.25rem;
 }
 
+.delete-pass-group {
+    margin-top: 1rem;
+}
+
 .config-bloque h3 {
     font-family: var(--font-display);
     font-size: 1.0625rem;

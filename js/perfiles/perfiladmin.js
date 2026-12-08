@@ -223,10 +223,10 @@ async function cargarTablaSolicitudesPyme() {
                     </a>
                 </td>
                 <td>
-                    <button class="btn-accion btn-editar" title="Aceptar" onclick="aceptarSolicitudPyme('${s.nit}')">
+                    <button class="btn-accion btn-editar" title="Aceptar" data-action="aceptar-solicitud-pyme" data-nit="${s.nit}">
                         <i class="fas fa-check"></i>
                     </button>
-                    <button class="btn-accion btn-eliminar" title="Rechazar" onclick="abrirModalRechazarPyme('${s.nit}')">
+                    <button class="btn-accion btn-eliminar" title="Rechazar" data-action="rechazar-solicitud-pyme" data-nit="${s.nit}">
                         <i class="fas fa-ban"></i>
                     </button>
                 </td>
@@ -243,7 +243,7 @@ function _actualizarBadgeSolicitudesPyme(cantidad) {
     const badge = document.getElementById('badgeSolicitudesPyme');
     if (!badge) return;
     badge.textContent = cantidad;
-    badge.style.display = cantidad > 0 ? 'inline-block' : 'none';
+    badge.classList.toggle('hidden', cantidad <= 0);
 }
 
 async function aceptarSolicitudPyme(nit) {
@@ -327,17 +327,17 @@ async function cargarAuditoria() {
     
     container.innerHTML = `
         <div class="admin-table-wrapper">
-            <div style="padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #ede8e2;">
-                <label style="font-size:13px;font-weight:500;">Filtrar:</label>
-                <select id="filtroAuditoria" class="select-estado" onchange="cargarAuditoria()">
+            <div class="auditoria-filtros">
+                <label>Filtrar:</label>
+                <select id="filtroAuditoria" class="select-estado">
                     <option value="todos">Todos</option>
                     <option value="INSERT" ${filtroOperacion === 'INSERT' ? 'selected' : ''}>Inserciones</option>
                     <option value="UPDATE" ${filtroOperacion === 'UPDATE' ? 'selected' : ''}>Actualizaciones</option>
                     <option value="DELETE" ${filtroOperacion === 'DELETE' ? 'selected' : ''}>Eliminaciones</option>
                 </select>
-                <input type="date" id="filtroFechaAuditoria" class="select-estado" style="width:auto;" 
-                    value="${filtroFecha}" onchange="cargarAuditoria()">
-                <button class="btn-accion btn-editar" onclick="cargarAuditoria()"><i class="fas fa-sync"></i></button>
+                <input type="date" id="filtroFechaAuditoria" class="select-estado filtro-fecha"
+                    value="${filtroFecha}">
+                <button class="btn-accion btn-editar" data-action="filtrar-auditoria"><i class="fas fa-sync"></i></button>
             </div>
             <table class="admin-table">
                 <thead>
@@ -389,7 +389,7 @@ async function cargarAuditoria() {
             <tr>
                 <td>${a.fecha ? new Date(a.fecha).toLocaleString('es-CO') : '—'}</td>
                 <td>${a.usuario || '—'}</td>
-                <td><span class="rol-badge" style="background:#ede8e2;color:#3d3028;">${a.tabla || '—'}</span></td>
+                <td><span class="rol-badge rol-tabla">${a.tabla || '—'}</span></td>
                 <td>
                     <span class="estado-badge ${a.operacion === 'INSERT' ? 'estado-entregado' : a.operacion === 'UPDATE' ? 'estado-en-proceso' : 'estado-cancelado'}">
                         ${a.operacion || '—'}
@@ -398,7 +398,7 @@ async function cargarAuditoria() {
                 <td>${a.registro || '—'}</td>
                 <td>
                     ${a.antes || a.despues ? `
-                        <button class="btn-accion btn-editar" onclick="verDetalleAuditoria(${a.id})" title="Ver detalle">
+                        <button class="btn-accion btn-editar" data-action="ver-detalle-auditoria" data-id="${a.id}" title="Ver detalle">
                             <i class="fas fa-eye"></i>
                         </button>
                     ` : '—'}
@@ -462,9 +462,9 @@ async function cargarTablaUsuarios() {
                 <td>
                     ${u.rol !== 'ADMIN' ? `
                     <button class="btn-accion ${estaBloqueado ? 'btn-editar' : 'btn-eliminar'}"
-                        onclick="toggleBloqueoUsuario('${u.id}')">
+                        data-action="toggle-bloqueo-usuario" data-user-id="${u.id}">
                         <i class="fas ${estaBloqueado ? 'fa-unlock' : 'fa-ban'}"></i>
-                    </button>` : '<span style="color:#aaa">—</span>'}
+                    </button>` : '<span class="texto-muted">—</span>'}
                 </td>
             </tr>
         `}).join('');
@@ -498,9 +498,9 @@ function cargarTablaUsuariosLocal() {
             <td>
                 ${u.rol !== 'admin' ? `
                 <button class="btn-accion ${u.bloqueado ? 'btn-editar' : 'btn-eliminar'}"
-                    onclick="toggleBloqueoUsuario('${u.id}')">
+                    data-action="toggle-bloqueo-usuario" data-user-id="${u.id}">
                     <i class="fas ${u.bloqueado ? 'fa-unlock' : 'fa-ban'}"></i>
-                </button>` : '<span style="color:#aaa">—</span>'}
+                </button>` : '<span class="texto-muted">—</span>'}
             </td>
         </tr>
     `).join('');
@@ -584,6 +584,33 @@ document.addEventListener('DOMContentLoaded', function () {
     
     cargarInfoAdmin();
     cargarDashboard();
+
+    document.querySelectorAll('.admin-nav-item[data-seccion]').forEach(btn => {
+        btn.addEventListener('click', () => cambiarSeccion(btn.dataset.seccion));
+    });
+
+    document.addEventListener('click', (event) => {
+        const control = event.target.closest('[data-action]');
+        if (!control) return;
+
+        switch (control.dataset.action) {
+            case 'logout-admin': logoutAdmin(); break;
+            case 'cerrar-modal-detalle': cerrarModalDetalle(); break;
+            case 'cerrar-modal-rechazar-pyme': cerrarModalRechazarPyme(); break;
+            case 'cerrar-modal-confirmar': cerrarModalConfirmar(); break;
+            case 'aceptar-solicitud-pyme': aceptarSolicitudPyme(control.dataset.nit); break;
+            case 'rechazar-solicitud-pyme': abrirModalRechazarPyme(control.dataset.nit); break;
+            case 'filtrar-auditoria': cargarAuditoria(); break;
+            case 'ver-detalle-auditoria': verDetalleAuditoria(Number(control.dataset.id)); break;
+            case 'toggle-bloqueo-usuario': toggleBloqueoUsuario(control.dataset.userId); break;
+        }
+    });
+
+    document.addEventListener('change', (event) => {
+        if (event.target.id === 'filtroAuditoria' || event.target.id === 'filtroFechaAuditoria') {
+            cargarAuditoria();
+        }
+    });
     
     // ✅ Ruta CORREGIDA: php/perfiles/
     fetch('../../php/perfiles/admin/admin_listar_solicitudes_pyme.php', { headers: _headersAdmin() })
@@ -593,7 +620,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 const badge = document.getElementById('badgeSolicitudesPyme');
                 if (badge) {
                     badge.textContent = (d.solicitudes || []).length;
-                    badge.style.display = (d.solicitudes || []).length > 0 ? 'inline-block' : 'none';
+                    badge.classList.toggle('hidden', (d.solicitudes || []).length <= 0);
                 }
             }
         })

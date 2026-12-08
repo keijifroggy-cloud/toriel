@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
-<body style="--bg-estado: {{bg}}; --color-estado: {{color}};">
+<body class="confirmacion-body" data-bg-estado="{{bg}}" data-color-estado="{{color}}">
 
   <header class="main-header">
     <div class="header-row header-top">
@@ -58,14 +58,7 @@
     </div>
   </footer>
 
-  <script>
-    function limpiarCarrito() {
-      localStorage.removeItem('toriel_carrito');
-      localStorage.removeItem('toriel_referencia');
-      localStorage.removeItem('toriel_wompi_ref');
-    }
-    {{script_extra}}
-  </script>
+  <script src="{{base}}js/compra/confirmarpago.js"></script>
   <script src="{{base}}js/landing/darkmode.js"></script>
 </body>
 </html>

@@ -508,6 +508,38 @@
   margin-top: 0.25rem;
 }
 
+.detalle-stock-nota[hidden] {
+  display: none;
+}
+
+.detalle-stock-nota.agotado {
+  color: #9b2335;
+}
+
+.tendencia-estrella-vacia {
+  opacity: .3;
+}
+
+.tendencia-estrellas-total {
+  margin-left: 4px;
+  color: var(--gris-texto);
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+.tendencias-vacias {
+  padding: 24px 4px;
+  color: #888;
+}
+
+.detalle-stock-nota[hidden] {
+  display: none;
+}
+
+.detalle-stock-nota.agotado {
+  color: #9b2335;
+}
+
 /* ============================================================
    3. RESPONSIVE
    ============================================================ */

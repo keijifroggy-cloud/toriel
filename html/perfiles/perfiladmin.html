@@ -26,32 +26,32 @@
         
         <nav class="admin-nav">
             <!-- Dashboard -->
-            <button class="admin-nav-item active" data-seccion="dashboard" onclick="cambiarSeccion('dashboard')">
+            <button class="admin-nav-item active" data-seccion="dashboard">
                 <i class="fas fa-chart-pie"></i>
                 <span class="nav-label">Dashboard</span>
             </button>
             
             <!-- Solicitudes PYME -->
-            <button class="admin-nav-item" data-seccion="solicitudesPyme" onclick="cambiarSeccion('solicitudesPyme')">
+            <button class="admin-nav-item" data-seccion="solicitudesPyme">
                 <i class="fas fa-building"></i>
                 <span class="nav-label">Solicitudes PYME</span>
                 <span class="nav-badge" id="badgeSolicitudesPyme">0</span>
             </button>
             
             <!-- Auditoría -->
-            <button class="admin-nav-item" data-seccion="auditoria" onclick="cambiarSeccion('auditoria')">
+            <button class="admin-nav-item" data-seccion="auditoria">
                 <i class="fas fa-clipboard-list"></i>
                 <span class="nav-label">Auditoría</span>
             </button>
             
             <!-- Usuarios -->
-            <button class="admin-nav-item" data-seccion="usuarios" onclick="cambiarSeccion('usuarios')">
+            <button class="admin-nav-item" data-seccion="usuarios">
                 <i class="fas fa-users"></i>
                 <span class="nav-label">Usuarios</span>
             </button>
         </nav>
         
-        <button class="admin-logout-btn" onclick="logoutAdmin()">
+        <button class="admin-logout-btn" data-action="logout-admin">
            <i class="fas fa-sign-out-alt"></i>
         <span class="nav-label">Cerrar sesión</span>
 </button>
@@ -186,11 +186,11 @@
     <div class="modal-card">
         <div class="modal-header">
             <h2>Detalle del Pedido</h2>
-            <button class="modal-close" onclick="cerrarModalDetalle()">×</button>
+            <button class="modal-close" data-action="cerrar-modal-detalle" aria-label="Cerrar">×</button>
         </div>
         <div class="modal-body" id="modalDetalleCuerpo"></div>
         <div class="modal-footer">
-            <button class="btn-guardar" onclick="cerrarModalDetalle()">Cerrar</button>
+            <button class="btn-guardar" data-action="cerrar-modal-detalle">Cerrar</button>
         </div>
     </div>
 </div>
@@ -200,7 +200,7 @@
     <div class="modal-card modal-card-sm">
         <div class="modal-header">
             <h2>Rechazar solicitud</h2>
-            <button class="modal-close" onclick="cerrarModalRechazarPyme()">×</button>
+            <button class="modal-close" data-action="cerrar-modal-rechazar-pyme" aria-label="Cerrar">×</button>
         </div>
         <div class="modal-body">
             <p>Esta acción elimina la solicitud (empresa + usuario) para que puedan volver a registrarse.</p>
@@ -210,7 +210,7 @@
             </div>
         </div>
         <div class="modal-footer">
-            <button class="btn-cancelar" onclick="cerrarModalRechazarPyme()">Cancelar</button>
+            <button class="btn-cancelar" data-action="cerrar-modal-rechazar-pyme">Cancelar</button>
             <button class="btn-eliminar-modal" id="btnConfirmarRechazoPyme">
                 <i class="fas fa-ban"></i> Rechazar solicitud
             </button>
@@ -223,13 +223,13 @@
     <div class="modal-card modal-card-sm">
         <div class="modal-header">
             <h2>Confirmar eliminación</h2>
-            <button class="modal-close" onclick="cerrarModalConfirmar()">×</button>
+            <button class="modal-close" data-action="cerrar-modal-confirmar" aria-label="Cerrar">×</button>
         </div>
         <div class="modal-body">
             <p>¿Estás seguro? Esta acción <strong>no se puede deshacer</strong>.</p>
         </div>
         <div class="modal-footer">
-            <button class="btn-cancelar" onclick="cerrarModalConfirmar()">Cancelar</button>
+            <button class="btn-cancelar" data-action="cerrar-modal-confirmar">Cancelar</button>
             <button class="btn-eliminar-modal" id="btnConfirmarEliminar">
                 <i class="fas fa-trash"></i> Eliminar
             </button>

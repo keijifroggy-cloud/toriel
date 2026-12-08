@@ -6,7 +6,7 @@ ini_set('display_errors', 1);
 error_reporting(E_ALL);
 header('Content-Type: application/json; charset=utf-8');
 
-require __DIR__ . '/../con_db/db_config.php';
+require __DIR__ . '/../../../con_db/db_config.php';
 require __DIR__ . '/rutas_imagenes.php';
 
 try {

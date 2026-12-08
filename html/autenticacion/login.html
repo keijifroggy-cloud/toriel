@@ -6,6 +6,7 @@
     <title>TORIEL – Iniciar sesión</title>
     <link rel="stylesheet" href="../../css/autenticacion/login.css" />
     <link rel="stylesheet" href="../../css/autenticacion/captcha.css" />
+    <link rel="stylesheet" href="../../css/autenticacion/auth-pages.css" />
     <link rel="stylesheet" href="../../css/landing/darkmode.css" />
     <link
       rel="stylesheet"
@@ -74,7 +75,7 @@
           <p class="deco-title">TORIEL</p>
           <div class="deco-ornament"></div>
           <p class="deco-sub">Textiles Originales y Elegantes</p>
-          <p class="deco-cita" style="margin-top: 28px">
+          <p class="deco-cita auth-deco-quote">
             "Cada tela cuenta una historia.<br />La tuya empieza aquí."
           </p>
         </div>
@@ -114,7 +115,8 @@
                 <button
                   type="button"
                   class="pass-toggle"
-                  onclick="togglePass('loginPass', this)"
+                  data-action="password-toggle"
+                  data-target="loginPass"
                   aria-label="Mostrar contraseña"
                 >
                   <i class="fa-regular fa-eye"></i>
@@ -123,42 +125,23 @@
               <span class="error-msg" id="loginPassError"></span>
             </div>
 
-            <div
-              class="form-row"
-              style="
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: space-between;
-                align-items: center;
-                gap: 10px;
-                margin: -6px 0 16px;
-              "
-            >
-              <label
-                style="
-                  display: flex;
-                  align-items: center;
-                  flex-shrink: 0;
-                  gap: 8px;
-                  font-size: 13px;
-                  font-family: &quot;Jost&quot;, sans-serif;
-                "
-              >
+            <div class="form-row auth-login-options">
+              <label class="auth-remember-label">
                 <input
                   type="checkbox"
                   id="chkRecordar"
-                  style="flex-shrink: 0; width: 16px; height: 16px; margin: 0;"
+                  class="auth-remember-checkbox"
                 />
                 Recordarme
               </label>
-              <a href="recuperar_password.html" class="link-olvide" style="margin: 0"
+              <a href="recuperar_password.html" class="link-olvide auth-forgot-link"
                 >¿Olvidaste tu contraseña?</a
               >
             </div>
 
             <span class="error-msg" id="loginError"></span>
 
-            <button class="btn-primary" onclick="iniciarSesionConValidacion()">
+            <button class="btn-primary" data-action="login-submit">
               INICIAR SESIÓN
             </button>
 
@@ -169,14 +152,14 @@
               <button
                 type="button"
                 class="link-admin-acceso"
-                onclick="abrirModalAdmin()"
+                data-action="admin-open"
               >
                 Acceso administrador
               </button>
               <button
                 type="button"
                 class="link-admin-acceso"
-                onclick="abrirModalPymeAcceso()"
+                data-action="pyme-open"
               >
                 Acceso empresa
               </button>
@@ -186,7 +169,7 @@
               ¿No tienes cuenta?
               <a href="registro.html">Regístrate aquí</a>
             </p>
-            <p class="link-cambio" style="font-size: 12px">
+            <p class="link-cambio auth-small-link">
               ¿Tienes una empresa?
               <a href="registro_pyme.html">Solicita tu registro como PYME</a>
             </p>
@@ -200,7 +183,8 @@
       <div class="modal-panel modal-admin-panel">
         <button
           class="modal-close"
-          onclick="cerrarModal('modalAdmin')"
+          data-action="modal-close"
+          data-modal="modalAdmin"
           aria-label="Cerrar"
         >
           &#x2715;
@@ -233,7 +217,8 @@
             <button
               type="button"
               class="pass-toggle"
-              onclick="togglePass('adminPass', this)"
+              data-action="password-toggle"
+              data-target="adminPass"
               aria-label="Mostrar contraseña"
             >
               <i class="fa-regular fa-eye"></i>
@@ -244,7 +229,7 @@
 
         <span class="error-msg" id="adminError"></span>
 
-        <button id="btnAdminSubmit" class="btn-primary" onclick="iniciarSesionAdminConValidacion()">
+        <button id="btnAdminSubmit" class="btn-primary" data-action="admin-submit">
           ENTRAR COMO ADMINISTRADOR
         </button>
       </div>
@@ -259,7 +244,8 @@
       <div class="modal-panel modal-admin-panel">
         <button
           class="modal-close"
-          onclick="cerrarModal('modalPymeAcceso')"
+          data-action="modal-close"
+          data-modal="modalPymeAcceso"
           aria-label="Cerrar"
         >
           &#x2715;
@@ -292,7 +278,8 @@
             <button
               type="button"
               class="pass-toggle"
-              onclick="togglePass('pymeAccesoPass', this)"
+              data-action="password-toggle"
+              data-target="pymeAccesoPass"
               aria-label="Mostrar contraseña"
             >
               <i class="fa-regular fa-eye"></i>
@@ -303,11 +290,11 @@
 
         <span class="error-msg" id="pymeAccesoError"></span>
 
-        <button id="btnPymeSubmit" class="btn-primary" onclick="iniciarSesionPymeAccesoConValidacion()">
+        <button id="btnPymeSubmit" class="btn-primary" data-action="pyme-submit">
           ENTRAR COMO EMPRESA
         </button>
 
-        <p class="link-cambio" style="font-size: 12px; margin-top: 14px">
+        <p class="link-cambio auth-small-link auth-small-link-pyme">
           ¿Aún no tienes cuenta de empresa?
           <a href="registro_pyme.html">Solicita tu registro como PYME</a>
         </p>
@@ -326,176 +313,7 @@
     <script src="../../js/autenticacion/login.js"></script>
     <script src="../../js/autenticacion/captcha.js"></script>
     <script src="../../js/landing/darkmode.js"></script>
-
-    <!-- ══════════ VALIDACIÓN de login cliente / admin / pyme ══════════
-         No reemplaza handleLogin()/handleLoginAdmin()/handleLoginPyme()
-         de login.js, solo los antecede: si algo no cumple, no se llama
-         a esas funciones. Si login.js aún no las define, se avisa por
-         consola en vez de fallar en silencio. -->
-    <script>
-      function _limpiarErroresLogin() {
-        ["loginUsuarioError", "loginPassError", "loginError"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = "";
-        });
-      }
-
-      function validarLoginCompleto() {
-        _limpiarErroresLogin();
-        let ok = true;
-        const setErr = (id, msg) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = msg;
-          ok = false;
-        };
-
-        const usuario = document.getElementById("loginUsuario").value.trim();
-        const pass = document.getElementById("loginPass").value;
-
-        if (!usuario) {
-          setErr("loginUsuarioError", "Ingresa tu correo o usuario.");
-        }
-        if (pass.length < 8) {
-          setErr(
-            "loginPassError",
-            "La contraseña debe tener al menos 8 caracteres.",
-          );
-        }
-        return ok;
-      }
-
-      function iniciarSesionConValidacion() {
-        if (!validarLoginCompleto()) {
-          if (typeof mostrarToast === "function")
-            mostrarToast("Revisa los campos marcados en rojo");
-          return;
-        }
-        if (typeof handleLogin === "function") {
-          handleLogin();
-        } else {
-          console.error(
-            "handleLogin no está definido — revisa que js/login.js se haya cargado y exponga handleLogin().",
-          );
-        }
-      }
-
-      // ── Acceso administrador ──
-      function abrirModalAdmin() {
-        const modal = document.getElementById("modalAdmin");
-        if (modal) modal.classList.add("visible");
-      }
-
-      function cerrarModal(id) {
-        const modal = document.getElementById(id);
-        if (modal) modal.classList.remove("visible");
-      }
-
-      // Cerrar con click fuera o con Escape (ambos modales)
-      ["modalAdmin", "modalPymeAcceso"].forEach((id) => {
-        const modal = document.getElementById(id);
-        if (!modal) return;
-        modal.addEventListener("click", (e) => {
-          if (e.target.id === id) cerrarModal(id);
-        });
-      });
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          cerrarModal("modalAdmin");
-          cerrarModal("modalPymeAcceso");
-        }
-      });
-
-      function _limpiarErroresAdmin() {
-        ["adminEmailError", "adminPassError", "adminError"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = "";
-        });
-      }
-
-      function validarAdminCompleto() {
-        _limpiarErroresAdmin();
-        let ok = true;
-        const setErr = (id, msg) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = msg;
-          ok = false;
-        };
-        const email = document.getElementById("adminEmail").value.trim();
-        const pass = document.getElementById("adminPass").value;
-
-        if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
-          setErr("adminEmailError", "Ingresa un correo corporativo válido.");
-        }
-        if (pass.length < 8) {
-          setErr(
-            "adminPassError",
-            "La contraseña debe tener al menos 8 caracteres.",
-          );
-        }
-        return ok;
-      }
-
-      function iniciarSesionAdminConValidacion() {
-        if (!validarAdminCompleto()) return;
-        if (typeof handleLoginAdmin === "function") {
-          handleLoginAdmin();
-        } else {
-          console.error(
-            "handleLoginAdmin no está definido — revisa que js/login.js/auth.js validen contra ADMINS_AUTORIZADOS y expongan handleLoginAdmin().",
-          );
-          document.getElementById("adminError").textContent =
-            "No se pudo validar el acceso de administrador. Intenta más tarde.";
-        }
-      }
-
-      // ── Acceso empresa (PYME) ──
-      function abrirModalPymeAcceso() {
-        const modal = document.getElementById("modalPymeAcceso");
-        if (modal) modal.classList.add("visible");
-      }
-
-      function _limpiarErroresPymeAcceso() {
-        ["pymeAccesoEmailError", "pymeAccesoPassError", "pymeAccesoError"].forEach((id) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = "";
-        });
-      }
-
-      function validarPymeAccesoCompleto() {
-        _limpiarErroresPymeAcceso();
-        let ok = true;
-        const setErr = (id, msg) => {
-          const el = document.getElementById(id);
-          if (el) el.textContent = msg;
-          ok = false;
-        };
-        const email = document.getElementById("pymeAccesoEmail").value.trim();
-        const pass = document.getElementById("pymeAccesoPass").value;
-
-        if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(email)) {
-          setErr("pymeAccesoEmailError", "Ingresa un correo válido.");
-        }
-        if (pass.length < 8) {
-          setErr(
-            "pymeAccesoPassError",
-            "La contraseña debe tener al menos 8 caracteres.",
-          );
-        }
-        return ok;
-      }
-
-      function iniciarSesionPymeAccesoConValidacion() {
-        if (!validarPymeAccesoCompleto()) return;
-        if (typeof handleLoginPyme === "function") {
-          handleLoginPyme();
-        } else {
-          console.error(
-            "handleLoginPyme no está definido — revisa que js/login.js exponga handleLoginPyme().",
-          );
-          document.getElementById("pymeAccesoError").textContent =
-            "No se pudo validar el acceso de empresa. Intenta más tarde.";
-        }
-      }
-    </script>
+    <script src="../../js/autenticacion/login-page.js"></script>
+    <script src="../../js/autenticacion/auth-page-actions.js"></script>
   </body>
 </html>

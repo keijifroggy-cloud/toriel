@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" style="overflow-x: hidden; scrollbar-width: none">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -81,7 +81,7 @@
               <span class="perfil-badge" id="perfilBadge">CLIENTE</span>
               <p class="perfil-desde" id="miembroDesde"></p>
             </div>
-            <button class="btn-cerrar-sesion" onclick="cerrarSesionUsuario()">
+            <button class="btn-cerrar-sesion" id="btnCerrarSesion">
               <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
             </button>
           </div>
@@ -91,10 +91,7 @@
               href="#"
               class="nav-item active"
               data-seccion="cuenta"
-              onclick="
-                mostrarSeccion('cuenta');
-                return false;
-              "
+              data-seccion="cuenta"
             >
               <i class="far fa-user"></i> Mi Cuenta
             </a>
@@ -102,10 +99,7 @@
               href="#"
               class="nav-item"
               data-seccion="pedidos"
-              onclick="
-                mostrarSeccion('pedidos');
-                return false;
-              "
+              data-seccion="pedidos"
             >
               <i class="fas fa-receipt"></i> Mis Pedidos
             </a>
@@ -113,10 +107,7 @@
               href="#"
               class="nav-item"
               data-seccion="deseos"
-              onclick="
-                mostrarSeccion('deseos');
-                return false;
-              "
+              data-seccion="deseos"
             >
               <i class="far fa-heart"></i> Lista de Deseos
             </a>
@@ -124,10 +115,7 @@
               href="#"
               class="nav-item"
               data-seccion="configuracion"
-              onclick="
-                mostrarSeccion('configuracion');
-                return false;
-              "
+              data-seccion="configuracion"
             >
               <i class="fas fa-cog"></i> Configuración
             </a>
@@ -144,16 +132,29 @@
             <div class="perfil-form-grid">
               <div class="form-group">
                 <label for="perfilNombreInput"
-                  >Nombre completo <span class="req">*</span></label
+                  >Nombres <span class="req">*</span></label
                 >
                 <input
                   type="text"
                   id="perfilNombreInput"
                   class="perfil-input"
-                  placeholder="Tu nombre completo"
+                  placeholder="Tus nombres"
                   autocomplete="name"
                 />
                 <span class="field-error" id="errNombre"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="perfilApellidosInput"
+                  >Apellidos <span class="req">*</span></label
+                >
+                <input
+                  type="text"
+                  id="perfilApellidosInput"
+                  class="perfil-input"
+                  placeholder="Tus apellidos"
+                  autocomplete="family-name"
+                />
               </div>
 
               <div class="form-group">
@@ -192,7 +193,7 @@
             </div>
 
             <div class="form-actions">
-              <button class="btn-guardar" onclick="guardarCambiosPerfil()">
+              <button class="btn-guardar" id="btnGuardarPerfil">
                 <i class="fas fa-save"></i> Guardar Cambios
               </button>
             </div>
@@ -250,7 +251,7 @@
                   <button
                     type="button"
                     class="pass-toggle"
-                    onclick="togglePassVer('passActual', this)"
+                    data-toggle-password="passActual"
                   >
                     <i class="fa-regular fa-eye"></i>
                   </button>
@@ -273,7 +274,7 @@
                   <button
                     type="button"
                     class="pass-toggle"
-                    onclick="togglePassVer('passNueva', this)"
+                    data-toggle-password="passNueva"
                   >
                     <i class="fa-regular fa-eye"></i>
                   </button>
@@ -296,7 +297,7 @@
                   <button
                     type="button"
                     class="pass-toggle"
-                    onclick="togglePassVer('passConfirm', this)"
+                    data-toggle-password="passConfirm"
                   >
                     <i class="fa-regular fa-eye"></i>
                   </button>
@@ -305,7 +306,7 @@
               </div>
 
               <div class="form-actions">
-                <button class="btn-guardar" onclick="cambiarPasswordCliente()">
+                <button class="btn-guardar" id="btnCambiarPassword">
                   <i class="fas fa-key"></i> Actualizar Contraseña
                 </button>
               </div>
@@ -340,7 +341,7 @@
               <div class="form-actions">
                 <button
                   class="btn-guardar btn-secundario"
-                  onclick="guardarConfiguracion()"
+                  id="btnGuardarConfiguracion"
                 >
                   <i class="fas fa-check"></i> Guardar Preferencias
                 </button>
@@ -356,7 +357,7 @@
                 Esta acción eliminará tu cuenta y todos tus datos de forma
                 permanente.
               </p>
-              <button class="btn-peligro" onclick="confirmarEliminarCuenta()">
+              <button class="btn-peligro" id="btnAbrirEliminarCuenta">
                 <i class="fas fa-trash"></i> Eliminar mi cuenta
               </button>
             </div>
@@ -372,11 +373,11 @@
       <div class="modal-card">
         <div class="modal-header">
           <h2>Detalle del Pedido</h2>
-          <button class="modal-close" onclick="cerrarModalDetalle()">×</button>
+          <button class="modal-close" data-close-detail>×</button>
         </div>
         <div class="modal-body" id="modalDetalleCuerpo"></div>
         <div class="modal-footer">
-          <button class="btn-guardar" onclick="cerrarModalDetalle()">
+          <button class="btn-guardar" data-close-detail>
             Cerrar
           </button>
         </div>
@@ -388,14 +389,14 @@
       <div class="modal-card modal-card-sm">
         <div class="modal-header">
           <h2>Eliminar cuenta</h2>
-          <button class="modal-close" onclick="cerrarModalEliminar()">×</button>
+          <button class="modal-close" data-close-delete>×</button>
         </div>
         <div class="modal-body">
           <p>
             ¿Estás seguro? Esta acción es <strong>irreversible</strong>. Se
             eliminarán tus datos, pedidos y lista de deseos.
           </p>
-          <div class="form-group" style="margin-top: 16px">
+          <div class="form-group delete-pass-group">
             <label for="confirmDeletePass"
               >Ingresa tu contraseña para confirmar</label
             >
@@ -409,10 +410,10 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button class="btn-cancelar" onclick="cerrarModalEliminar()">
+          <button class="btn-cancelar" data-close-delete>
             Cancelar
           </button>
-          <button class="btn-peligro" onclick="eliminarCuenta()">
+          <button class="btn-peligro" id="btnEliminarCuenta">
             <i class="fas fa-trash"></i> Eliminar definitivamente
           </button>
         </div>

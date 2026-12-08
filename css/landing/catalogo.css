@@ -3,6 +3,15 @@
    ============================================================ */
 
 /* ======= BADGE "ESTAMPADA/UNICOLOR" SOBRE LA TARJETA ======= */
+.catalogo-vacio-mensaje {
+    padding: 2.5rem 0;
+    text-align: center;
+    color: var(--gris-texto, #888078);
+}
+
+.catalogo-vacio-mensaje[hidden] {
+    display: none;
+}
 
 .tela-badge {
     position: absolute;

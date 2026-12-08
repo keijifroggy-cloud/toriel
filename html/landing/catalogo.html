@@ -114,7 +114,7 @@
             <div class="tendencias-grid" id="catalogoGrid">
                 <!-- Las tarjetas de producto se generan por JS según unidad= -->
             </div>
-            <p id="catalogoVacio" style="display:none; padding:40px 0; text-align:center; color:var(--gris-texto,#888078);">
+            <p id="catalogoVacio" class="catalogo-vacio-mensaje" hidden>
                 No hay telas disponibles en esta presentación por ahora.
             </p>
         </section>
@@ -123,7 +123,7 @@
     <!-- ======= MODAL DETALLE DE PRODUCTO ======= -->
     <div class="modal-overlay centrado" id="modalDetalle">
         <div class="modal-panel modal-detalle-panel">
-            <button class="modal-close" onclick="cerrarModal('modalDetalle')" aria-label="Cerrar">&#x2715;</button>
+            <button class="modal-close" data-cerrar-modal="modalDetalle" aria-label="Cerrar">&#x2715;</button>
             <div class="detalle-layout">
 
                 <div class="detalle-imagen-col">
@@ -158,13 +158,13 @@
                     <div class="detalle-cantidad-wrap">
                         <p class="detalle-label">Cantidad</p>
                         <div class="detalle-cantidad">
-                            <button onclick="cambiarCantidadDetalle(-1)" aria-label="Reducir cantidad">&#x2212;</button>
+                            <button data-cambio-cantidad="-1" aria-label="Reducir cantidad">&#x2212;</button>
                             <span id="detalleCantidad">1</span>
-                            <button onclick="cambiarCantidadDetalle(1)" aria-label="Aumentar cantidad">&#x2B;</button>
+                            <button data-cambio-cantidad="1" aria-label="Aumentar cantidad">&#x2B;</button>
                         </div>
                     </div>
 
-                    <p class="detalle-stock-nota" id="detalleStockNota" style="display:none"></p>
+                    <p class="detalle-stock-nota" id="detalleStockNota" hidden></p>
 
                     <div class="detalle-acciones">
                         <button class="btn-anadir-carrito" id="btnAnadirDetalle">

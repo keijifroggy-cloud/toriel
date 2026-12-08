@@ -45,7 +45,7 @@ function abrirModal(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.classList.add("visible");
-  document.body.style.overflow = "hidden"; // Evitar que la página de atrás se pueda hacer scroll
+  document.body.classList.add("modal-scroll-locked");
 }
 
 /**
@@ -56,7 +56,7 @@ function cerrarModal(id) {
   const el = document.getElementById(id);
   if (!el) return;
   el.classList.remove("visible");
-  document.body.style.overflow = "";
+  document.body.classList.remove("modal-scroll-locked");
 }
 
 /**
@@ -156,7 +156,7 @@ function setError(id, msg) {
   const el = document.getElementById(id);
   if (!el) return;
   el.textContent = msg;
-  el.style.display = msg ? "block" : "none"; // Mostrar u ocultar el elemento
+  el.hidden = !msg;
 }
 
 /**
@@ -192,34 +192,19 @@ function mostrarToast(msg, tipo = "info") {
     t = document.createElement("div");
     t.id = "torielToast";
     // Estilos en línea para que funcione sin depender del CSS externo
-    t.style.cssText =
-      'position:fixed;bottom:30px;left:50%;transform:translateX(-50%) translateY(20px);padding:13px 26px;border-radius:40px;font-family:"Jost",sans-serif;font-size:14px;font-weight:500;box-shadow:0 8px 28px rgba(0,0,0,.2);z-index:9999;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;white-space:nowrap;color:#fff;';
+    t.className = "toriel-toast";
     document.body.appendChild(t);
   }
 
   t.textContent = msg;
-
-  // Color de fondo según el tipo de notificación
-  t.style.background =
-    tipo === "success"
-      ? "#27704a"
-      : tipo === "error"
-        ? "#9b2335"
-        : tipo === "warning"
-          ? "#b36a00"
-          : "#3D3028";
-
-  // Animar la entrada del toast (opacidad y posición)
-  requestAnimationFrame(() => {
-    t.style.opacity = "1";
-    t.style.transform = "translateX(-50%) translateY(0)";
-  });
+  t.classList.remove("toriel-toast-success", "toriel-toast-error", "toriel-toast-warning");
+  if (["success", "error", "warning"].includes(tipo)) t.classList.add(`toriel-toast-${tipo}`);
+  requestAnimationFrame(() => t.classList.add("visible"));
 
   // Ocultar el toast después de ~3.2 segundos (animación de salida)
   clearTimeout(t._t);
   t._t = setTimeout(() => {
-    t.style.opacity = "0";
-    t.style.transform = "translateX(-50%) translateY(20px)";
+    t.classList.remove("visible");
   }, 3200);
 }
 
@@ -341,12 +326,11 @@ function abrirModalPerfil() {
   const avatar = document.getElementById("perfilAvatar");
   if (avatar) {
     avatar.textContent = sesionActual.nombre.charAt(0).toUpperCase();
-    avatar.style.background =
-      sesionActual.proveedor === "google"
-        ? "#EA4335"
-        : sesionActual.proveedor === "apple"
-          ? "#1d1d1f"
-          : "#3D3028";
+    avatar.classList.remove("avatar-google", "avatar-apple", "avatar-email");
+    const proveedorAvatar = ["google", "apple"].includes(sesionActual.proveedor)
+      ? sesionActual.proveedor
+      : "email";
+    avatar.classList.add(`avatar-${proveedorAvatar}`);
   }
 
   // Badge de rol: admin o cliente
@@ -483,16 +467,7 @@ if (passReg1El && passStrengthEl) {
     if (/[A-Z]/.test(p)) s += 20;
     if (/[a-z]/.test(p)) s += 20;
 
-    // Ajustar el ancho y color de la barra según el puntaje
-    passStrengthEl.style.width = s + "%";
-    passStrengthEl.style.background =
-      s <= 30
-        ? "#e74c3c" // Rojo: débil
-        : s <= 60
-          ? "#f39c12" // Naranja: media
-          : s <= 80
-            ? "#27ae60" // Verde: fuerte
-            : "#1a7a45"; // Verde oscuro: muy fuerte
+    passStrengthEl.dataset.strength = String(s);
 
     setError("regPass1Error", ""); // Limpiar el error mientras escribe
   });
@@ -564,8 +539,8 @@ function procesarLoginSocial(proveedor) {
       btn.disabled = false;
       btn.innerHTML =
         proveedor === "google"
-          ? `<i class="fa-brands fa-google" style="margin-right:8px"></i>Siguiente`
-          : `<i class="fa-brands fa-apple"  style="margin-right:8px"></i>Siguiente`;
+          ? `<i class="fa-brands fa-google social-next-icon"></i>Siguiente`
+          : `<i class="fa-brands fa-apple social-next-icon"></i>Siguiente`;
     }
 
     // Derivar el nombre del email para la demo:
@@ -678,7 +653,7 @@ function actualizarBadge() {
   const badge = document.getElementById("carritoBadge");
   if (badge) {
     badge.textContent = total;
-    badge.style.display = total > 0 ? "inline-block" : "none"; // Ocultar si está vacío
+    badge.hidden = total === 0;
   }
 
   const contador = document.getElementById("carritoContador");
@@ -704,25 +679,28 @@ function actualizarVistaCarrito() {
     .map(
       (item) => `
         <div class="carrito-item">
-            <div class="carrito-item-img">${item.img ? `<img src="${item.img}" alt="${item.nombre}" style="width:100%;height:100%;object-fit:cover;border-radius:8px" onerror="this.style.display='none'">` : ""}</div>
+            <div class="carrito-item-img">${item.img ? `<img src="${_escaparCarritoHtml(item.img)}" alt="${_escaparCarritoHtml(item.nombre)}">` : ""}</div>
             <div class="carrito-item-info">
-                <span class="carrito-item-nombre">${item.nombre}</span>
-                <span class="carrito-item-precio">$ ${item.precio.toLocaleString("es-CO")}</span>
+                <span class="carrito-item-nombre">${_escaparCarritoHtml(item.nombre)}</span>
+                <span class="carrito-item-precio">$ ${Number(item.precio).toLocaleString("es-CO")}</span>
                 <!-- Controles para aumentar o disminuir la cantidad -->
                 <div class="cantidad-ctrl">
-                    <button onclick="cambiarCantidad('${item.nombre}', -1)">−</button>
-                    <span>${item.cantidad}</span>
-                    <button onclick="cambiarCantidad('${item.nombre}', 1)">+</button>
+                    <button type="button" data-linea-accion="cantidad" data-nombre="${_escaparCarritoHtml(item.nombre)}" data-delta="-1" aria-label="Reducir cantidad">−</button>
+                    <span>${Number(item.cantidad)}</span>
+                    <button type="button" data-linea-accion="cantidad" data-nombre="${_escaparCarritoHtml(item.nombre)}" data-delta="1" aria-label="Aumentar cantidad">+</button>
                 </div>
             </div>
             <!-- Botón para eliminar el ítem del carrito -->
-            <button class="carrito-item-del" onclick="eliminarItem('${item.nombre}')">
+            <button type="button" class="carrito-item-del" data-linea-accion="eliminar" data-nombre="${_escaparCarritoHtml(item.nombre)}" aria-label="Eliminar producto">
                 <i class="fa-regular fa-trash-can"></i>
             </button>
         </div>
     `,
     )
     .join("");
+  container.querySelectorAll("img").forEach((imagen) => {
+    imagen.addEventListener("error", () => imagen.remove(), { once: true });
+  });
 
   // Calcular y mostrar el subtotal (suma de precio × cantidad de cada ítem)
   const sub = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
@@ -839,7 +817,7 @@ function abrirCheckout() {
 function actualizarResumen() {
   const sub = carrito.reduce((s, i) => s + i.precio * i.cantidad, 0);
   const iva = Math.round(sub * 0.19); 
-  const total = sub + 15000 + iva; 
+  const total = sub + iva;
 
   // HTML con la lista de productos del carrito para el resumen
 const itemsHtml = carrito.map((i) => {
@@ -851,10 +829,10 @@ const imgSrc = rawImg && !rawImg.startsWith('http') && !rawImg.startsWith('data:
 return `
     <div class="resumen-item">
         <div class="resumen-item-img">
-          ${imgSrc ? `<img src="${imgSrc}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` : ""}
+          ${imgSrc ? `<img src="${_escaparCarritoHtml(imgSrc)}" alt="${_escaparCarritoHtml(i.nombre)}">` : ""}
         </div>
-        <div><strong>${i.nombre}</strong><br>Cant: ${i.cantidad}</div>
-        <span>$ ${(i.precio * i.cantidad).toLocaleString("es-CO")}</span>
+        <div><strong>${_escaparCarritoHtml(i.nombre)}</strong><br>Cant: ${Number(i.cantidad)}</div>
+        <span>$ ${(Number(i.precio) * Number(i.cantidad)).toLocaleString("es-CO")}</span>
     </div>`;
 }).join("");
 
@@ -938,8 +916,7 @@ async function finalizarCompra() {
   mostrarToast("Creando tu pedido...", "info");
 
   try {
-    // [PASARELA PROPIA] Antes esto llamaba a crear_sesion_wompi.php y redirigía a Wompi.
-    // Ahora se crea el pedido (PENDIENTE_PAGO) en el servidor y se pasa a pasarela.html.
+    // El servidor crea el pedido pendiente y prepara el checkout seguro de ePayco.
     // authFetch (js/auth.js) agrega el token Bearer; sin él el servidor responde 401.
     // No se manda precio ni NIT: el servidor los lee de TAB_TELAS, nunca del navegador.
     const llamar = typeof authFetch === "function" ? authFetch : fetch;
@@ -1124,10 +1101,10 @@ function mostrarComprobante(comprobante, pendiente) {
         return `
         <div class="resumen-item">
             <div class="resumen-item-img">
-              ${imgSrc ? `<img src="${imgSrc}" style="width:100%;height:100%;object-fit:cover;border-radius:8px">` : ""}
+              ${imgSrc ? `<img src="${_escaparCarritoHtml(imgSrc)}" alt="${_escaparCarritoHtml(i.nombre)}">` : ""}
             </div>
-            <div><strong>${i.nombre}</strong><br>Cant: ${i.cantidad}</div>
-            <span>$ ${(i.precio * i.cantidad).toLocaleString("es-CO")}</span>
+            <div><strong>${_escaparCarritoHtml(i.nombre)}</strong><br>Cant: ${Number(i.cantidad)}</div>
+            <span>$ ${(Number(i.precio) * Number(i.cantidad)).toLocaleString("es-CO")}</span>
         </div>`;
       })
       .join("");
@@ -1172,16 +1149,15 @@ function seleccionarMetodo(metodo) {
   // Mostrar u ocultar el formulario de tarjeta según el método elegido
   const detalleTarjeta = document.getElementById("detalleTarjeta");
   if (detalleTarjeta) {
-    detalleTarjeta.style.display = metodo === "tarjeta" ? "block" : "none";
+    detalleTarjeta.hidden = metodo !== "tarjeta";
   }
   const detallePaypal = document.getElementById("detallePaypal");
   if (detallePaypal) {
-    detallePaypal.style.display = metodo === "paypal" ? "block" : "none";
+    detallePaypal.hidden = metodo !== "paypal";
   }
   const detalleTransferencia = document.getElementById("detalleTransferencia");
   if (detalleTransferencia) {
-    detalleTransferencia.style.display =
-      metodo === "transferencia" ? "block" : "none";
+    detalleTransferencia.hidden = metodo !== "transferencia";
   }
 }
 
@@ -1221,7 +1197,7 @@ if (adminLoginForm) {
       const el = document.getElementById(id);
       if (el) {
         el.textContent = "";
-        el.style.display = "none";
+        el.hidden = true;
       }
     });
 
@@ -1297,7 +1273,7 @@ function mostrarErrorAdmin(id, msg) {
   const el = document.getElementById(id);
   if (!el) return;
   el.textContent = msg;
-  el.style.display = "block";
+  el.hidden = false;
 }
 
 /**
@@ -1397,10 +1373,10 @@ function renderTablaProductos() {
             <td><span class="cat-badge">Textiles</span></td>
             <td>
                 <!-- Estos botones son placeholders: la funcionalidad real requiere backend -->
-                <button class="btn-tabla-accion editar"   onclick="mostrarToast('Editor de producto próximamente.','info')">
+                <button class="btn-tabla-accion editar" data-admin-accion="producto-editar">
                     <i class="fa-solid fa-pen"></i>
                 </button>
-                <button class="btn-tabla-accion eliminar" onclick="mostrarToast('Eliminar: funcionalidad con backend.','warning')">
+                <button class="btn-tabla-accion eliminar" data-admin-accion="producto-eliminar">
                     <i class="fa-solid fa-trash"></i>
                 </button>
             </td>
@@ -1429,14 +1405,14 @@ function renderTablaPedidos() {
     .map(
       (p) => `
         <tr>
-            <td><code>${p.num}</code><br><small style="color:#888">${p.fecha}</small></td>
-            <td>${p.cliente}<br><small style="color:#888">${p.email}</small></td>
+            <td><code>${_escaparCarritoHtml(p.num)}</code><br><small class="tabla-meta">${_escaparCarritoHtml(p.fecha)}</small></td>
+            <td>${_escaparCarritoHtml(p.cliente)}<br><small class="tabla-meta">${_escaparCarritoHtml(p.email)}</small></td>
             <td>${p.items.length} ítem(s)</td>
             <td>$ ${p.total.toLocaleString("es-CO")}</td>
-            <td><span class="estado-badge estado-procesando">${p.estado}</span></td>
+            <td><span class="estado-badge estado-procesando">${_escaparCarritoHtml(p.estado)}</span></td>
             <td>
                 <!-- Selector para cambiar el estado del pedido -->
-                <select class="select-estado" onchange="cambiarEstadoPedido('${p.num}', this.value)">
+                <select class="select-estado" data-pedido-num="${_escaparCarritoHtml(p.num)}">
                     <option value="Procesando"  ${p.estado === "Procesando" ? "selected" : ""}>Procesando</option>
                     <option value="Enviado"     ${p.estado === "Enviado" ? "selected" : ""}>Enviado</option>
                     <option value="Entregado"   ${p.estado === "Entregado" ? "selected" : ""}>Entregado</option>
@@ -1490,7 +1466,7 @@ function renderTablaInventario() {
             <td><span class="estado-badge estado-inv-${estado}">${label}</span></td>
             <td>
                 <!-- Placeholder: ajuste de inventario requiere backend -->
-                <button class="btn-tabla-accion editar" onclick="mostrarToast('Ajuste de inventario con backend.','info')">
+                <button class="btn-tabla-accion editar" data-admin-accion="inventario-ajuste">
                     <i class="fa-solid fa-plus-minus"></i> Ajustar
                 </button>
             </td>
@@ -1511,8 +1487,7 @@ window.abrirModalPerfil = function () {
   // Mostrar u ocultar el botón de admin según el rol del usuario
   const btnAdminPerfil = document.getElementById("perfilBtnAdmin");
   if (btnAdminPerfil) {
-    btnAdminPerfil.style.display =
-      sesionActual?.rol === "admin" ? "block" : "none";
+    btnAdminPerfil.hidden = sesionActual?.rol !== "admin";
   }
 
   // Mostrar el nombre del cliente en la pantalla de confirmación de compra
@@ -1726,11 +1701,11 @@ function renderCarritoPagina() {
 
   if (items.length === 0) {
     contenedor.innerHTML = '<p class="carrito-vacio">Tu carrito está vacío.</p>';
-    if (footer) footer.style.display = 'none';
+    if (footer) footer.hidden = true;
     return;
   }
 
-  if (footer) footer.style.display = 'block';
+  if (footer) footer.hidden = false;
 
   contenedor.innerHTML = items.map((item, idx) => {
     // carrito.html está en /html/, las imágenes en /img/
@@ -1743,32 +1718,45 @@ function renderCarritoPagina() {
         <div class="carrito-item">
             <div class="carrito-item-img">
                 ${imgSrc
-        ? `<img src="${imgSrc}" alt="${item.nombre}" onerror="this.style.display='none'">`
-        : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f0ebe4"><i class="fas fa-tshirt" style="font-size:24px;color:#c4b5a5"></i></div>`
+          ? `<img src="${_escaparCarritoHtml(imgSrc)}" alt="${_escaparCarritoHtml(item.nombre)}">`
+          : `<div class="carrito-item-placeholder"><i class="fas fa-tshirt"></i></div>`
       }
             </div>
             <div class="carrito-item-info">
-                <span class="carrito-item-nombre">${item.nombre}</span>
-                ${item.color ? `<span style="font-size:12px;color:#8a7060;margin-top:2px;display:block"><i class="fas fa-circle" style="font-size:8px;margin-right:4px"></i>${item.color}</span>` : ''}
-                ${item.descripcion ? `<span style="font-size:12px;color:#aaa;margin-top:2px;display:block">${item.descripcion}</span>` : ''}
-                <span class="carrito-item-precio">$ ${item.precio.toLocaleString('es-CO')} <span style="color:#bbb;font-size:11px">c/u</span></span>
-                <div style="display:flex;align-items:center;gap:10px;margin-top:8px">
-                    <button onclick="paginaCambiarCantidad(${idx}, -1)" style="width:28px;height:28px;border:1px solid #d4c7bb;border-radius:6px;background:#fff;cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center">−</button>
-                    <span style="font-weight:600;min-width:20px;text-align:center">${item.cantidad}</span>
-                    <button onclick="paginaCambiarCantidad(${idx}, 1)" style="width:28px;height:28px;border:1px solid #d4c7bb;border-radius:6px;background:#fff;cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center">+</button>
+                  <span class="carrito-item-nombre">${_escaparCarritoHtml(item.nombre)}</span>
+                  ${item.color ? `<span class="carrito-item-atributo carrito-item-color"><i class="fas fa-circle carrito-item-color-icon"></i>${_escaparCarritoHtml(item.color)}</span>` : ''}
+                  ${item.descripcion ? `<span class="carrito-item-atributo carrito-item-descripcion">${_escaparCarritoHtml(item.descripcion)}</span>` : ''}
+                  <span class="carrito-item-precio">$ ${Number(item.precio).toLocaleString('es-CO')} <span class="carrito-item-unitario">c/u</span></span>
+                  <div class="carrito-item-acciones">
+                      <button type="button" class="carrito-item-cantidad-btn" data-page-action="quantity" data-index="${idx}" data-delta="-1" aria-label="Reducir cantidad">−</button>
+                      <span class="carrito-item-cantidad">${Number(item.cantidad)}</span>
+                      <button type="button" class="carrito-item-cantidad-btn" data-page-action="quantity" data-index="${idx}" data-delta="1" aria-label="Aumentar cantidad">+</button>
                 </div>
-                <span style="font-size:13px;font-weight:700;color:#3d3028;margin-top:8px;display:block">
-                    Subtotal: $ ${(item.precio * item.cantidad).toLocaleString('es-CO')}
+                  <span class="carrito-item-subtotal">
+                      Subtotal: $ ${(Number(item.precio) * Number(item.cantidad)).toLocaleString('es-CO')}
                 </span>
             </div>
-            <button onclick="paginaEliminarItem(${idx})" style="background:none;border:none;cursor:pointer;color:#c0a090;font-size:18px;padding:6px;align-self:flex-start;transition:color .2s" onmouseover="this.style.color='#9b2335'" onmouseout="this.style.color='#c0a090'" title="Eliminar">
+              <button type="button" class="carrito-item-eliminar" data-page-action="remove" data-index="${idx}" title="Eliminar" aria-label="Eliminar producto">
                 <i class="fa-regular fa-trash-can"></i>
             </button>
         </div>
     `}).join('');
 
+  contenedor.querySelectorAll('img').forEach((imagen) => {
+    imagen.addEventListener('error', () => imagen.remove(), { once: true });
+  });
+
   const total = items.reduce((s, i) => s + i.precio * i.cantidad, 0);
   if (subtotalEl) subtotalEl.textContent = '$ ' + total.toLocaleString('es-CO');
+}
+
+function _escaparCarritoHtml(valor) {
+  return String(valor == null ? '' : valor)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/'/g, '&#39;');
 }
 
 function paginaCambiarCantidad(idx, delta) {
@@ -1806,6 +1794,50 @@ function paginaEliminarItem(idx) {
 
 // ── Inicializar ───────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', function () {
+  document.addEventListener('click', function (evento) {
+    const control = evento.target.closest('[data-close-modal], [data-carrito-action], [data-page-action]');
+    if (!control) return;
+
+    if (control.dataset.closeModal) {
+      evento.preventDefault();
+      if (control.dataset.openModal) {
+        cambiarModal(control.dataset.closeModal, control.dataset.openModal);
+      } else {
+        cerrarModal(control.dataset.closeModal);
+      }
+      return;
+    }
+
+    if (control.dataset.carritoAction === 'checkout') irACheckout();
+    if (control.dataset.carritoAction === 'validate-shipping') validarEnvioYContinuar();
+    if (control.dataset.carritoAction === 'pay') finalizarCompra();
+    if (control.dataset.pageAction === 'quantity') {
+      paginaCambiarCantidad(Number(control.dataset.index), Number(control.dataset.delta));
+    }
+    if (control.dataset.pageAction === 'remove') {
+      paginaEliminarItem(Number(control.dataset.index));
+    }
+    if (control.dataset.lineaAccion === 'cantidad') {
+      cambiarCantidad(control.dataset.nombre, Number(control.dataset.delta));
+    }
+    if (control.dataset.lineaAccion === 'eliminar') {
+      eliminarItem(control.dataset.nombre);
+    }
+    if (control.dataset.adminAccion === 'producto-editar') {
+      mostrarToast('Editor de producto próximamente.', 'info');
+    }
+    if (control.dataset.adminAccion === 'producto-eliminar') {
+      mostrarToast('Eliminar: funcionalidad con backend.', 'warning');
+    }
+    if (control.dataset.adminAccion === 'inventario-ajuste') {
+      mostrarToast('Ajuste de inventario con backend.', 'info');
+    }
+  });
+  document.addEventListener('change', function (evento) {
+    const selectorEstado = evento.target.closest('[data-pedido-num]');
+    if (selectorEstado) cambiarEstadoPedido(selectorEstado.dataset.pedidoNum, selectorEstado.value);
+  });
+
   // Sincronizar variable carrito con localStorage antes de renderizar
   carrito = JSON.parse(localStorage.getItem('toriel_carrito') || '[]');
   actualizarBadge();

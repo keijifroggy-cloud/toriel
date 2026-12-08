@@ -155,7 +155,7 @@
         const btnLogin = document.querySelector('#panelLogin .btn-primary');//en pocas palabras: el botón ENTRAR del formulario de login
         if (btnLogin && !document.getElementById('captchaTriggerLogin')) {// si existe el botón y el trigger no está ya inyectado 
             const wrap = document.createElement('div');// contenedor del trigger para separar con margen del botón
-            wrap.style.marginBottom = '14px';// espacio entre el trigger y el botón
+            wrap.className = 'captcha-trigger-wrap';
             wrap.innerHTML = _htmlTrigger('captchaTriggerLogin', 'login');//inyecta el HTML del trigger con id 'captchaTriggerLogin' y contexto 'login'
             btnLogin.parentNode.insertBefore(wrap, btnLogin);// inserta el trigger antes del botón ENTRAR
             _bindTrigger('captchaTriggerLogin', 'login');//al dar clcik en no soy un robot, se abre el captcha con contexto 'login'
@@ -171,7 +171,7 @@
         const btnAdmin = document.getElementById('btnAdminSubmit');
         if (btnAdmin && !document.getElementById('captchaTriggerAdmin')) {
             const wrap = document.createElement('div');
-            wrap.style.marginBottom = '14px';
+            wrap.className = 'captcha-trigger-wrap';
             wrap.innerHTML = _htmlTrigger('captchaTriggerAdmin', 'admin');
             btnAdmin.parentNode.insertBefore(wrap, btnAdmin);
             _bindTrigger('captchaTriggerAdmin', 'admin');
@@ -182,7 +182,7 @@
         const btnPyme = document.getElementById('btnPymeSubmit');
         if (btnPyme && !document.getElementById('captchaTriggerPyme')) {
             const wrap = document.createElement('div');
-            wrap.style.marginBottom = '14px';
+            wrap.className = 'captcha-trigger-wrap';
             wrap.innerHTML = _htmlTrigger('captchaTriggerPyme', 'pyme');
             btnPyme.parentNode.insertBefore(wrap, btnPyme);
             _bindTrigger('captchaTriggerPyme', 'pyme');
@@ -195,7 +195,7 @@
         const btnRegistroCliente = document.getElementById('btnRegistroClienteSubmit');
         if (btnRegistroCliente && !document.getElementById('captchaTriggerRegistroCliente')) {
             const wrap = document.createElement('div');
-            wrap.style.marginBottom = '14px';
+            wrap.className = 'captcha-trigger-wrap';
             wrap.innerHTML = _htmlTrigger('captchaTriggerRegistroCliente', 'registroCliente');
             btnRegistroCliente.parentNode.insertBefore(wrap, btnRegistroCliente);
             _bindTrigger('captchaTriggerRegistroCliente', 'registroCliente');
@@ -207,7 +207,7 @@
         const btnRegistroPyme = document.getElementById('btnRegistroPymeSubmit');
         if (btnRegistroPyme && !document.getElementById('captchaTriggerRegistroPyme')) {
             const wrap = document.createElement('div');
-            wrap.style.marginBottom = '14px';
+            wrap.className = 'captcha-trigger-wrap';
             wrap.innerHTML = _htmlTrigger('captchaTriggerRegistroPyme', 'registroPyme');
             btnRegistroPyme.parentNode.insertBefore(wrap, btnRegistroPyme);
             _bindTrigger('captchaTriggerRegistroPyme', 'registroPyme');
@@ -255,7 +255,7 @@
         const overlay = document.getElementById('captchaOverlay');
         // Bloquea el scroll de la pagina mientras el modal esta abierto.
         overlay.classList.add('active');// muestra el modal
-        document.body.style.overflow = 'hidden';// bloquea el scroll del fondo
+        document.body.classList.add('modal-scroll-locked');
         document.getElementById('captchaFeedback').textContent = '';// limpia mensajes anteriores
         document.getElementById('captchaFeedback').className = 'captcha-feedback';// resetea la clase del feedback(osea, quita error o success(osea, el mensaje rojo o verde))
 
@@ -273,7 +273,7 @@
         if (!overlay || !overlay.classList.contains('active')) return;
 
         overlay.classList.remove('active');
-        document.body.style.overflow = '';
+        document.body.classList.remove('modal-scroll-locked');
 
         // Si paso el CAPTCHA resuelve la Promise; si cancelo la rechaza.
         // Los && evitan errores si se llama sin una Promise activa.

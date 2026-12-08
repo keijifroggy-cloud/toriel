@@ -16,7 +16,7 @@
 header('Content-Type: application/json; charset=utf-8');
 session_start();
 
-require __DIR__ . '/../con_db/db_config.php';
+require __DIR__ . '/../../../con_db/db_config.php';
 
 $usuarioSesion = $_SESSION['toriel_usuario'] ?? null;
 if (!$usuarioSesion || $usuarioSesion['rol'] !== 'pyme') {
@@ -24,7 +24,12 @@ if (!$usuarioSesion || $usuarioSesion['rol'] !== 'pyme') {
     echo json_encode(['ok' => false, 'mensaje' => 'Sesión de empresa requerida.']);
     exit;
 }
-$nitPyme = $usuarioSesion['id'];
+$nitPyme = $usuarioSesion['nitPyme'] ?? '';
+if ($nitPyme === '') {
+    http_response_code(403);
+    echo json_encode(['ok' => false, 'mensaje' => 'La sesión no tiene una empresa asociada.']);
+    exit;
+}
 
 $data = json_decode(file_get_contents('php://input'), true) ?? [];
 

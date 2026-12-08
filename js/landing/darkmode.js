@@ -91,10 +91,7 @@
         // ponemos el botón flotante en la esquina superior derecha
         const header = document.querySelector('.main-header') || document.querySelector('header');
         if (header) {
-            btn.style.position = 'fixed'; // Fijo en pantalla, no se mueve al hacer scroll
-            btn.style.top = '16px';       // A 16px del borde superior
-            btn.style.right = '16px';     // A 16px del borde derecho
-            btn.style.zIndex = '9000';    // Encima de casi todo
+            btn.classList.add('darkmode-floating-toggle');
             document.body.appendChild(btn); // Lo agregamos al body
         }
     }

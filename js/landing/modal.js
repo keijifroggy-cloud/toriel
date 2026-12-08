@@ -21,7 +21,7 @@ function abrirModal(id) {
     overlay.classList.add('active');
 
     // Bloquear el scroll de la página principal mientras el modal está abierto
-    document.body.style.overflow = 'hidden';
+    document.body.classList.add('modal-scroll-locked');
 
     // Guardar una función en el propio elemento para cerrar el modal al presionar Escape
     overlay._escHandler = function (e) {
@@ -56,7 +56,7 @@ function cerrarModal(id) {
 
     // Solo restaurar el scroll si ya no hay ningún otro modal activo
     if (!algunAbierto) {
-        document.body.style.overflow = '';
+        document.body.classList.remove('modal-scroll-locked');
     }
 
     // Limpiar los listeners de eventos para optimizar la memoria

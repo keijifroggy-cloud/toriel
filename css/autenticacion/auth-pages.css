@@ -1,0 +1,84 @@
+.auth-deco-quote {
+  margin-top: 28px;
+}
+
+.auth-login-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin: -6px 0 16px;
+}
+
+.auth-remember-label {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  font-size: 13px;
+  font-family: "Jost", sans-serif;
+}
+
+.auth-remember-checkbox {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+
+.auth-forgot-link {
+  margin: 0;
+}
+
+.auth-small-link {
+  font-size: 12px;
+}
+
+.auth-small-link-pyme {
+  margin-top: 14px;
+}
+
+.auth-form-row {
+  display: flex;
+  gap: 12px;
+}
+
+.auth-form-row > .form-group {
+  flex: 1;
+}
+
+.auth-register-note {
+  font-size: 0.9em;
+}
+
+.auth-docs-hidden {
+  display: none;
+}
+
+.auth-docs-visible {
+  display: block;
+}
+
+.auth-docs-status {
+  margin: 12px 0 20px;
+}
+
+.auth-docs-copy {
+  margin-bottom: 16px;
+}
+
+.auth-docs-rejection {
+  display: none;
+  margin-bottom: 14px;
+}
+
+.auth-docs-rejection.visible {
+  display: block;
+}
+
+@media (max-width: 700px) {
+  .auth-form-row {
+    flex-wrap: wrap;
+  }
+}

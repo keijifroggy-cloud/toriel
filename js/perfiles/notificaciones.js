@@ -91,7 +91,7 @@
   function pintar(d) {
     var badge = document.getElementById("tnBadge");
     badge.textContent = d.no_leidas > 99 ? "99+" : d.no_leidas;
-    badge.style.display = d.no_leidas > 0 ? "block" : "none";
+    badge.hidden = d.no_leidas === 0;
 
     var lista = document.getElementById("tnLista");
     if (!d.notificaciones.length) { lista.innerHTML = '<div class="tn-vacio">Aún no tienes notificaciones.</div>'; return; }

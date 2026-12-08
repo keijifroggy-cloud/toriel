@@ -20,7 +20,7 @@ DECLARE
     w_titulo        VARCHAR(100);
     w_mensaje       VARCHAR(500);
 BEGIN
-    SELECT ESTADO_PEDIDO, ID_CLIENTE
+    SELECT ESTADO_PEDIDO, ID_USUARIO
       INTO w_estado_actual, w_id_cliente
       FROM TAB_PEDIDOS_TEMPORALES
      WHERE ID_PEDIDO = w_id_pedido AND NIT_PYME = w_nit_pyme

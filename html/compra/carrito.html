@@ -39,7 +39,7 @@
             <span class="search-item-tipo">Reciente</span>
           </div>
           <div class="search-item">
-            <div class="search-item-img" style="background:#ccc"></div>
+            <div class="search-item-img search-item-img-placeholder"></div>
             <div class="search-item-info">
               <span class="search-item-nombre">Tela Lycra Nylon</span>
               <span class="search-item-desc">Tela elástica de alta calidad...</span>
@@ -69,13 +69,13 @@
         <p class="carrito-vacio">Tu carrito está vacío.</p>
       </div>
 
-      <div class="carrito-footer-page" id="carritoFooter" style="display:none;">
+      <div class="carrito-footer-page" id="carritoFooter" hidden>
         <div class="carrito-subtotal">
           <span>Subtotal</span>
           <strong id="carritoSubtotal">$ 0</strong>
         </div>
         <p class="carrito-nota">Los gastos de envío e impuestos se calculan al finalizar la compra.</p>
-        <button class="btn-pagar" onclick="irACheckout()">Proceder al pago</button>
+        <button class="btn-pagar" data-carrito-action="checkout">Proceder al pago</button>
         <a href="../../index.html" class="btn-seguir-comprando">Seguir comprando</a>
       </div>
     </div>
@@ -85,7 +85,7 @@
   <!-- ======= MODAL CHECKOUT - ENVÍO ======= -->
   <div id="modalCheckout" class="modal-overlay centrado">
     <div class="modal-panel modal-checkout-panel">
-      <button class="modal-close" onclick="cerrarModal('modalCheckout')">×</button>
+      <button class="modal-close" data-close-modal="modalCheckout">×</button>
       <div class="checkout-layout">
 
         <!-- IZQUIERDA: Formulario de envío -->
@@ -94,7 +94,7 @@
 
           <!-- Nombre completo -->
           <div class="form-group">
-            <label>Nombre Completo <span style="color:#9b2335">*</span></label>
+            <label>Nombre Completo <span class="required-marker">*</span></label>
             <input type="text" id="envioNombre" placeholder="Ej: Laura Martínez Gómez"
               class="modal-input campo-nombre-envio" autocomplete="name" maxlength="80" />
             <span class="error-campo error-envio" id="errorNombre"></span>
@@ -103,7 +103,7 @@
 
           <!-- Dirección -->
           <div class="form-group">
-            <label>Dirección <span style="color:#9b2335">*</span></label>
+            <label>Dirección <span class="required-marker">*</span></label>
             <input type="text" id="envioDireccion" placeholder="Ej: Calle 80 # 7-51 Apto 302" class="modal-input"
               autocomplete="street-address" maxlength="120" />
             <span class="error-campo error-envio" id="errorDireccion"></span>
@@ -113,14 +113,14 @@
           <!-- Ciudad + Código Postal -->
 <!-- AGREGA este bloque en su lugar: -->
 <div class="form-group">
-    <label>Departamento <span style="color:#9b2335">*</span></label>
+    <label>Departamento <span class="required-marker">*</span></label>
     <select id="envioDepartamento" class="modal-input">
         <option value="">Selecciona tu departamento…</option>
     </select>
 </div>
 
 <div class="form-group">
-    <label>Ciudad <span style="color:#9b2335">*</span></label>
+    <label>Ciudad <span class="required-marker">*</span></label>
     <select id="envioCiudad" class="modal-input" disabled>
         <option value="">Primero selecciona un departamento…</option>
     </select>
@@ -132,15 +132,15 @@
 
           <!-- Teléfono (opcional, útil para mensajería) -->
           <div class="form-group">
-            <label>Teléfono de contacto <span style="color:#8a7e75;font-weight:400">(opcional)</span></label>
+            <label>Teléfono de contacto <span class="optional-note">(opcional)</span></label>
             <input type="tel" id="envioTelefono" placeholder="Ej: 3001234567" class="modal-input" autocomplete="tel"
               maxlength="12" />
             <span class="error-campo error-envio" id="errorTelefono"></span>
             <span class="nota-campo">Para que el mensajero pueda contactarte.</span>
           </div>
 
-          <button class="btn-modal-primary" onclick="validarEnvioYContinuar()">
-            Continuar al Pago <i class="fa-solid fa-arrow-right" style="margin-left:6px"></i>
+          <button class="btn-modal-primary" data-carrito-action="validate-shipping">
+            Continuar al Pago <i class="fa-solid fa-arrow-right shipping-next-icon"></i>
           </button>
         </div><!-- /checkout-left -->
 
@@ -150,7 +150,7 @@
             <h3>Resumen del Pedido</h3>
             <div id="resumenItems"></div>
             <div class="resumen-linea"><span>Subtotal</span><span id="resSubtotal">$ 0</span></div>
-            <div class="resumen-linea"><span>Envío</span><span>$ 15.000</span></div>
+            <div class="resumen-linea"><span>Envío</span><span>Por coordinar con la PYME</span></div>
             <div class="resumen-linea"><span>IVA (19%)</span><span id="resIva">$ 0</span></div>
             <div class="resumen-linea total"><span>Total</span><span id="resTotal">$ 0</span></div>
           </div>
@@ -161,94 +161,64 @@
   </div>
 
 
-  <!-- ======= MODAL PAGO (solo Wompi) ======= -->
+  <!-- ======= MODAL PAGO (ePayco) ======= -->
   <div id="modalPago" class="modal-overlay centrado">
     <div class="modal-panel modal-checkout-panel">
-      <button class="modal-close" onclick="cerrarModal('modalPago')">×</button>
+      <button class="modal-close" data-close-modal="modalPago">×</button>
       <div class="checkout-layout">
 
-        <!-- IZQUIERDA: Pago con Wompi -->
+        <!-- IZQUIERDA: Pago con ePayco -->
         <div class="checkout-left">
-          <a href="#" class="link-volver" onclick="cambiarModal('modalPago','modalCheckout')">
+          <a href="#" class="link-volver" data-close-modal="modalPago" data-open-modal="modalCheckout">
             ← Volver a envío
           </a>
           <h3>Confirmar Pago</h3>
 
-          <!-- Bloque Wompi -->
-          <div style="
-            border: 2px solid #e8e0d8;
-            border-radius: 14px;
-            padding: 24px 20px;
-            margin: 20px 0;
-            background: #faf8f6;
-            text-align: center;
-          ">
-            <!-- Logo / nombre Wompi -->
-            <div style="
-              display: inline-flex;
-              align-items: center;
-              gap: 10px;
-              background: #fff;
-              border: 1px solid #e0d8d0;
-              border-radius: 40px;
-              padding: 10px 22px;
-              margin-bottom: 18px;
-              box-shadow: 0 2px 8px rgba(0,0,0,.06);
-            ">
+          <!-- Bloque ePayco -->
+          <div class="epayco-info">
+            <!-- Logo / nombre ePayco -->
+            <div class="epayco-brand">
               <svg width="22" height="22" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <circle cx="16" cy="16" r="16" fill="#00C2A8"/>
                 <path d="M8 12l4 8 4-6 4 6 4-8" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
-              <span style="font-family:'Jost',sans-serif;font-weight:700;font-size:16px;color:#3D3028;letter-spacing:.04em;">
-                Wompi
+              <span class="epayco-brand-name">
+                ePayco
               </span>
             </div>
 
-            <p style="font-family:'Jost',sans-serif;font-size:14px;color:#6b5e54;line-height:1.6;margin:0 0 8px;">
-              Al hacer clic en <strong>Pagar con Wompi</strong> serás redirigido de forma segura
+            <p class="epayco-description">
+              Al hacer clic en <strong>Pagar con ePayco</strong> abrirás el checkout seguro
               a la pasarela de pagos, donde podrás pagar con:
             </p>
 
-            <!-- Métodos que acepta Wompi -->
-            <div style="
-              display: flex;
-              flex-wrap: wrap;
-              gap: 8px;
-              justify-content: center;
-              margin: 14px 0 0;
-            ">
-              <span style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 12px;font-size:12px;font-family:'Jost',sans-serif;color:#5a4e45;">
-                <i class="fa-regular fa-credit-card" style="margin-right:5px;color:#00C2A8"></i>Tarjeta Crédito/Débito
+            <!-- Métodos disponibles en el checkout ePayco -->
+            <div class="epayco-methods">
+              <span class="epayco-method">
+                <i class="fa-regular fa-credit-card epayco-method-icon"></i>Tarjeta Crédito/Débito
               </span>
-              <span style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 12px;font-size:12px;font-family:'Jost',sans-serif;color:#5a4e45;">
-                <i class="fa-solid fa-building-columns" style="margin-right:5px;color:#00C2A8"></i>PSE
+              <span class="epayco-method">
+                <i class="fa-solid fa-building-columns epayco-method-icon"></i>PSE
               </span>
-              <span style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 12px;font-size:12px;font-family:'Jost',sans-serif;color:#5a4e45;">
-                <i class="fa-solid fa-mobile-screen" style="margin-right:5px;color:#00C2A8"></i>Nequi
+              <span class="epayco-method">
+                <i class="fa-solid fa-mobile-screen epayco-method-icon"></i>Nequi
               </span>
-              <span style="background:#fff;border:1px solid #ddd;border-radius:6px;padding:5px 12px;font-size:12px;font-family:'Jost',sans-serif;color:#5a4e45;">
-                <i class="fa-solid fa-mobile-screen" style="margin-right:5px;color:#00C2A8"></i>Daviplata
+              <span class="epayco-method">
+                <i class="fa-solid fa-mobile-screen epayco-method-icon"></i>Daviplata
               </span>
             </div>
           </div>
 
           <!-- Nota de seguridad -->
-          <p class="seguro-nota" style="margin-bottom:18px;">
+          <p class="seguro-nota epayco-security-note">
             <i class="fa-solid fa-lock"></i>
-            Pago 100% seguro procesado por Wompi · TLS 1.3
+            Pago procesado por ePayco en su checkout seguro.
           </p>
 
           <!-- Botón principal -->
-          <button class="btn-modal-primary" onclick="finalizarCompra()" style="
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            background: #00C2A8;
-            border: none;
-          ">
+          <button class="btn-modal-primary epayco-pay-button" data-carrito-action="pay">
             <i class="fa-solid fa-lock"></i>
-            Pagar con Wompi — <span id="btnPagarTotal"></span>
+            Continuar con ePayco — <span id="btnPagarTotal"></span>
           </button>
 
         </div><!-- /checkout-left -->
@@ -259,7 +229,7 @@
             <h3>Resumen del Pedido</h3>
             <div id="resumenItems2"></div>
             <div class="resumen-linea"><span>Subtotal</span><span id="resSubtotal2">$ 0</span></div>
-            <div class="resumen-linea"><span>Envío</span><span>$ 15.000</span></div>
+            <div class="resumen-linea"><span>Envío</span><span>Por coordinar con la PYME</span></div>
             <div class="resumen-linea"><span>IVA (19%)</span><span id="resIva2">$ 0</span></div>
             <div class="resumen-linea total"><span>Total</span><span id="resTotal2">$ 0</span></div>
           </div>
@@ -284,16 +254,16 @@
         <span><i class="fa-regular fa-user"></i> Cliente: <strong id="graciasCliente"></strong></span>
       </div>
       <div id="graciasItems"></div>
-      <div class="resumen-linea total" style="margin-top:20px;">
+      <div class="resumen-linea total gracias-total">
         <span>Total Pagado</span><span id="graciasTotal"></span>
       </div>
       <div class="gracias-botones">
-        <button class="btn-modal-secondary" onclick="cerrarModal('modalGracias')">
+        <button class="btn-modal-secondary" data-close-modal="modalGracias">
           <i class="fa-solid fa-cart-shopping"></i> Ver mi carrito
         </button>
-        <button class="btn-modal-primary" onclick="window.location.href='../index.html'">
+        <a class="btn-modal-primary gracias-home-button" href="../../index.html">
           <i class="fa-solid fa-house"></i> Ir al inicio
-        </button>
+        </a>
       </div>
     </div>
   </div>

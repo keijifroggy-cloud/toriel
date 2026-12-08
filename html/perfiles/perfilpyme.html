@@ -28,28 +28,30 @@
           <button
             class="admin-nav-item active"
             data-seccion="mis-telas"
-            onclick="cambiarSeccion('mis-telas')"
           >
             <i class="fas fa-boxes"></i> Mis Telas
           </button>
           <button
             class="admin-nav-item"
             data-seccion="agregar-tela"
-            onclick="cambiarSeccion('agregar-tela')"
           >
             <i class="fas fa-plus"></i> Agregar Tela
           </button>
           <button
             class="admin-nav-item"
             data-seccion="stock"
-            onclick="cambiarSeccion('stock')"
           >
             <i class="fas fa-warehouse"></i> Mi Stock
           </button>
           <button
             class="admin-nav-item"
+            data-seccion="pedidos"
+          >
+            <i class="fas fa-receipt"></i> Pedidos
+          </button>
+          <button
+            class="admin-nav-item"
             data-seccion="almacenes"
-            onclick="cambiarSeccion('almacenes')"
           >
             <i class="fas fa-building"></i> Mis Almacenes
           </button>
@@ -63,7 +65,7 @@
           </div>
         </div>
 
-        <button class="btn-admin-logout" onclick="logoutPyme()">
+        <button class="btn-admin-logout" data-action="logout-pyme">
           <i class="fas fa-sign-out-alt"></i> Cerrar sesión
         </button>
       </aside>
@@ -76,7 +78,7 @@
             <h1>Mis Telas</h1>
             <button
               class="btn-agregar"
-              onclick="cambiarSeccion('agregar-tela')"
+              data-seccion="agregar-tela"
             >
               <i class="fas fa-plus"></i> Nueva tela
             </button>
@@ -246,84 +248,84 @@
                     <label
                       ><input type="checkbox" value="FFFFFF" /><span
                         class="color-swatch"
-                        style="background: #ffffff"
+                        class="swatch-ffffff"
                       ></span>
                       Blanco</label
                     >
                     <label
                       ><input type="checkbox" value="000000" /><span
                         class="color-swatch"
-                        style="background: #000000"
+                        class="swatch-000000"
                       ></span>
                       Negro</label
                     >
                     <label
                       ><input type="checkbox" value="FF0000" /><span
                         class="color-swatch"
-                        style="background: #ff0000"
+                        class="swatch-ff0000"
                       ></span>
                       Rojo</label
                     >
                     <label
                       ><input type="checkbox" value="0000FF" /><span
                         class="color-swatch"
-                        style="background: #0000ff"
+                        class="swatch-0000ff"
                       ></span>
                       Azul</label
                     >
                     <label
                       ><input type="checkbox" value="00FF00" /><span
                         class="color-swatch"
-                        style="background: #00ff00"
+                        class="swatch-00ff00"
                       ></span>
                       Verde</label
                     >
                     <label
                       ><input type="checkbox" value="FFFF00" /><span
                         class="color-swatch"
-                        style="background: #ffff00"
+                        class="swatch-ffff00"
                       ></span>
                       Amarillo</label
                     >
                     <label
                       ><input type="checkbox" value="FFA500" /><span
                         class="color-swatch"
-                        style="background: #ffa500"
+                        class="swatch-ffa500"
                       ></span>
                       Naranja</label
                     >
                     <label
                       ><input type="checkbox" value="800080" /><span
                         class="color-swatch"
-                        style="background: #800080"
+                        class="swatch-800080"
                       ></span>
                       Púrpura</label
                     >
                     <label
                       ><input type="checkbox" value="FFC0CB" /><span
                         class="color-swatch"
-                        style="background: #ffc0cb"
+                        class="swatch-ffc0cb"
                       ></span>
                       Rosa</label
                     >
                     <label
                       ><input type="checkbox" value="808080" /><span
                         class="color-swatch"
-                        style="background: #808080"
+                        class="swatch-808080"
                       ></span>
                       Gris</label
                     >
                     <label
                       ><input type="checkbox" value="8B4513" /><span
                         class="color-swatch"
-                        style="background: #8b4513"
+                        class="swatch-8b4513"
                       ></span>
                       Marrón</label
                     >
                     <label
                       ><input type="checkbox" value="F5F5DC" /><span
                         class="color-swatch"
-                        style="background: #f5f5dc"
+                        class="swatch-f5f5dc"
                       ></span>
                       Beige</label
                     >
@@ -335,8 +337,8 @@
                                no está en la lista, dando su hex exacto y un nombre. Al
                                guardar, crear_tela.php lo agrega al catálogo (si no existe
                                todavía) y lo usa como variante de esta tela. -->
-                  <div class="color-custom-card" style="margin: 14px 0 0 0">
-                    <label style="margin-bottom: 8px; display: block"
+                  <div class="color-custom-card">
+                    <label
                       >¿No está en la lista? Agrega el color exacto</label
                     >
                     <div class="form-row">
@@ -347,7 +349,6 @@
                           id="colorPersonalizadoPicker"
                           class="form-input"
                           value="#4b0082"
-                          style="height: 42px; padding: 4px"
                         />
                       </div>
                       <div class="form-group">
@@ -374,7 +375,7 @@
                     <button
                       type="button"
                       class="btn-link"
-                      onclick="agregarColorPersonalizado()"
+                      data-action="agregar-color-personalizado"
                     >
                       + Agregar este color a la tela
                     </button>
@@ -392,16 +393,13 @@
                     <select
                       id="telaTipoPatron"
                       class="form-input"
-                      onchange="
-                        document.getElementById('telaEstampadoDetalleGrupo').style.display =
-                          this.value === 'estampada' ? 'block' : 'none'
-                      "
+                      data-toggle-detail="telaEstampadoDetalleGrupo"
                     >
                       <option value="unicolor">Unicolor</option>
                       <option value="estampada">Estampada</option>
                     </select>
                   </div>
-                  <div class="form-group" id="telaEstampadoDetalleGrupo" style="display: none">
+                  <div class="form-group hidden" id="telaEstampadoDetalleGrupo">
                     <label for="telaEstampadoDetalle">Detalle del estampado</label>
                     <input
                       type="text"
@@ -438,9 +436,7 @@
                     class="form-input"
                     accept="image/png, image/jpeg, image/webp"
                     required
-                    onchange="
-                      previsualizarImagenTela(this, 'telaImagenPreview')
-                    "
+                    data-preview-target="telaImagenPreview"
                   />
                   <span class="nota-campo"
                     >JPG, PNG o WEBP, máx. 5MB. Obligatoria — se sube al
@@ -449,12 +445,7 @@
                   <img
                     id="telaImagenPreview"
                     alt="Vista previa"
-                    style="
-                      display: none;
-                      max-width: 160px;
-                      margin-top: 10px;
-                      border-radius: 8px;
-                    "
+                    class="image-preview hidden"
                   />
                 </div>
 
@@ -493,11 +484,11 @@
             <div class="modal-footer">
               <button
                 class="btn-cancelar"
-                onclick="cambiarSeccion('mis-telas')"
+                data-seccion="mis-telas"
               >
                 Cancelar
               </button>
-              <button class="btn-guardar" onclick="guardarTela()">
+              <button class="btn-guardar" data-action="guardar-tela">
                 <i class="fas fa-save"></i> Guardar y continuar a Stock
                 Inicial
               </button>
@@ -531,6 +522,34 @@
           </div>
         </section>
 
+        <!-- ── PEDIDOS ── -->
+        <section id="pedidosSeccion" class="admin-seccion">
+          <div class="seccion-header">
+            <h1>Pedidos</h1>
+            <button class="btn-agregar" data-action="cargar-pedidos-pyme">
+              <i class="fas fa-rotate"></i> Actualizar
+            </button>
+          </div>
+          <div class="admin-table-wrapper">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Pedido</th>
+                  <th>Cliente</th>
+                  <th>Fecha</th>
+                  <th>Total</th>
+                  <th>Estado</th>
+                  <th>Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="tablaPedidosPyme">
+                <tr><td colspan="6" class="empty-row">Selecciona Pedidos para cargar las ventas.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div id="detallePedidoPyme" class="modal-card" hidden></div>
+        </section>
+
         <!-- ── MIS ALMACENES ── -->
         <!-- NUEVO: antes solo se podía crear un almacén "a escondidas", dentro
                      del modal de Stock Inicial que aparece justo después de crear una
@@ -545,7 +564,7 @@
         <section id="almacenesSeccion" class="admin-seccion">
           <div class="seccion-header">
             <h1>Mis Almacenes</h1>
-            <button class="btn-agregar" onclick="abrirModalNuevoAlmacen()">
+            <button class="btn-agregar" data-action="abrir-modal-nuevo-almacen">
               <i class="fas fa-plus"></i> Nuevo almacén
             </button>
           </div>
@@ -588,7 +607,7 @@
       <div class="modal-card">
         <div class="modal-header">
           <h2>Nuevo Almacén</h2>
-          <button class="modal-close" onclick="cerrarModalNuevoAlmacen()">
+          <button class="modal-close" data-action="cerrar-modal-nuevo-almacen" aria-label="Cerrar">
             ×
           </button>
         </div>
@@ -621,7 +640,7 @@
               <select
                 id="nuevoAlmDepartamentoPagina"
                 class="form-input"
-                onchange="cargarCiudadesPorDepartamento('nuevoAlmDepartamentoPagina')"
+                data-departamento-target="nuevoAlmCiudadPagina"
               >
                 <option value="">Cargando departamentos...</option>
               </select>
@@ -669,10 +688,10 @@
           </div>
         </div>
         <div class="modal-footer">
-          <button class="btn-cancelar" onclick="cerrarModalNuevoAlmacen()">
+          <button class="btn-cancelar" data-action="cerrar-modal-nuevo-almacen">
             Cancelar
           </button>
-          <button class="btn-guardar" onclick="crearAlmacenPagina()">
+          <button class="btn-guardar" data-action="crear-almacen-pagina">
             <i class="fas fa-save"></i> Guardar almacén
           </button>
         </div>
@@ -684,7 +703,7 @@
       <div class="modal-card">
         <div class="modal-header">
           <h2>Editar Tela</h2>
-          <button class="modal-close" onclick="cerrarModalEditarTela()">
+          <button class="modal-close" data-action="cerrar-modal-editar-tela" aria-label="Cerrar">
             ×
           </button>
         </div>
@@ -738,9 +757,7 @@
                 id="editarTelaImagenArchivo"
                 class="form-input"
                 accept="image/png, image/jpeg, image/webp"
-                onchange="
-                  previsualizarImagenTela(this, 'editarTelaImagenPreview')
-                "
+                data-preview-target="editarTelaImagenPreview"
               />
               <span class="nota-campo"
                 >Deja este campo vacío para conservar la foto actual.</span
@@ -748,12 +765,7 @@
               <img
                 id="editarTelaImagenPreview"
                 alt="Vista previa"
-                style="
-                  display: none;
-                  max-width: 160px;
-                  margin-top: 10px;
-                  border-radius: 8px;
-                "
+                class="image-preview hidden"
               />
             </div>
 
@@ -768,10 +780,10 @@
           </form>
         </div>
         <div class="modal-footer">
-          <button class="btn-cancelar" onclick="cerrarModalEditarTela()">
+          <button class="btn-cancelar" data-action="cerrar-modal-editar-tela">
             Cancelar
           </button>
-          <button class="btn-guardar" onclick="actualizarTela()">
+          <button class="btn-guardar" data-action="actualizar-tela">
             Actualizar
           </button>
         </div>
@@ -786,10 +798,10 @@
          TAB_INVENTARIOS (STOCK_MINIMO < PUNTO_REORDEN < STOCK_MAXIMO). Todo
          se envía en un solo POST a ingreso_stock.php. -->
     <div class="modal-overlay" id="modalStockInicial">
-      <div class="modal-card" style="max-width: 700px">
+      <div class="modal-card modal-card-stock">
         <div class="modal-header">
           <h2>Stock Inicial</h2>
-          <button class="modal-close" onclick="cerrarModalStockInicial()">
+          <button class="modal-close" data-action="cerrar-modal-stock-inicial" aria-label="Cerrar">
             ×
           </button>
         </div>
@@ -807,7 +819,7 @@
               <button
                 type="button"
                 class="btn-link"
-                onclick="toggleFormNuevoProveedor()"
+                data-action="toggle-form-nuevo-proveedor"
               >
                 + Nuevo proveedor
               </button>
@@ -822,7 +834,7 @@
               <button
                 type="button"
                 class="btn-link"
-                onclick="toggleFormNuevoAlmacen()"
+                data-action="toggle-form-nuevo-almacen"
               >
                 + Nuevo almacén
               </button>
@@ -833,7 +845,7 @@
           <div
             id="formNuevoProveedor"
             class="modal-card"
-            style="display: none; margin: 0 0 16px 0; padding: 12px"
+            class="modal-card inline-form hidden"
           >
             <div class="form-row">
               <div class="form-group">
@@ -870,7 +882,7 @@
                 <select
                   id="nuevoProvDepartamento"
                   class="form-input"
-                  onchange="cargarCiudadesPorDepartamento('nuevoProvDepartamento')"
+                  data-departamento-target="nuevoProvCiudad"
                 >
                   <option value="">Selecciona…</option>
                 </select>
@@ -931,7 +943,7 @@
             <button
               type="button"
               class="btn-guardar"
-              onclick="crearProveedorInline()"
+              data-action="crear-proveedor-inline"
             >
               Guardar proveedor
             </button>
@@ -941,7 +953,7 @@
           <div
             id="formNuevoAlmacen"
             class="modal-card"
-            style="display: none; margin: 0 0 16px 0; padding: 12px"
+            class="modal-card inline-form hidden"
           >
             <div class="form-row">
               <div class="form-group">
@@ -974,7 +986,7 @@
                 <select
                   id="nuevoAlmDepartamento"
                   class="form-input"
-                  onchange="cargarCiudadesPorDepartamento('nuevoAlmDepartamento')"
+                  data-departamento-target="nuevoAlmCiudad"
                 >
                   <option value="">Selecciona…</option>
                 </select>
@@ -1022,7 +1034,7 @@
             <button
               type="button"
               class="btn-guardar"
-              onclick="crearAlmacenInline()"
+              data-action="crear-almacen-inline"
             >
               Guardar almacén
             </button>
@@ -1051,10 +1063,10 @@
           >
         </div>
         <div class="modal-footer">
-          <button class="btn-cancelar" onclick="omitirStockInicial()">
+          <button class="btn-cancelar" data-action="omitir-stock-inicial">
             Omitir por ahora
           </button>
-          <button class="btn-guardar" onclick="guardarStockInicial()">
+          <button class="btn-guardar" data-action="guardar-stock-inicial">
             <i class="fas fa-warehouse"></i> Registrar Stock Inicial
           </button>
         </div>

@@ -4,6 +4,216 @@
 /* ============================================================
    1. PÁGINA PRINCIPAL DEL CARRITO
    ============================================================ */
+.search-item-img-placeholder {
+  background: #ccc;
+}
+
+.required-marker {
+  color: #9b2335;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+.optional-note {
+  color: #8a7e75;
+  font-weight: 400;
+}
+
+.shipping-next-icon {
+  margin-left: 6px;
+}
+
+.epayco-info {
+  border: 2px solid #e8e0d8;
+  border-radius: 14px;
+  padding: 24px 20px;
+  margin: 20px 0;
+  background: #faf8f6;
+  text-align: center;
+}
+
+.epayco-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: 1px solid #e0d8d0;
+  border-radius: 40px;
+  padding: 10px 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+}
+
+.epayco-brand-name {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 16px;
+  color: #3d3028;
+  letter-spacing: .04em;
+}
+
+.epayco-description {
+  font-family: var(--font-body);
+  font-size: 14px;
+  color: #6b5e54;
+  line-height: 1.6;
+  margin: 0 0 8px;
+}
+
+.epayco-methods {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  margin: 14px 0 0;
+}
+
+.epayco-method {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-family: var(--font-body);
+  color: #5a4e45;
+}
+
+.epayco-method-icon {
+  margin-right: 5px;
+  color: #00c2a8;
+}
+
+.epayco-security-note {
+  margin-bottom: 18px;
+}
+
+.epayco-pay-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #00c2a8;
+  border: none;
+}
+
+.gracias-total {
+  margin-top: 20px;
+}
+
+.gracias-home-button {
+  text-align: center;
+  text-decoration: none;
+}
+
+.carrito-item-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0ebe4;
+  color: #c4b5a5;
+  font-size: 24px;
+}
+
+.carrito-item-color-icon {
+  margin-right: 4px;
+  font-size: 8px;
+}
+
+.resumen-item-img img,
+.carrito-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.tabla-meta {
+  color: #888;
+}
+
+.social-next-icon {
+  margin-right: 8px;
+}
+
+#passStrength[data-strength="0"] { width: 0%; background: #e74c3c; }
+#passStrength[data-strength="20"] { width: 20%; background: #e74c3c; }
+#passStrength[data-strength="30"] { width: 30%; background: #e74c3c; }
+#passStrength[data-strength="40"] { width: 40%; background: #f39c12; }
+#passStrength[data-strength="50"] { width: 50%; background: #f39c12; }
+#passStrength[data-strength="60"] { width: 60%; background: #f39c12; }
+#passStrength[data-strength="70"] { width: 70%; background: #27ae60; }
+
+.carrito-item-atributo {
+  display: block;
+  margin-top: 2px;
+  font-size: 12px;
+}
+
+.carrito-item-color {
+  color: #8a7060;
+}
+
+.carrito-item-descripcion {
+  color: #888078;
+}
+
+.carrito-item-unitario {
+  color: #888078;
+  font-size: 11px;
+}
+
+.carrito-item-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.carrito-item-cantidad {
+  min-width: 20px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.carrito-item-cantidad-btn {
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d4c7bb;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.carrito-item-subtotal {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #3d3028;
+}
+
+.carrito-item-eliminar {
+  align-self: flex-start;
+  padding: 6px;
+  border: none;
+  background: none;
+  color: #c0a090;
+  cursor: pointer;
+  font-size: 18px;
+  transition: color .2s;
+}
+
+.carrito-item-eliminar:hover {
+  color: #9b2335;
+}
+
 .btn-comprar {
   background: var(--cafe-oscuro);
   color: var(--blanco);
