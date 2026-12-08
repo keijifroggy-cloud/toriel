@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2300" height="1260" viewBox="0 0 2300 1260" role="img" aria-labelledby="title description">
+  <title id="title">Diagrama de Gantt TORIEL actualizado</title>
+  <desc id="description">Cronograma original de julio de 2025 a abril de 2026 con estado al 8 de diciembre de 2026 basado en evidencia del repositorio.</desc>
+  <defs>
+    <style>
+      text { font-family: Arial, Helvetica, sans-serif; fill: #202b36; }
+      .title { font-size: 30px; font-weight: 700; }
+      .subtitle { font-size: 16px; fill: #526579; }
+      .axis { font-size: 14px; fill: #526579; }
+      .task { font-size: 14px; }
+      .phase { font-size: 15px; font-weight: 700; fill: #29445f; }
+      .status { font-size: 12px; font-weight: 600; }
+      .note { font-size: 13px; fill: #526579; }
+      .grid { stroke: #dce3eb; stroke-width: 1; }
+      .done { fill: #3d8b63; }
+      .partial { fill: #d28a22; }
+      .unknown { fill: #8794a2; }
+      .bar-outline { stroke: #fff; stroke-width: 1; }
+    </style>
+  </defs>
+  <rect width="2050" height="1260" fill="#f7f9fc"/>
+  <text x="60" y="52" class="title">TORIEL — DIAGRAMA DE GANTT</text>
+  <text x="60" y="82" class="subtitle">Estado al 08/12/2026 · revisión documental del código y archivos disponibles</text>
+  <rect x="60" y="105" width="1930" height="62" rx="8" fill="#fff1d6" stroke="#d28a22"/>
+  <text x="82" y="131" class="note" font-weight="700">El cronograma original terminó el 30/04/2026; se conservan sus fechas planificadas.</text>
+  <text x="82" y="152" class="note">Las etiquetas reflejan evidencia en el repositorio, no certifican pruebas de aceptación ni despliegue en producción.</text>
+
+  <text x="60" y="207" class="axis" font-weight="700">FASE / ACTIVIDAD (plan original)</text>
+  <text x="1825" y="207" class="axis" font-weight="700">EVIDENCIA ACTUAL</text>
+
+  <g class="axis" text-anchor="middle">
+    <text x="700" y="232">JUL 2025</text>
+    <text x="805" y="232">AGO</text>
+    <text x="933" y="232">SEP</text>
+    <text x="1058" y="232">OCT</text>
+    <text x="1185" y="232">NOV</text>
+    <text x="1312" y="232">DIC</text>
+    <text x="1440" y="232">ENE 2026</text>
+    <text x="1568" y="232">FEB</text>
+    <text x="1688" y="232">MAR</text>
+    <text x="1812" y="232">ABR</text>
+  </g>
+  <g class="grid">
+    <path d="M670 260V1125 M741 260V1125 M870 260V1125 M995 260V1125 M1124 260V1125 M1248 260V1125 M1377 260V1125 M1506 260V1125 M1622 260V1125 M1752 260V1125 M1876 260V1125"/>
+  </g>
+
+  <g>
+    <rect x="60" y="265" width="1930" height="28" rx="4" fill="#eaf0f6"/>
+    <text x="72" y="285" class="phase">FASE 1 — PLANEACIÓN Y DISEÑO</text>
+    <text x="60" y="322" class="task">Hito 1.1 · Definición de requerimientos</text>
+    <rect x="670" y="307" width="9" height="20" rx="4" class="done bar-outline"/>
+    <text x="1825" y="322" class="status" fill="#28714b">● Evidencia en repo</text>
+    <text x="60" y="358" class="task">Hito 1.2 · Arquitectura del sistema</text>
+    <rect x="678" y="343" width="62" height="20" rx="4" class="done bar-outline"/>
+    <text x="1825" y="358" class="status" fill="#28714b">● Evidencia en repo</text>
+    <text x="60" y="394" class="task">Hito 1.5 · Contratación de equipo de desarrollo</text>
+    <rect x="749" y="379" width="58" height="20" rx="4" class="unknown bar-outline"/>
+    <text x="1825" y="394" class="status" fill="#667585">● Sin evidencia</text>
+
+    <rect x="60" y="414" width="1930" height="28" rx="4" fill="#eaf0f6"/>
+    <text x="72" y="434" class="phase">FASE 2 — DESARROLLO PILOTO</text>
+    <text x="60" y="471" class="task">Hito 2.1 · Registro y aprobación de PYME</text>
+    <rect x="807" y="456" width="91" height="20" rx="4" class="done bar-outline"/>
+    <text x="1825" y="471" class="status" fill="#28714b">● Implementado en código</text>
+    <text x="60" y="507" class="task">Hito 2.2 · Catálogo básico</text>
+    <rect x="902" y="492" width="87" height="20" rx="4" class="done bar-outline"/>
+    <text x="1825" y="507" class="status" fill="#28714b">● Implementado en código</text>
+    <text x="60" y="543" class="task">Hito 2.4 · Carrito y pagos básicos</text>
+    <rect x="998" y="528" width="88" height="20" rx="4" class="partial bar-outline"/>
+    <text x="1825" y="543" class="status" fill="#a66408">● ePayco en pruebas</text>
+    <text x="60" y="579" class="task">Hito 2.7 · Corrección de errores críticos</text>
+    <rect x="1095" y="564" width="86" height="20" rx="4" class="partial bar-outline"/>
+    <text x="1825" y="579" class="status" fill="#a66408">● Cambios recientes; sin QA documentado</text>
+    <text x="60" y="615" class="task">Hito 2.9 · Go-live piloto</text>
+    <rect x="1190" y="600" width="92" height="20" rx="4" class="unknown bar-outline"/>
+    <text x="1825" y="615" class="status" fill="#667585">● Sin evidencia de despliegue</text>
+
+    <rect x="60" y="635" width="1930" height="28" rx="4" fill="#eaf0f6"/>
+    <text x="72" y="655" class="phase">FASE 3 — IMPLEMENTACIÓN ESCALONADA</text>
+    <text x="60" y="692" class="task">Hito 3.1 · Reportes automatizados</text>
+    <rect x="1277" y="677" width="79" height="20" rx="4" class="done bar-outline"/>
+    <text x="1825" y="692" class="status" fill="#28714b">● Paneles y reportes en código</text>
+    <text x="60" y="728" class="task">Hito 3.2 · Portal de autoservicio</text>
+    <rect x="1364" y="713" width="79" height="20" rx="4" class="done bar-outline"/>
+    <text x="1825" y="728" class="status" fill="#28714b">● Perfiles y gestión en código</text>
+    <text x="60" y="764" class="task">Hito 3.5 · Migración de PYME piloto a producción</text>
+    <rect x="1451" y="749" width="79" height="20" rx="4" class="unknown bar-outline"/>
+    <text x="1825" y="764" class="status" fill="#667585">● Sin evidencia de migración</text>
+    <text x="60" y="800" class="task">Hito 3.8 · Sistema estabilizado</text>
+    <rect x="1538" y="785" width="75" height="20" rx="4" class="partial bar-outline"/>
+    <text x="1825" y="800" class="status" fill="#a66408">● Estabilización no verificable</text>
+
+    <rect x="60" y="820" width="1930" height="28" rx="4" fill="#eaf0f6"/>
+    <text x="72" y="840" class="phase">FASE 4 — CONSOLIDACIÓN Y CIERRE</text>
+    <text x="60" y="877" class="task">Hito 4.1 · Auditoría de procesos</text>
+    <rect x="1613" y="862" width="58" height="20" rx="4" class="partial bar-outline"/>
+    <text x="1825" y="877" class="status" fill="#a66408">● Funciones disponibles; ejecución no verificada</text>
+    <text x="60" y="913" class="task">Hito 4.3 · Documentación final</text>
+    <rect x="1684" y="898" width="59" height="20" rx="4" class="partial bar-outline"/>
+    <text x="1825" y="913" class="status" fill="#a66408">● Documentos en repo; actualización en curso</text>
+    <text x="60" y="949" class="task">Hito 4.4 · Entrega formal del proyecto</text>
+    <rect x="1755" y="934" width="57" height="20" rx="4" class="unknown bar-outline"/>
+    <text x="1825" y="949" class="status" fill="#667585">● Sin evidencia</text>
+  </g>
+
+  <g class="grid">
+    <path d="M60 970H1990"/>
+  </g>
+  <text x="60" y="1005" class="note" font-weight="700">Estado técnico que afecta el plan:</text>
+  <text x="60" y="1030" class="note">• Checkout ePayco integrado para pruebas. Los cobros reales requieren Split Payments habilitado y receptores PYME configurados y validados.</text>
+  <text x="60" y="1054" class="note">• Reservas de stock y confirmación de pago implementadas en el flujo; la notificación firmada confirma el pago antes de facturar y descontar inventario.</text>
+  <text x="60" y="1078" class="note">• “Implementado” describe presencia de código; los hitos de producción, aceptación, auditoría y entrega requieren evidencia externa al repositorio.</text>
+
+  <g transform="translate(60 1145)">
+    <rect x="0" y="-14" width="16" height="16" rx="3" class="done"/>
+    <text x="25" y="0" class="note">Implementado en código / evidencia documental</text>
+    <rect x="370" y="-14" width="16" height="16" rx="3" class="partial"/>
+    <text x="395" y="0" class="note">Parcial, pruebas o verificación pendiente</text>
+    <rect x="720" y="-14" width="16" height="16" rx="3" class="unknown"/>
+    <text x="745" y="0" class="note">Sin evidencia suficiente en el repositorio</text>
+    <text x="1930" y="0" class="note" text-anchor="end">Fechas del plan original</text>
+  </g>
+</svg>
